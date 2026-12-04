@@ -618,6 +618,135 @@ button:focus-visible {
 table td,
 table th,
 .stats b,
-.cstats b {
+.cstats b,
+.ev-stats b,
+.v-val,
+.bp-kpi-n {
   font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   8. Studio-Grade Scroll-Triggered Motion & Interactive Chart Polish
+   ========================================================================== */
+
+/* Bar & progress fills: GPU scaleX reveal (only when JS adds .fg-bar-ready) */
+.fg-bar-ready {
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.fg-bar-ready.neg,
+.v-dbar.neg.fg-bar-ready {
+  transform-origin: right center;
+}
+
+.fg-bar-ready.fg-in {
+  transform: scaleX(1);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--fg-i, 0) * 45ms),
+    filter 0.18s ease;
+}
+
+/* Subtle staggered card/section reveal (progressive enhancement) */
+.fg-rev-ready {
+  opacity: 0;
+  transform: translateY(14px);
+  will-change: opacity, transform;
+}
+
+.fg-rev-ready.fg-in {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--fg-i, 0) * 45ms),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--fg-i, 0) * 45ms);
+}
+
+/* Interactive hover & tap-to-spotlight polish on bar chart rows (0 layout shift) */
+.v-bars > li {
+  border-radius: 8px;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+  cursor: pointer;
+}
+
+.v-bars > li:hover,
+.v-bars > li:focus-within,
+.v-bars > li.fg-pinned {
+  background-color: rgba(39, 159, 2, 0.08);
+  box-shadow: inset 3px 0 0 #279F02;
+}
+
+.v-bars > li.fg-pinned {
+  background-color: rgba(39, 159, 2, 0.13);
+  box-shadow: inset 3px 0 0 #088202;
+}
+
+.v-bars > li:hover .v-bar,
+.v-bars > li:hover .v-dbar,
+.v-bars > li.fg-pinned .v-bar,
+.v-bars > li.fg-pinned .v-dbar {
+  filter: brightness(1.09) drop-shadow(0 0 6px rgba(162, 246, 5, 0.38));
+}
+
+.v-bars > li:hover .v-val,
+.v-bars > li.fg-pinned .v-val {
+  color: #045106;
+  font-weight: 700;
+}
+
+/* Dark-mode bar hover polish */
+html:root[data-theme="dark"] .v-bars > li:hover,
+html:root[data-theme="dark"] .v-bars > li.fg-pinned {
+  background-color: rgba(162, 246, 5, 0.10);
+  box-shadow: inset 3px 0 0 #A2F605;
+}
+
+html:root[data-theme="dark"] .v-bars > li:hover .v-val,
+html:root[data-theme="dark"] .v-bars > li.fg-pinned .v-val {
+  color: #A2F605;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:root:not([data-theme="light"]) .v-bars > li:hover,
+  html:root:not([data-theme="light"]) .v-bars > li.fg-pinned {
+    background-color: rgba(162, 246, 5, 0.10);
+    box-shadow: inset 3px 0 0 #A2F605;
+  }
+  html:root:not([data-theme="light"]) .v-bars > li:hover .v-val,
+  html:root:not([data-theme="light"]) .v-bars > li.fg-pinned .v-val {
+    color: #A2F605;
+  }
+}
+
+/* Subtle interactive card hover elevation */
+.v-card,
+.ev-card,
+.bp-kpi,
+.stats .st,
+.ev-stats .ev-st {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.v-card:hover,
+.ev-card:hover,
+.bp-kpi:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(4, 81, 6, 0.10);
+}
+
+/* Accessibility: Reduced Motion & Print Safety */
+@media (prefers-reduced-motion: reduce), print {
+  .fg-bar-ready,
+  .fg-rev-ready {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+  .v-card:hover,
+  .ev-card:hover,
+  .bp-kpi:hover {
+    transform: none !important;
+  }
 }

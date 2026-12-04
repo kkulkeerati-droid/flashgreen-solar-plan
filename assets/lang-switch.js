@@ -103,6 +103,212 @@
     link.href = BRAND_CSS_HREF;
     link.setAttribute('data-fg-brand-ci', '1');
     root.appendChild(link);
+    initMotion(root);
+  }
+
+  // --------------------------------------------------------------------------
+  // Studio-Grade Scroll-Triggered Motion (Bars, KPI Count-Up, Card Reveals)
+  // --------------------------------------------------------------------------
+  var NUM_RE = /^([≥≤~+\-−฿$€¥]?\s*(?:THB\s*)?)(\d{1,3}(?:,\d{3})*(?:\.\d+)?|\d+(?:\.\d+)?)(\s*(?:%|GW|MW|kW|kWh|M|K|B|×|x|\+|฿|THB|บาท|วัน|เดือน|ปี|ราย|รุ่น|ช่อง|หน้า|แท็บ|家|天|个月|月|年|款|页)?)$/;
+
+  function parseAnimatableNumber(text) {
+    if (!text) return null;
+    var trimmed = text.trim();
+    if (!trimmed || trimmed.length > 24) return null;
+    var m = NUM_RE.exec(trimmed);
+    if (!m) return null;
+    var prefix = m[1] || '';
+    var numStr = m[2];
+    var suffix = m[3] || '';
+    var hasComma = numStr.indexOf(',') !== -1;
+    var dotIdx = numStr.indexOf('.');
+    var decimals = dotIdx !== -1 ? numStr.length - dotIdx - 1 : 0;
+    var val = parseFloat(numStr.replace(/,/g, ''));
+    if (!isFinite(val) || val === 0) return null;
+    // Skip bare calendar years (CE 2020-2035 or BE 2560-2575) with no currency/unit/comma
+    if (!hasComma && !prefix.trim() && !suffix.trim() && decimals === 0) {
+      if ((val >= 2020 && val <= 2035) || (val >= 2560 && val <= 2575)) return null;
+    }
+    var leadSpace = text.slice(0, text.indexOf(trimmed));
+    var trailSpace = text.slice(text.indexOf(trimmed) + trimmed.length);
+    return {
+      orig: text,
+      prefix: leadSpace + prefix,
+      suffix: suffix + trailSpace,
+      val: val,
+      hasComma: hasComma,
+      decimals: decimals
+    };
+  }
+
+  function formatNumber(val, decimals, hasComma) {
+    if (hasComma) {
+      return val.toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
+    return decimals > 0 ? val.toFixed(decimals) : String(Math.round(val));
+  }
+
+  function runCountUp(node, spec) {
+    var start = null;
+    var duration = 740;
+    function step(ts) {
+      if (start === null) start = ts;
+      var t = Math.min(1, (ts - start) / duration);
+      if (t >= 1) {
+        node.nodeValue = spec.orig;
+        return;
+      }
+      var eased = 1 - Math.pow(1 - t, 3);
+      node.nodeValue = spec.prefix + formatNumber(spec.val * eased, spec.decimals, spec.hasComma) + spec.suffix;
+      window.requestAnimationFrame(step);
+    }
+    window.requestAnimationFrame(step);
+  }
+
+  function bindBarRowSpotlight(scope) {
+    var lists = scope.querySelectorAll('.v-bars');
+    for (var i = 0; i < lists.length; i++) {
+      var list = lists[i];
+      if (list.getAttribute('data-fg-pin-bound') === '1') continue;
+      list.setAttribute('data-fg-pin-bound', '1');
+      list.addEventListener('click', function (e) {
+        var li = e.target && e.target.closest ? e.target.closest('li') : null;
+        if (!li || !this.contains(li)) return;
+        var wasPinned = li.classList.contains('fg-pinned');
+        var siblings = this.querySelectorAll('li.fg-pinned');
+        for (var j = 0; j < siblings.length; j++) {
+          siblings[j].classList.remove('fg-pinned');
+        }
+        if (!wasPinned) li.classList.add('fg-pinned');
+      });
+    }
+  }
+
+  function initMotion(scope) {
+    if (!scope || typeof scope.querySelectorAll !== 'function') return;
+    bindBarRowSpotlight(scope);
+
+    var reduced = false;
+    try {
+      reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch (_) {
+      reduced = false;
+    }
+    if (reduced || typeof window.IntersectionObserver !== 'function') return;
+
+    var vh = window.innerHeight || 800;
+
+    // 1. Horizontal bar & progress fills
+    var bars = scope.querySelectorAll('.v-bar, .v-dbar, .bp-fn-fill, .bp-cmp-fill, .bar > i');
+    var barObs = new IntersectionObserver(function (entries, obs) {
+      for (var i = 0; i < entries.length; i++) {
+        if (!entries[i].isIntersecting) continue;
+        var el = entries[i].target;
+        el.classList.add('fg-in');
+        obs.unobserve(el);
+      }
+    }, { threshold: 0.05, rootMargin: '0px 0px -16px 0px' });
+
+    for (var b = 0; b < bars.length; b++) {
+      var bar = bars[b];
+      if (bar.getAttribute('data-fg-bar') === '1') continue;
+      bar.setAttribute('data-fg-bar', '1');
+      var parentList = bar.closest('ul, .bp-fn, .bp-cmp, .card, section');
+      var idx = 0;
+      if (parentList) {
+        var c = parseInt(parentList.getAttribute('data-fg-bc') || '0', 10);
+        idx = Math.min(c, 10);
+        parentList.setAttribute('data-fg-bc', String(c + 1));
+      }
+      bar.style.setProperty('--fg-i', String(idx));
+      bar.classList.add('fg-bar-ready');
+      var br = bar.getBoundingClientRect();
+      if (br.top < vh && br.bottom > 0 && br.width > 0) {
+        (function (target) {
+          window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () {
+              target.classList.add('fg-in');
+            });
+          });
+        })(bar);
+      } else {
+        barObs.observe(bar);
+      }
+    }
+
+    // 2. Smooth KPI & chart-value count-up
+    var numEls = scope.querySelectorAll(
+      '.stats .st > b, .ev-stats .ev-st > b, .cstats > div > b, .bp-kpi-n, .kpi > b, .kpi > strong, .v-kpi > b, .v-kpi > strong, .v-bars .v-val.n'
+    );
+    var numObs = new IntersectionObserver(function (entries, obs) {
+      for (var i = 0; i < entries.length; i++) {
+        if (!entries[i].isIntersecting) continue;
+        var el = entries[i].target;
+        obs.unobserve(el);
+        var spec = el._fgNumSpec;
+        var textNode = el._fgNumNode;
+        if (spec && textNode) {
+          runCountUp(textNode, spec);
+        }
+      }
+    }, { threshold: 0.12 });
+
+    for (var n = 0; n < numEls.length; n++) {
+      var ne = numEls[n];
+      if (ne.getAttribute('data-fg-num') === '1') continue;
+      var first = ne.firstChild;
+      if (!first || first.nodeType !== 3) continue;
+      var parsed = parseAnimatableNumber(first.nodeValue);
+      if (!parsed) continue;
+      ne.setAttribute('data-fg-num', '1');
+      ne._fgNumSpec = parsed;
+      ne._fgNumNode = first;
+      var nr = ne.getBoundingClientRect();
+      if (nr.top < vh && nr.bottom > 0 && nr.width > 0) {
+        runCountUp(first, parsed);
+      } else {
+        numObs.observe(ne);
+      }
+    }
+
+    // 3. Staggered fade-up reveal for below-the-fold cards (never hides above-the-fold)
+    var cards = scope.querySelectorAll('.v-card, .ev-card, .bp-kpi, .kpi');
+    var revObs = new IntersectionObserver(function (entries, obs) {
+      for (var i = 0; i < entries.length; i++) {
+        if (!entries[i].isIntersecting) continue;
+        var el = entries[i].target;
+        el.classList.add('fg-in');
+        obs.unobserve(el);
+      }
+    }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+
+    var hiddenCards = [];
+    for (var k = 0; k < cards.length; k++) {
+      var card = cards[k];
+      if (card.getAttribute('data-fg-rev') === '1') continue;
+      card.setAttribute('data-fg-rev', '1');
+      var cr = card.getBoundingClientRect();
+      if (cr.top <= vh * 0.92 || cr.height === 0) continue;
+      card.style.setProperty('--fg-i', String(k % 5));
+      card.classList.add('fg-rev-ready');
+      revObs.observe(card);
+      hiddenCards.push(card);
+    }
+
+    // Safety net: ensure no card ever remains invisible if scroll container is non-standard
+    if (hiddenCards.length > 0) {
+      setTimeout(function () {
+        for (var s = 0; s < hiddenCards.length; s++) {
+          var rect = hiddenCards[s].getBoundingClientRect();
+          if (rect.top < (window.innerHeight || 800) + 80) {
+            hiddenCards[s].classList.add('fg-in');
+          }
+        }
+      }, 1500);
+    }
   }
 
   function scanShadowRoots() {
@@ -239,9 +445,16 @@
   function init() {
     mountSwitcher();
     scanShadowRoots();
+    initMotion(document);
     window.addEventListener('hashchange', function () {
-      setTimeout(scanShadowRoots, 0);
-      setTimeout(scanShadowRoots, 120);
+      setTimeout(function () {
+        scanShadowRoots();
+        initMotion(document);
+      }, 20);
+      setTimeout(function () {
+        scanShadowRoots();
+        initMotion(document);
+      }, 160);
     });
   }
 
