@@ -96,6 +96,7 @@
       if (root.lastChild !== existing) {
         root.appendChild(existing);
       }
+      rewriteSheetLinks(root);
       return;
     }
     var link = document.createElement('link');
@@ -103,7 +104,107 @@
     link.href = BRAND_CSS_HREF;
     link.setAttribute('data-fg-brand-ci', '1');
     root.appendChild(link);
+    rewriteSheetLinks(root);
     initMotion(root);
+  }
+
+  // --------------------------------------------------------------------------
+  // Multilingual Google Sheets Link Rewriter (TH -> EN / ZH with exact #gid)
+  // --------------------------------------------------------------------------
+  var TH_SURVEY_ID = '1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg';
+  var TH_DEALERS_ID = '1-m5dvA6dCtY_Tz3vXRdnkHvPlgvylCq_NZ9Lgdv-G10';
+
+  var SHEET_IDS = {
+    survey: {
+      en: '1JGpdBlFKJtpYLkKZAy8kkNzCuKqvocu19HqsYuPp9TQ',
+      zh: '1XFbS8-o45Z6vCTg7vVgGJfOLcROn8Ohq5eoGrGpjo_E'
+    },
+    dealers: {
+      en: '1D4DCZn_sBgrq-96-Kh4VuN7lwFLrjyaFtydlY3oMv60',
+      zh: '1LJGpXRmmNCEBTuWzwZjbg6ci6CPlha5Z2cDRDoNSBeA'
+    }
+  };
+
+  var SURVEY_GIDS = {
+    en: {
+      '766482968': '1019087010',
+      '5578068': '2012866101',
+      '168633547': '546117944',
+      '1623320800': '273595179',
+      '1930278937': '1865093343',
+      '1317197810': '1508466843',
+      '1624136348': '809986778',
+      '219592638': '1451117322',
+      '402683831': '1702461609',
+      '1013341294': '1336748665',
+      '1075178435': '1151054788',
+      '118483278': '1270433495',
+      '1152342656': '383148679',
+      '1640139506': '140867130',
+      '1464059802': '2082858727',
+      '448474723': '1452437793',
+      '1412304489': '845182291',
+      '1152474811': '2159440',
+      '104624306': '871651194',
+      '1443631950': '939896602',
+      '1730680440': '862231884',
+      '782817456': '554942850'
+    },
+    zh: {
+      '766482968': '223904598',
+      '5578068': '2102064834',
+      '168633547': '420336226',
+      '1623320800': '1496657727',
+      '1930278937': '1227749051',
+      '1317197810': '619390140',
+      '1624136348': '425719295',
+      '219592638': '1888820697',
+      '402683831': '1084254085',
+      '1013341294': '488421867',
+      '1075178435': '1409760686',
+      '118483278': '216963192',
+      '1152342656': '277094964',
+      '1640139506': '1838703592',
+      '1464059802': '1323560717',
+      '448474723': '1887558684',
+      '1412304489': '869297889',
+      '1152474811': '1611601274',
+      '104624306': '1059335307',
+      '1443631950': '1390660800',
+      '1730680440': '494845558',
+      '782817456': '207832159'
+    }
+  };
+
+  function rewriteSheetUrl(href, lang) {
+    if (!href || (lang !== 'en' && lang !== 'zh')) return href;
+    if (href.indexOf(TH_SURVEY_ID) !== -1) {
+      var next = href.replace(TH_SURVEY_ID, SHEET_IDS.survey[lang]);
+      var gidMap = SURVEY_GIDS[lang];
+      next = next.replace(/([#?&]gid=)(\d+)/g, function (_, prefix, gid) {
+        return prefix + (gidMap[gid] || gid);
+      });
+      return next;
+    }
+    if (href.indexOf(TH_DEALERS_ID) !== -1) {
+      return href.replace(TH_DEALERS_ID, SHEET_IDS.dealers[lang]);
+    }
+    return href;
+  }
+
+  function rewriteSheetLinks(scope) {
+    if (loc.lang !== 'en' && loc.lang !== 'zh') return;
+    if (!scope || typeof scope.querySelectorAll !== 'function') return;
+    var links = scope.querySelectorAll('a[href*="docs.google.com/spreadsheets/d/"]');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      var orig = a.getAttribute('href');
+      var updated = rewriteSheetUrl(orig, loc.lang);
+      if (updated !== orig) {
+        a.setAttribute('href', updated);
+        a.setAttribute('data-fg-sheet-lang', loc.lang);
+      }
+    }
   }
 
   // --------------------------------------------------------------------------
@@ -445,14 +546,17 @@
   function init() {
     mountSwitcher();
     scanShadowRoots();
+    rewriteSheetLinks(document);
     initMotion(document);
     window.addEventListener('hashchange', function () {
       setTimeout(function () {
         scanShadowRoots();
+        rewriteSheetLinks(document);
         initMotion(document);
       }, 20);
       setTimeout(function () {
         scanShadowRoots();
+        rewriteSheetLinks(document);
         initMotion(document);
       }, 160);
     });
