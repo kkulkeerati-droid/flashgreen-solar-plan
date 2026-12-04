@@ -752,7 +752,6 @@ body::before{background:#1A1612!important}
 <a href="#bizplan">Business Plan + Calculator</a>
 <a href="plan.html#financials">3-Case Financial Forecast</a>
 <a href="plan.html#risks">Risks</a>
-<a href="plan.html#summary">Approval Request</a>
 </div></details>
 </div><a class="ev-tab" href="data-request.html">Company Data Request</a></div></nav>
 <script id="ev-navjs">(function(){var n=document.getElementById("evnav");if(!n)return;var ds=[].slice.call(n.querySelectorAll("details"));function shut(x){ds.forEach(function(d){if(d!==x)d.open=false})}ds.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)shut(d)})});document.addEventListener("click",function(e){if(!n.contains(e.target))shut(null)});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;ds.forEach(function(d){if(d.open){d.open=false;d.querySelector("summary").focus()}})});
@@ -794,11 +793,10 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <a class="ev-card" href="calls.html"><div class="ci"><img src="../hero/solar-card-10-sales-call-day-16x9.jpg" alt="" loading="lazy"></div><div class="cb"><h3>10 · Dealer Outreach Call Scripts</h3><p>3 script versions for Grade A/B/C dealers, objection-handling playbooks, and 7 items required from headquarters before dialing.</p><span class="ev-tag">For Sales Team</span></div></a>
 <a class="ev-card" href="#playbook"><div class="ci"><img src="../hero/solar-card-11-competitor-strategy-day-16x9.jpg" alt="" loading="lazy"></div><div class="cb"><h3>11 · Competitors &amp; Playbook</h3><p>How 7 Chinese and 5 Thai competitors scale fast across 13 tactics, our counter-moves, and a 30/60/90-day readiness checklist.</p><span class="ev-tag">Fully Sourced</span></div></a>
 <a class="ev-card" href="#bizplan"><div class="ci"><img src="../hero/solar-card-12-payback-calculator-day-16x9.jpg" alt="" loading="lazy"></div><div class="cb"><h3>12 · Business Plan + Calculator</h3><p>Homeowner payback, dealer funnel, CAC/LTV, 12-month cash flow, and electricity-tariff sensitivity — every input is adjustable.</p><span class="ev-tag">Interactive Calculator</span></div></a>
-<a class="ev-card" href="plan.html#summary"><div class="ci"><img src="../hero/solar-card-13-board-approval-day-16x9.jpg" alt="" loading="lazy"></div><div class="cb"><h3>13 · Approval · Financials · Risks</h3><p>Capital requirement, projected returns, 3-case break-even analysis, and risk register with mitigation plans.</p><span class="ev-tag">Model Assumptions</span></div></a>
+<a class="ev-card" href="plan.html#financials"><div class="ci"><img src="../hero/solar-card-13-board-approval-day-16x9.jpg" alt="" loading="lazy"></div><div class="cb"><h3>13 · Finance &amp; Risk</h3><p>Capital requirement, projected returns, 3-case break-even analysis, and risk register with mitigation plans.</p><span class="ev-tag">Model Assumptions</span></div></a>
 <a class="ev-card" href="plan-2027.html"><div class="ci"><img src="../hero/solar-card-14-plan-2027-day-16x9.jpg" alt="" loading="lazy"></div><div class="cb"><h3>14 · 2027 Market-Capture Plan</h3><p>First 30 days before registration closes · 2027 battleground · 12 capabilities to add · Dealer offer vs. competitors · 3 post-Jan 31 scenarios · Bottom-up targets + 18-slide board deck.</p><span class="ev-tag">Next-Year Plan + Deck</span></div></a>
 </div>
 <div class="ev-split">
-<div class="ev-box"><h3>What We Are Requesting Approval For</h3><ol><li>Launch the AI-powered dealer acquisition pilot under the 13-month plan (Dec 2026 – Dec 2027).</li><li>Minimum cash reserve of 874,923 THB — equal to peak cumulative cash outflow in the Base Case over 12 months (Conservative Case: 1,436,769 THB).</li><li>Base Case targets: 25 active selling dealers · 168 systems · 5.4x LTV/CAC · Base Case does not yet reach cumulative break-even within 12 months.</li><li>90-day stage gates evaluated strictly on active selling dealers.</li></ol><p class="ev-note" style="margin-top:10px">All figures are modeling assumptions from the Full Plan, pending verified unit costs and actual close rates from the company.</p></div>
 <div class="ev-box"><h3>Information Still Needed from the Company</h3><ul><li>Whether solar panels have obtained TISI (TIS) certification</li><li>Panel/inverter warranty terms and who handles warranty claims</li><li>Minimum order quantity (MOQ), stock availability, and lead times</li><li>Dealer pricing tiers and credit terms</li><li>Unit cost per system and actual sales close rates</li></ul></div>
 </div>
 <p class="ev-note">All documents represent plans and targets, not actual results. Every figure carries a cited source or an "Assumption" tag on its respective page.</p>
@@ -2026,7 +2024,7 @@ header.solar-band h1 span{color:var(--sun-on-panel)}
 
 <div class="wrap">
 <nav class="topnav" aria-label="Table of contents">
-  <a href="#summary">Overview</a><a href="#map">System</a><a href="#st1">Acquire</a><a href="#st2">Train</a><a href="#st3">Sell</a><a href="#st4">After-Sales</a><a href="#st5">Analytics</a><a href="#st6">Back Office</a><a href="#road">90-Day Plan</a><a href="#invest">Budget</a><a href="#risk">Risks</a><a href="#ask">Approvals</a><a href="#evidence">Evidence</a>
+  <a href="#summary">Overview</a><a href="#map">System</a><a href="#st1">Acquire</a><a href="#st2">Train</a><a href="#st3">Sell</a><a href="#st4">After-Sales</a><a href="#st5">Analytics</a><a href="#st6">Back Office</a><a href="#road">90-Day Plan</a><a href="#invest">Budget</a><a href="#risk">Risks</a><a href="#evidence">Evidence</a>
 </nav>
 
 <header class="hero card solar-band" id="summary">
@@ -2277,18 +2275,6 @@ header.solar-band h1 span{color:var(--sun-on-panel)}
     <div class="risk card"><div class="rh"><span><svg class="ic"><use href="#i-alert"/></svg></span><h3>Personal Data (PDPA)</h3></div><p>Electricity bills contain customer names and addresses</p><p class="fix">Disclose purpose · collect minimum data · honor deletion requests · avoid sending unnecessary PII to AI</p></div>
     <div class="risk card"><div class="rh"><span><svg class="ic"><use href="#i-alert"/></svg></span><h3>Data Trapped in Sales Reps' Personal LINE</h3></div><p>Blocks AI automation and loses history when staff depart</p><p class="fix">Mandate LINE OA and central database from day one · assign 1 backup system owner</p></div>
   </div>
-</section>
-
-<section id="ask">
-  <div class="sec-head"><span class="pill">Shareholder Decisions</span><h2>4 Items for Approval</h2></div>
-  <div class="asks">
-    <div class="ask card"><span class="n">1</span><p><b>Tier 2 Budget for 90 Days</b>Review at the Month 3 gate before approving Tier 3 expansion</p></div>
-    <div class="ask card"><span class="n">2</span><p><b>1 Dedicated AI System Owner</b>Accountable for the central database and automation workflows</p></div>
-    <div class="ask card"><span class="n">3</span><p><b>Data Ownership Policy</b>All dealer and lead data belongs to the company and lives strictly in the central database</p></div>
-    <div class="ask card"><span class="n">4</span><p><b>Pilot Influencer Campaign</b>3–4 YouTube channels in Month 2 to build awareness and feed leads into the system</p></div>
-  </div>
-  <div class="cross card"><p>Explore the YouTube influencer campaign plan and its 12 AI workflows</p><a href="#youtube">Open Solar Creator Playbook →</a></div>
-  <div class="cross card"><p>16 vetted Thai agencies and the top 3 to meet first</p><a href="#agency">Open Solar Agency Shortlist →</a></div>
 </section>
 
 
