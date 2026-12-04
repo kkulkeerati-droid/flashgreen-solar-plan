@@ -1,14 +1,14 @@
 /* ==========================================================================
-   FLASH GREEN — Multilingual Switcher (TH | EN | 中文) & Shadow DOM CI Bridge
+   FLASH GREEN — Multilingual Compact Dropdown (TH / EN / 中文) & Shadow CI
    ========================================================================== */
 (function () {
   'use strict';
 
   var STORAGE_KEY = 'fg_lang';
   var LANGS = [
-    { code: 'th', label: 'TH', title: 'ภาษาไทย' },
-    { code: 'en', label: 'EN', title: 'English' },
-    { code: 'zh', label: '中文', title: '简体中文' }
+    { code: 'th', short: 'TH', label: 'ไทย (TH)', title: 'ภาษาไทย' },
+    { code: 'en', short: 'EN', label: 'English (EN)', title: 'English' },
+    { code: 'zh', short: '中文', label: '中文 (简体)', title: '简体中文' }
   ];
 
   function normalizeLang(val) {
@@ -26,18 +26,14 @@
     var last = parts[parts.length - 1] || '';
     var filename = last && last.indexOf('.') !== -1 ? last : 'index.html';
 
-    // Check if the immediate parent directory is /en/ or /zh/
     var parentDir = parts.length >= 2 ? parts[parts.length - 2].toLowerCase() : '';
-    var pathLang = null;
+    var pathLang = 'th';
     if (parentDir === 'en') pathLang = 'en';
     else if (parentDir === 'zh') pathLang = 'zh';
-    else pathLang = 'th';
 
-    // Cross-check <html lang> when path does not clearly indicate en/zh
     if (pathLang === 'th') {
       var htmlLang = normalizeLang(document.documentElement.getAttribute('lang'));
       if (htmlLang === 'en' || htmlLang === 'zh') {
-        // Only trust htmlLang if pathname actually contains /en/ or /zh/
         if (/\/en(\/|$)/i.test(pathname)) pathLang = 'en';
         else if (/\/zh(\/|$)/i.test(pathname)) pathLang = 'zh';
       }
@@ -83,8 +79,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // Shadow DOM Brand CI Bridge: ensures fg-brand.css is loaded inside open
-  // shadow roots (e.g., index.html embedded tabs) across TH, EN, and ZH.
+  // Shadow DOM Brand CI Bridge
   // --------------------------------------------------------------------------
   function resolveBrandCssHref() {
     var link = document.querySelector('link[href*="fg-brand.css"]');
@@ -98,7 +93,6 @@
     if (!root || typeof root.querySelector !== 'function') return;
     var existing = root.querySelector('link[data-fg-brand-ci="1"]');
     if (existing) {
-      // Keep it as the last child so it wins cascade order
       if (root.lastChild !== existing) {
         root.appendChild(existing);
       }
@@ -120,7 +114,6 @@
     }
   }
 
-  // Wrap Element.prototype.attachShadow so future tabs automatically get fg-brand.css
   if (typeof Element !== 'undefined' && Element.prototype && Element.prototype.attachShadow) {
     var origAttachShadow = Element.prototype.attachShadow;
     Element.prototype.attachShadow = function (init) {
@@ -139,36 +132,95 @@
   }
 
   // --------------------------------------------------------------------------
-  // Render the TH | EN | 中文 segmented language switcher
+  // Compact Dropdown Language Switcher (Globe + TH/EN/中文 + Caret)
   // --------------------------------------------------------------------------
   function mountSwitcher() {
     if (document.querySelector('.fg-lang-sw')) return;
 
+    var currentItem = LANGS[0];
+    for (var i = 0; i < LANGS.length; i++) {
+      if (LANGS[i].code === loc.lang) {
+        currentItem = LANGS[i];
+        break;
+      }
+    }
+
     var wrap = document.createElement('div');
     wrap.className = 'fg-lang-sw';
-    wrap.setAttribute('role', 'group');
-    wrap.setAttribute('aria-label', 'Language switcher');
+    wrap.setAttribute('data-lang-current', currentItem.code);
+
+    var trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'fg-lang-btn';
+    trigger.setAttribute('aria-haspopup', 'menu');
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.setAttribute('aria-label', 'Switch language (' + currentItem.label + ')');
+    trigger.title = currentItem.label;
+    trigger.innerHTML =
+      '<svg class="fg-lang-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="10"></circle>' +
+      '<path d="M2 12h20"></path>' +
+      '<path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>' +
+      '</svg>' +
+      '<span class="fg-lang-cur">' + currentItem.short + '</span>' +
+      '<span class="fg-lang-caret" aria-hidden="true"></span>';
+
+    var menu = document.createElement('div');
+    menu.className = 'fg-lang-menu';
+    menu.setAttribute('role', 'menu');
+    menu.setAttribute('aria-label', 'Language options');
+    menu.hidden = true;
+
+    function setOpen(open) {
+      menu.hidden = !open;
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) wrap.classList.add('open');
+      else wrap.classList.remove('open');
+    }
 
     LANGS.forEach(function (item) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.textContent = item.label;
-      btn.title = item.title;
-      btn.setAttribute('data-lang', item.code);
-      if (item.code === loc.lang) {
-        btn.setAttribute('aria-current', 'true');
-        btn.setAttribute('aria-pressed', 'true');
-      } else {
-        btn.setAttribute('aria-pressed', 'false');
-      }
-      btn.addEventListener('click', function () {
+      var opt = document.createElement('button');
+      opt.type = 'button';
+      opt.className = 'fg-lang-opt';
+      opt.setAttribute('role', 'menuitemradio');
+      opt.setAttribute('data-lang', item.code);
+      var isCurrent = item.code === loc.lang;
+      opt.setAttribute('aria-checked', isCurrent ? 'true' : 'false');
+      if (isCurrent) opt.setAttribute('aria-current', 'true');
+      opt.innerHTML =
+        '<span class="fg-lang-opt-label">' + item.label + '</span>' +
+        '<span class="fg-lang-check" aria-hidden="true">' + (isCurrent ? '✓' : '') + '</span>';
+
+      opt.addEventListener('click', function () {
         saveLang(item.code);
+        setOpen(false);
         if (item.code === loc.lang) return;
         var nextUrl = buildTargetUrl(loc.lang, item.code, loc.filename, window.location.hash);
         window.location.href = nextUrl;
       });
-      wrap.appendChild(btn);
+      menu.appendChild(opt);
     });
+
+    trigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setOpen(menu.hidden);
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!menu.hidden && !wrap.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hidden) {
+        setOpen(false);
+        trigger.focus();
+      }
+    });
+
+    wrap.appendChild(trigger);
+    wrap.appendChild(menu);
 
     var navInner = document.querySelector('#evnav .ev-in');
     if (navInner) {

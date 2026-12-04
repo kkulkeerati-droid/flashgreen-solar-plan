@@ -245,55 +245,132 @@ body #evnav,
   box-shadow: 0 0 0 2px #0A170C, 0 0 0 4px #A2F605 !important;
 }
 
-/* 4. Language Switcher Pill (TH | EN | 中文) */
+/* 4. Compact Language Dropdown (🌐 TH ▾ / EN ▾ / 中文 ▾) */
 #evnav .fg-lang-sw,
 .fg-lang-sw {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  padding: 3px;
+  flex: none;
+  margin-left: 4px;
+}
+
+#evnav .fg-lang-btn,
+.fg-lang-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 11px;
   border-radius: 999px;
   background: #112414;
   border: 1px solid #234227;
-  flex: none;
-  margin-left: 6px;
+  color: #EEF6EC;
+  font-family: "IBM Plex Sans Thai", "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
 
-#evnav .fg-lang-sw button,
-.fg-lang-sw button {
+#evnav .fg-lang-btn:hover,
+#evnav .fg-lang-sw.open .fg-lang-btn,
+.fg-lang-btn:hover,
+.fg-lang-sw.open .fg-lang-btn {
+  border-color: #A2F605;
+  background: rgba(162, 246, 5, 0.12);
+  color: #FFFFFF;
+}
+
+#evnav .fg-lang-btn:focus-visible,
+.fg-lang-btn:focus-visible {
+  outline: 2px solid #A2F605;
+  outline-offset: 2px;
+}
+
+.fg-lang-ico {
+  color: #A2F605;
+  flex: none;
+}
+
+.fg-lang-caret {
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid #A2F605;
+  border-bottom: 2px solid #A2F605;
+  transform: translateY(-1.5px) rotate(45deg);
+  transition: transform 0.15s ease;
+  flex: none;
+}
+
+.fg-lang-sw.open .fg-lang-caret {
+  transform: translateY(1.5px) rotate(-135deg);
+}
+
+.fg-lang-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 154px;
+  display: grid;
+  gap: 2px;
+  padding: 5px;
+  background: #112414;
+  border: 1px solid #279F02;
+  border-radius: 12px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
+  z-index: 1050;
+}
+
+.fg-lang-menu[hidden] {
+  display: none !important;
+}
+
+.fg-lang-opt {
   appearance: none;
   border: 0;
   background: transparent;
-  color: #CFE2D1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  color: #D7E8D8;
   font-family: "IBM Plex Sans Thai", "IBM Plex Sans", system-ui, sans-serif;
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1;
-  padding: 7px 10px;
-  min-height: 32px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: left;
   white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
 }
 
-#evnav .fg-lang-sw button:hover,
-.fg-lang-sw button:hover {
+.fg-lang-opt:hover {
+  background: #1B3820;
   color: #FFFFFF;
-  background: rgba(162, 246, 5, 0.14);
 }
 
-#evnav .fg-lang-sw button[aria-current="true"],
-.fg-lang-sw button[aria-current="true"] {
+.fg-lang-opt[aria-checked="true"] {
   background: #A2F605;
   color: #062108;
   font-weight: 700;
 }
 
-#evnav .fg-lang-sw button:focus-visible,
-.fg-lang-sw button:focus-visible {
+.fg-lang-opt:focus-visible {
   outline: 2px solid #A2F605;
-  outline-offset: 2px;
+  outline-offset: 1px;
+}
+
+.fg-lang-check {
+  font-weight: 800;
+  font-size: 13px;
 }
 
 .fg-lang-sw.fg-lang-float {
@@ -301,8 +378,81 @@ body #evnav,
   right: max(14px, env(safe-area-inset-right, 0px));
   bottom: max(14px, env(safe-area-inset-bottom, 0px));
   z-index: 9999;
+}
+
+.fg-lang-sw.fg-lang-float .fg-lang-btn {
   box-shadow: 0 10px 28px rgba(4, 24, 8, 0.42);
   border-color: #279F02;
+}
+
+.fg-lang-sw.fg-lang-float .fg-lang-menu {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
+/* Keep #evnav strictly on 1 single row on desktop (>= 1024px) across TH / EN / ZH */
+@media (min-width: 1024px) {
+  #evnav .ev-in {
+    max-width: 1380px !important;
+    flex-wrap: nowrap !important;
+    gap: 8px 10px !important;
+  }
+  #evnav a.evb {
+    flex-shrink: 0;
+    padding-right: 4px;
+  }
+  #evnav .ev-gs {
+    flex-wrap: nowrap !important;
+    gap: 5px !important;
+    min-width: 0;
+  }
+  #evnav summary {
+    padding: 7px 11px !important;
+    font-size: 13.5px !important;
+    gap: 6px !important;
+    white-space: nowrap !important;
+  }
+  #evnav a.ev-tab {
+    margin-left: auto;
+    padding: 7px 13px !important;
+    font-size: 13.5px !important;
+    flex-shrink: 0;
+    white-space: nowrap !important;
+  }
+  #evnav .fg-lang-sw {
+    flex-shrink: 0;
+    margin-left: 4px;
+  }
+}
+
+@media (max-width: 1260px) {
+  #evnav .evb-sub {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1150px) {
+  #evnav .ev-in {
+    gap: 6px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  #evnav .evb-wm {
+    width: 82px !important;
+  }
+  #evnav summary {
+    padding: 6px 9px !important;
+    font-size: 12.5px !important;
+    gap: 5px !important;
+  }
+  #evnav a.ev-tab {
+    padding: 6px 10px !important;
+    font-size: 12.5px !important;
+  }
+  #evnav .fg-lang-btn {
+    padding: 6px 9px !important;
+    font-size: 12px !important;
+  }
 }
 
 @media (max-width: 640px) {
@@ -317,10 +467,10 @@ body #evnav,
   #evnav .ev-gs {
     order: 2;
   }
-  #evnav .fg-lang-sw button {
-    padding: 6px 8px;
+  #evnav .fg-lang-btn {
+    padding: 6px 9px;
     font-size: 12px;
-    min-height: 30px;
+    min-height: 34px;
   }
 }
 
