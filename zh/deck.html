@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Solar Dealer Engine · 股东演示文稿</title><meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap');
+/* Solar Dealer Deck · 与 solar-dealer-ai-shareholder 页面统一主题（solar-theme tokens）· 市场数据源自 solar-market-research.md（2026年11月30日） */
+:root{--bg:#F2F6FA;--surface:#FFFFFF;--soft:#E6EEF6;--line:#D3DFEB;--ink:#13233A;--muted:#42536A;--faint:#5A6A80;--sky:#1D5FA6;--sky-soft:#E2EDF8;--sky-ink:#164C86;--sun:#C97A06;--sun-soft:#FDF1D8;--sun-ink:#7A4800;--mint:#2B7A4E;--mint-soft:#E1F2E8;--mint-ink:#1D5A39;--coral:#B5452C;--coral-soft:#F9E5DF;--coral-ink:#87301D;--shadow:0 1px 2px rgba(19,35,58,.05),0 4px 14px rgba(19,35,58,.06);--panel-deep:#123E6E;--cellline:rgba(255,255,255,.10);--on-panel:#F4F8FD;--on-panel-muted:#C3D4E8;--sun-on-panel:#F2B540;--on-sun:#241600;--on-fill:#FFFFFF;--sunk:var(--soft);
+  --f-display:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --navh:56px;--padl:max(16px,env(safe-area-inset-left,0px));--padr:max(16px,env(safe-area-inset-right,0px));color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0C1522;--surface:#132134;--soft:#1A2B42;--line:#2A3D57;--ink:#E6EDF6;--muted:#A7B5C8;--faint:#8E9DB2;--sky:#7EB2EC;--sky-soft:#1C3554;--sky-ink:#BFD9F6;--sun:#F2B540;--sun-soft:#3A2C12;--sun-ink:#F7D597;--mint:#78C79C;--mint-soft:#193A2A;--mint-ink:#BDE6CF;--coral:#EC9886;--coral-soft:#3D2520;--coral-ink:#F5C9BE;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);--panel-deep:#0A2440;--cellline:rgba(255,255,255,.07);--on-panel:#F4F8FD;--on-panel-muted:#C3D4E8;--sun-on-panel:#F2B540;--on-sun:#241600;--on-fill:#0C1522;--sunk:var(--soft);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1522;--surface:#132134;--soft:#1A2B42;--line:#2A3D57;--ink:#E6EDF6;--muted:#A7B5C8;--faint:#8E9DB2;--sky:#7EB2EC;--sky-soft:#1C3554;--sky-ink:#BFD9F6;--sun:#F2B540;--sun-soft:#3A2C12;--sun-ink:#F7D597;--mint:#78C79C;--mint-soft:#193A2A;--mint-ink:#BDE6CF;--coral:#EC9886;--coral-soft:#3D2520;--coral-ink:#F5C9BE;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);--panel-deep:#0A2440;--cellline:rgba(255,255,255,.07);--on-panel:#F4F8FD;--on-panel-muted:#C3D4E8;--sun-on-panel:#F2B540;--on-sun:#241600;--on-fill:#0C1522;--sunk:var(--soft);color-scheme:dark}
+
+*{box-sizing:border-box}
+html{overflow-x:clip}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.6;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.3;margin:0;text-wrap:balance}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+a{color:var(--sky-ink);text-underline-offset:2px}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+
+/* ---------- deck frame ---------- */
+.deck{position:fixed;left:0;right:0;top:0;bottom:calc(var(--navh) + env(safe-area-inset-bottom,0px));overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:clamp(18px,3.4vh,34px) var(--padr) 20px var(--padl)}
+.slide.on{display:flex;animation:in .32s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.inner{width:100%;max-width:1180px;margin:auto;min-width:0}
+
+.sh{margin-bottom:clamp(12px,2.2vh,20px)}
+.kick{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.04em;color:var(--sky-ink);display:flex;align-items:center;gap:.55em;margin-bottom:6px}
+.kick::before{content:"";flex:none;width:.6em;height:.6em;border-radius:50%;background:var(--sun)}
+h2{font-size:clamp(1.3rem,2.45vw,1.9rem)}
+.sub{color:var(--muted);font-size:.88rem;margin-top:6px}
+h3{font-size:1rem}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.card h3{margin-bottom:10px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.g32{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px}
+.g23{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px}
+.stack{display:grid;gap:12px;align-content:start;min-width:0}
+.mt{margin-top:14px}
+
+/* confidence caption under each number */
+.cf{display:block;font-size:.72rem;line-height:1.45;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.na{border:1px dashed var(--faint);border-radius:12px;padding:9px 12px;font-size:.84rem;color:var(--muted);background:var(--sunk);line-height:1.5}
+.na b{color:var(--coral-ink);font-weight:600;margin-right:.35em}
+.assume{border-radius:12px;padding:9px 12px;font-size:.84rem;background:var(--sun-soft);color:var(--sun-ink);line-height:1.5}
+.assume b{font-weight:600}
+.conflict{border-left:4px solid var(--coral);background:var(--coral-soft);color:var(--coral-ink);border-radius:0 12px 12px 0;padding:9px 12px;font-size:.84rem;line-height:1.5}
+.conflict b{font-weight:600}
+
+.stat b{display:block;font-family:var(--f-display);font-size:1.35rem;font-weight:600;line-height:1.2;color:var(--sky-ink);font-variant-numeric:tabular-nums}
+.stat > span:not(.cf){display:block;font-size:.88rem;line-height:1.5;margin-top:2px}
+
+.facts li{padding:9px 0;border-top:1px solid var(--line);font-size:.9rem;line-height:1.5}
+.facts li:first-child{border-top:0;padding-top:0}
+.facts li > b{font-family:var(--f-display);font-size:1.08rem;color:var(--sky-ink);margin-right:.3em;font-variant-numeric:tabular-nums}
+.ticks li{position:relative;padding:5px 0 5px 22px;font-size:.92rem;line-height:1.5}
+.ticks li::before{content:"";position:absolute;left:3px;top:.85em;width:9px;height:9px;border-radius:50%;background:var(--c,var(--sky))}
+.ticks.warn{--c:var(--coral)}
+.ticks.ok{--c:var(--mint)}
+.note{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.55}
+.bottomline{margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--panel-deep);color:var(--on-panel);font-size:.92rem;line-height:1.55;background-image:repeating-linear-gradient(90deg,var(--cellline) 0 1px,transparent 1px 44px),repeating-linear-gradient(0deg,var(--cellline) 0 1px,transparent 1px 44px)}
+.bottomline b{color:var(--sun-on-panel);margin-right:.4em}
+
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:var(--muted)}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c)}
+
+/* ---------- horizontal bars (market) ---------- */
+.hb{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.hb:first-child{border-top:0;padding-top:4px}
+.hb-l{font-family:var(--f-display);font-weight:600;line-height:1.3;font-size:.95rem}
+.hb-l small{display:block;font-family:var(--f-body);font-weight:400;font-size:.76rem;color:var(--muted)}
+.hb-t{height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.hb-f{height:100%;width:var(--v);background:var(--c,var(--sky));border-radius:6px}
+.hb-f.tgt{background:repeating-linear-gradient(135deg,var(--sun) 0 5px,transparent 5px 11px);box-shadow:inset 0 0 0 2px var(--sun)}
+.hb-v{font-family:var(--f-display);font-weight:600;font-variant-numeric:tabular-nums;min-width:4.6em;text-align:right;font-size:1.05rem}
+.hb .cf{grid-column:2/-1;margin:0}
+.axis{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 4.6em;gap:14px;font-family:var(--f-mono);font-size:.68rem;color:var(--muted);margin-top:2px}
+.axis div{display:flex;justify-content:space-between}
+
+/* ---------- progress / split ---------- */
+.prog{height:20px;background:var(--soft);border-radius:10px;overflow:hidden;margin:8px 0 4px}
+.prog i{display:block;height:100%;width:var(--v);min-width:6px;background:var(--sun);border-radius:10px}
+.split{display:flex;height:34px;border-radius:10px;overflow:hidden;gap:2px;margin:8px 0 4px}
+.split div{display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:600;font-size:.84rem;white-space:nowrap;overflow:hidden;min-width:0;padding:0 6px}
+.big{font-family:var(--f-display);font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:700;line-height:1.1;color:var(--sun-ink);font-variant-numeric:tabular-nums}
+.big small{font-size:.45em;font-weight:500;color:var(--muted);margin-left:.3em}
+
+/* ---------- vertical grouped bars (payback) ---------- */
+.vchart{display:grid;grid-template-columns:2.2em minmax(0,1fr);column-gap:8px;margin-top:26px}
+.vy{position:relative;height:var(--ch,230px);font-family:var(--f-mono);font-size:.68rem;color:var(--muted)}
+.vy span{position:absolute;right:0;transform:translateY(50%)}
+.vplot{height:var(--ch,230px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:2px solid var(--faint);background-image:linear-gradient(to bottom,var(--line) 1px,transparent 1px);background-size:100% 25%}
+.vg{display:flex;justify-content:center;align-items:flex-end;gap:8px;height:100%;min-width:0}
+.vb{position:relative;width:clamp(22px,30%,58px);height:var(--h);border-radius:6px 6px 0 0;background:var(--sun)}
+.vb.n{background:var(--sky-soft);box-shadow:inset 0 0 0 2px var(--sky)}
+.vb i{position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);font-style:normal;font-family:var(--f-display);font-weight:600;font-size:.86rem;white-space:nowrap;color:var(--ink)}
+.vx{grid-column:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;font-size:.78rem;line-height:1.4;margin-top:6px}
+.vx b{display:block;font-family:var(--f-display);font-size:.9rem}
+.vx span{color:var(--muted)}
+.save{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;text-align:center}
+.save div{background:var(--sunk);border-radius:10px;padding:6px 4px;font-size:.74rem;color:var(--muted);line-height:1.35}
+.save b{display:block;font-family:var(--f-display);font-size:.95rem;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* ---------- dealers ---------- */
+.stk{display:flex;height:46px;border-radius:12px;overflow:hidden;gap:2px}
+.stk div{display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:600;font-size:.88rem;min-width:0;white-space:nowrap;overflow:hidden;padding:0 4px}
+.gA{background:var(--sun);color:var(--on-sun)}
+.gB{background:var(--sky);color:var(--on-fill)}
+.gC{background:var(--faint);color:var(--on-fill)}
+.grade{border-top:4px solid var(--c);}
+.grade .gh{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.grade .gh b{font-family:var(--f-display);font-size:1.25rem;color:var(--ink)}
+.grade .gh span{font-size:.8rem;color:var(--muted)}
+.grade p{font-size:.86rem;line-height:1.5}
+.rb{display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr) 2.4em;gap:8px;align-items:center;font-size:.78rem;line-height:1.35;padding:1px 0}
+.rb .t{height:9px;background:var(--soft);border-radius:5px;overflow:hidden}
+.rb .t i{display:block;height:100%;width:var(--v);background:var(--sky);border-radius:5px}
+.rb b{font-family:var(--f-mono);font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;gap:5px;align-items:baseline;background:var(--sunk);border-radius:999px;padding:3px 10px;font-size:.78rem;line-height:1.5}
+.chip b{font-family:var(--f-mono);font-weight:500}
+
+/* ---------- AI modules ---------- */
+.phase{display:grid;gap:8px;align-content:start}
+.phase > h3{display:flex;align-items:baseline;gap:8px;font-size:.98rem}
+.phase > h3 small{font-family:var(--f-body);font-weight:400;font-size:.76rem;color:var(--muted)}
+.mod{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;align-items:start}
+.mod code{grid-row:span 2;font-family:var(--f-mono);font-size:.72rem;background:var(--sky-soft);color:var(--sky-ink);border-radius:8px;padding:3px 7px;margin-top:2px}
+.mod b{font-family:var(--f-display);font-weight:600;font-size:.88rem;line-height:1.35}
+.mod span{font-size:.78rem;color:var(--muted);line-height:1.45}
+.mod.key{border-color:var(--sun);box-shadow:inset 3px 0 0 var(--sun)}
+.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ex div{font-size:.82rem;line-height:1.45;padding:8px 12px;border-radius:12px;background:var(--sunk)}
+.ex b{display:block;font-family:var(--f-display);color:var(--ink)}
+
+/* ---------- channels ---------- */
+.ch{display:flex;flex-direction:column;gap:8px}
+.ch .tag{align-self:flex-start;font-family:var(--f-mono);font-size:.72rem;border-radius:999px;padding:2px 10px;background:var(--sky-soft);color:var(--sky-ink)}
+.ch h3{font-size:1.1rem}
+.ch .k{font-family:var(--f-display);font-size:1.6rem;font-weight:700;color:var(--sun-ink);line-height:1.1}
+.ch .k small{font-size:.5em;font-weight:500;color:var(--muted);margin-left:.3em}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;font-size:.84rem}
+.flow span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.flow i{font-style:normal;color:var(--sun-ink);font-weight:700}
+
+/* ---------- 13 months ---------- */
+.roll{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.roll div{background:var(--sky-soft);border-radius:12px;padding:8px 10px;font-size:.78rem;line-height:1.45;color:var(--ink);min-width:0}
+.roll b{display:block;font-family:var(--f-display);font-size:.84rem;color:var(--sky-ink)}
+.roll em{display:block;font-style:normal;color:var(--mint-ink);font-weight:600;margin-top:2px}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mo{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:.78rem;line-height:1.45;min-width:0}
+.mo > b{display:block;font-family:var(--f-display);font-size:.92rem;color:var(--ink)}
+.mo .ev{display:block;margin-top:4px;color:var(--sky-ink);font-weight:500}
+.mo.key{border-color:var(--sun);box-shadow:inset 0 3px 0 var(--sun)}
+.mo.gate{background:var(--sky-soft)}
+
+/* ---------- budget + calculator ---------- */
+.tier{display:flex;flex-direction:column;gap:6px}
+.tier .pr{align-self:flex-start;font-family:var(--f-display);font-weight:600;font-size:1rem;color:var(--sun-ink);background:var(--sun-soft);border-radius:10px;padding:3px 12px}
+.tier p{font-size:.82rem;line-height:1.5}
+.tier.rec{outline:3px solid var(--sun);outline-offset:-1px}
+.rec-tag{align-self:flex-start;font-size:.72rem;font-weight:600;background:var(--sun);color:var(--on-sun);border-radius:999px;padding:1px 10px}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;align-items:end}
+.calc label{display:block;font-size:.8rem;color:var(--muted);line-height:1.4;margin-bottom:4px}
+.calc input{width:100%;max-width:13em;font-family:var(--f-display);font-size:1.1rem;font-weight:600;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.res{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:10px 14px;border-radius:12px;background:var(--mint-soft);color:var(--mint-ink)}
+.res output{font-family:var(--f-display);font-size:1.8rem;font-weight:700;line-height:1.1}
+.res span{font-size:.86rem}
+
+/* ---------- risk table ---------- */
+.rt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.rt > div{padding:6px 14px;border-top:1px solid var(--line);font-size:.83rem;line-height:1.45;min-width:0}
+.rt > .h{border-top:0;background:var(--sunk);font-family:var(--f-display);font-weight:600;font-size:.84rem}
+.rt .r b{display:block;font-family:var(--f-display);font-weight:600;font-size:.9rem}
+.rt .r .cf{display:inline;margin-left:.45em}
+.rt .g{background:color-mix(in srgb,var(--mint-soft) 55%,var(--surface))}
+.rt .g::before{content:"应对措施";display:none}
+
+/* ---------- asks + sources ---------- */
+.asks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ask{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start}
+.ask .n{grid-row:span 2;width:38px;height:38px;border-radius:12px;background:var(--sky);color:var(--on-fill);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:1.05rem}
+.ask b{font-family:var(--f-display);font-weight:600;font-size:1rem;line-height:1.4}
+.ask p{font-size:.86rem;color:var(--muted);line-height:1.5}
+.gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gates div{border-radius:12px;padding:8px 12px;background:var(--mint-soft);color:var(--mint-ink);font-size:.82rem;line-height:1.45}
+.gates b{display:block;font-family:var(--f-display);font-size:1.15rem;color:var(--mint-ink)}
+.req li{display:grid;grid-template-columns:1.8em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:.86rem;line-height:1.5}
+.req li:first-child{border-top:0;padding-top:0}
+.req li > i{font-style:normal;font-family:var(--f-mono);font-size:.74rem;color:var(--sky-ink);background:var(--sky-soft);border-radius:8px;text-align:center;padding:2px 0;align-self:start;margin-top:2px}
+.req li b{font-weight:600}
+.req li span{display:block;color:var(--muted);font-size:.8rem}
+.src{columns:3 280px;column-gap:22px;font-size:.78rem;line-height:1.5}
+.src li{break-inside:avoid;padding:5px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.src li b{font-weight:600}
+.src li span{color:var(--muted)}
+
+/* ---------- cover ---------- */
+.cover{padding:0;background:#0A2440;color:#F4F8FD}
+.cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 50%;z-index:0}
+.cover::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(9,30,54,.95) 0%,rgba(9,30,54,.86) 36%,rgba(9,30,54,.4) 66%,rgba(9,30,54,.08) 100%)}
+.cover .inner{position:relative;z-index:1;padding:clamp(20px,5vh,48px) var(--padr) 22px var(--padl)}
+.cover-in > *{max-width:640px}
+.cover .kick{color:#C3D4E8}
+.cover .kick::before{background:#F2B540}
+.cover h1{font-size:clamp(1.75rem,4.1vw,3.1rem);line-height:1.22;color:#F4F8FD}
+.cover h1 .tag-line{display:block;color:#F2B540}
+.nw{white-space:nowrap}
+.cover .lead{margin-top:14px;font-size:clamp(.95rem,1.4vw,1.06rem);line-height:1.65;color:#DCE7F4}
+.cstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.cstats div{border-top:2px solid rgba(242,181,64,.75);padding-top:8px;min-width:0}
+.cstats b{display:block;font-family:var(--f-display);font-size:1.45rem;font-weight:700;color:#F2B540;line-height:1.15}
+.cstats span{display:block;font-size:.78rem;line-height:1.45;color:#C3D4E8}
+.legend{margin-top:18px;font-size:.76rem;line-height:1.6;color:#C3D4E8}
+.hint{margin-top:6px;font-family:var(--f-mono);font-size:.72rem;color:#9FB3CC}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;height:calc(var(--navh) + env(safe-area-inset-bottom,0px));padding:0 var(--padr) env(safe-area-inset-bottom,0px) var(--padl);display:flex;align-items:center;gap:8px;background:var(--surface);border-top:1px solid var(--line)}
+.nb{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.nb:disabled{opacity:.35;cursor:default}
+.nb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dots{flex:1;min-width:0;display:flex;justify-content:center;align-items:center;gap:2px;overflow:hidden}
+.dot{flex:none;width:15px;height:30px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dot::before{content:"";width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .2s,background-color .2s}
+.dot:hover::before{background:var(--faint)}
+.dot[aria-current]::before{width:13px;background:var(--sun)}
+.ctr{flex:none;font-family:var(--f-mono);font-size:.8rem;color:var(--muted);min-width:4.4em;text-align:center;font-variant-numeric:tabular-nums}
+
+/* ---------- responsive ---------- */
+@media (min-width:861px) and (max-height:780px){.slide{padding-top:16px;padding-bottom:12px}.sh{margin-bottom:12px}.sub{margin-top:4px}}
+@media (max-width:980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.roll{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){
+  .g2,.g3,.g32,.g23,.asks,.ex{grid-template-columns:minmax(0,1fr)}
+  .gates{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+  .cover::after{background:linear-gradient(180deg,rgba(9,30,54,.25) 0%,rgba(9,30,54,.78) 34%,rgba(9,30,54,.95) 60%,rgba(9,30,54,.97) 100%)}
+  .cover .inner{margin:auto 0 0}
+  .cover-img{object-position:62% 30%}
+  .cstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .roll{grid-template-columns:minmax(0,1fr)}
+  .rt{grid-template-columns:minmax(0,1fr)}
+  .rt > .h + .h{display:none}
+  .rt .g{border-top:0;padding-top:0}
+  .rt .g::before{display:block;font-family:var(--f-display);font-weight:600;font-size:.74rem;color:var(--mint-ink)}
+}
+@media (max-width:560px){
+  body{font-size:15px}
+  .hb{grid-template-columns:minmax(0,1fr) auto}
+  .hb-l{grid-column:1/-1}
+  .hb .cf{grid-column:1/-1}
+  .axis{display:none}
+  .calc{grid-template-columns:minmax(0,1fr)}
+  .save{gap:6px}
+  .vchart{--ch:190px}
+  .g4{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){
+  .nav{gap:6px}
+  .nb{width:36px;height:36px}
+  .dot{width:11px}
+  .dot::before{width:6px;height:6px}
+  .dot[aria-current]::before{width:10px}
+  .ctr{min-width:3.6em;font-size:.76rem}
+}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.dot::before{transition:none}}
+@media print{
+  body{overflow:visible}
+  .deck{position:static}
+  .slide{position:relative;display:flex!important;inset:auto;min-height:100vh;break-after:page;overflow:visible}
+  .nav{display:none}
+}
+</style>
+<style id="ev-deck">/* ev-deck-skin — 与 AI Dealer Engine 统一的视觉皮肤 */
+:root{--bg:#F6F2EC;--surface:#FFFFFF;--soft:#EEE7DD;--line:#E0D6C8;--ink:#1A1612;--muted:#5E5348;--faint:#6B5F52;--sky:#0F766E;--sky-soft:#DDF3EF;--sky-ink:#115E59;--sun:#FFB547;--on-sun:#1A1612;--sun-ink:#8F4500;--sun-soft:#FFEFD6;--panel-deep:#1E1914;--sun-on-panel:#FFB547;--on-panel-muted:#E8DFD2;--shadow:none;--f-display:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--evh:52px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1A1612;--surface:#1E1A15;--soft:#28221B;--line:#3A3128;--ink:#F3EDE4;--muted:#BDB0A0;--faint:#A89A89;--sky:#2DD4BF;--sky-soft:#0F2A27;--sky-ink:#99F0E0;--sun-ink:#FFB547;--sun-soft:#33230F;--panel-deep:#0E0B08;--sun:#FFB547;--on-sun:#1A1612;--sun-on-panel:#FFB547;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A1612;--surface:#1E1A15;--soft:#28221B;--line:#3A3128;--ink:#F3EDE4;--muted:#BDB0A0;--faint:#A89A89;--sky:#2DD4BF;--sky-soft:#0F2A27;--sky-ink:#99F0E0;--sun-ink:#FFB547;--sun-soft:#33230F;--panel-deep:#0E0B08;--sun:#FFB547;--on-sun:#1A1612;--sun-on-panel:#FFB547;color-scheme:dark}
+h1,h2,h3{font-weight:500}
+#evnav{position:fixed!important;top:env(safe-area-inset-top,0px);left:0;right:0}
+.deck{top:calc(var(--evh) + env(safe-area-inset-top,0px))!important}
+.cover{background:#1E1914!important}
+.cover .kick::before{background:#FFB547!important}
+.cover h1 .tag-line,.cstats b{color:#FFB547!important}
+.cover::before{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#FFB547 0 48px,transparent 48px 84px);opacity:.9;z-index:3;pointer-events:none}
+.cover::after{background:linear-gradient(90deg,rgba(14,11,8,.95) 0%,rgba(14,11,8,.86) 36%,rgba(14,11,8,.45) 66%,rgba(14,11,8,.1) 100%)!important}
+@media (max-width:700px){.cover::after{background:linear-gradient(180deg,rgba(14,11,8,.25) 0%,rgba(14,11,8,.78) 34%,rgba(14,11,8,.95) 60%,rgba(14,11,8,.97) 100%)!important}}
+</style>
+<!--NAV--><!--evnav--><style id="ev-nav">/* ev-nav.css — 集团统一分组导航栏 · 适用于全部页面 */
+#evnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:1000;background:#1A1612;border-bottom:2px solid #FFB547;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;max-width:100%}
+#evnav .ev-in{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;max-width:1180px;margin:0 auto;padding:6px max(16px, env(safe-area-inset-right,0px)) 6px max(16px, env(safe-area-inset-left,0px))}
+#evnav a{flex:none;display:flex;align-items:center;min-height:40px;color:#D8CDBE;text-decoration:none;font-size:14px;line-height:1.25;padding:8px 12px;border-radius:10px;white-space:nowrap;border:1px solid transparent;background:none}
+#evnav a.evb{font-family:"Noto Sans SC",Mitr,sans-serif;font-weight:500;color:#fff;padding-left:0;font-size:15px;gap:6px}
+#evnav a.evb b{color:#FFB547}
+#evnav .ev-gs{display:flex;flex-wrap:wrap;gap:6px}
+#evnav details{position:relative}
+#evnav summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #3A3128;color:#D8CDBE;font-size:14px;line-height:1.25;white-space:nowrap;user-select:none}
+#evnav summary::-webkit-details-marker{display:none}
+#evnav summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+#evnav details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+#evnav summary:hover,#evnav details[open]>summary{color:#fff;border-color:#FFB547}
+#evnav .cur>summary{background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600}
+#evnav a:focus-visible,#evnav summary:focus-visible{outline:3px solid #FFB547;outline-offset:2px}
+#evnav .ev-p{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;display:grid;gap:2px;padding:6px;background:#1E1A15;border:1px solid #FFB547;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.38);z-index:1001}
+#evnav .ev-g:last-child .ev-p{left:auto;right:0}
+#evnav .ev-p a{border-radius:8px;padding:10px 12px}
+#evnav .ev-p a:hover{background:#2E271F;color:#fff}
+#evnav .ev-p a[aria-current=page]{background:#FFB547;color:#1A1612;font-weight:600}
+#evnav .ev-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#evnav a.ev-tab{margin-left:auto;background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600;border-radius:999px;padding:8px 16px}
+#evnav a.ev-tab:hover{background:#FFC873;color:#1A1612}
+#evnav a.ev-tab[aria-current=page]{box-shadow:0 0 0 2px #1A1612,0 0 0 4px #FFB547}
+@media (max-width:640px){
+#evnav .ev-in{padding:6px 12px;gap:4px}
+#evnav .ev-gs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:4px;padding-bottom:4px}
+#evnav details{position:static;min-width:0}
+#evnav summary{justify-content:center;text-align:center;white-space:normal;border-radius:10px;font-size:12.5px;line-height:1.2;padding:6px 4px;min-height:44px;height:100%}
+#evnav summary::after{display:none}
+#evnav .ev-p,#evnav .ev-g:last-child .ev-p{top:auto;left:12px;right:12px;min-width:0;margin-top:6px}
+#evnav a.ev-tab{order:1;font-size:13px;min-height:40px;padding:6px 12px}
+#evnav .ev-gs{order:2}}
+body::before{background:#1A1612!important}
+</style>
+<style id="fg-logo">#evnav a.evb{gap:8px}#evnav a.evb img{display:block;height:auto;max-width:none}#evnav .evb-mk{width:24px}#evnav .evb-wm{width:96px}#evnav .evb-sub{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:12px;font-weight:400;color:#9E9384;border-left:1px solid #3A322A;padding-left:8px}@media(max-width:520px){#evnav .evb-sub{display:none}}</style>
+<link rel="stylesheet" href="../assets/fg-brand.css">
+</head>
+<body>
+<nav id="evnav" aria-label="主导航"><div class="ev-in"><a class="evb" href="index.html#overview" aria-label="Flash Green · 光伏经销商增长引擎"><img class="evb-mk" src="../brand/flashgreen-mark-transparent.png" alt="" width="24" height="28"><img class="evb-wm" src="../brand/flashgreen-wordmark-light.png" alt="FLASH GREEN" width="96" height="20"><span class="evb-sub">光伏经销商引擎</span></a><div class="ev-gs">
+<details class="ev-g"><summary>总览</summary><div class="ev-p">
+<a href="index.html#overview">首页</a>
+<a href="plan-2027.html">2027年市场拓展计划</a>
+<a href="ceo-checklist.html">CEO 执行清单</a>
+<a href="deck.html">股东演示文稿</a>
+<a href="plan.html">完整商业计划（Board Pack）</a>
+<a href="brief.html">一页纸简报</a>
+<a href="index.html#shareholder">股东视图 · 12大 AI 模块</a>
+</div></details>
+<details class="ev-g"><summary>计划与市场</summary><div class="ev-p">
+<a href="market-survey.html">12月3日光伏市场调研</a>
+<a href="market-cost.html">进口成本分析（内部）</a>
+<a href="index.html#funnel">客户与经销商转化漏斗</a>
+<a href="index.html#calendar">13个月营销日历</a>
+<a href="index.html#youtube">YouTube 创作者策略</a>
+<a href="index.html#agency">泰国代理机构清单</a>
+<a href="index.html#tiktok">TikTok KOL 20强</a>
+</div></details>
+<details class="ev-g"><summary>经销商网络</summary><div class="ev-p">
+<a href="index.html#dealers">673家目标经销商</a>
+<a href="calls.html">经销商外呼话术</a>
+<a href="index.html#playbook">竞品分析与应对策略</a>
+</div></details>
+<details class="ev-g"><summary>商业与财务</summary><div class="ev-p">
+<a href="index.html#bizplan">商业计划与测算工具</a>
+<a href="plan.html#financials">三情景财务预测</a>
+<a href="plan.html#risks">风险与应对措施</a>
+<a href="plan.html#summary">待审批事项</a>
+</div></details>
+</div><a class="ev-tab" href="data-request.html">向公司申请数据</a></div></nav>
+<script id="ev-navjs">(function(){var n=document.getElementById("evnav");if(!n)return;var ds=[].slice.call(n.querySelectorAll("details"));function shut(x){ds.forEach(function(d){if(d!==x)d.open=false})}ds.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)shut(d)})});document.addEventListener("click",function(e){if(!n.contains(e.target))shut(null)});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;ds.forEach(function(d){if(d.open){d.open=false;d.querySelector("summary").focus()}})});
+var page=location.pathname.split("/").pop()||"index.html";var isHub=false;
+function mark(){isHub=!!document.querySelector("section[data-view]");var h=location.hash.replace("#","");var key=isHub?("#"+(h||"overview")):(page.indexOf(".html")>0?page:"index.html");var cur=null;
+[].forEach.call(n.querySelectorAll(".ev-p a"),function(a){var href=a.getAttribute("href");var k=isHub?href:href.split("#")[0];var on=isHub?(href===key):(k===page&&(href.indexOf("#")<0));if(on){a.setAttribute("aria-current","page");cur=a}else a.removeAttribute("aria-current")});
+ds.forEach(function(d){d.classList.toggle("cur",!!cur&&d.contains(cur))});shut(null)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mark);else mark();window.addEventListener("hashchange",mark);n.addEventListener("click",function(e){if(e.target.closest(".ev-p a"))setTimeout(function(){shut(null)},0)})})();</script><!--/evnav--><script>(function(){function f(){var n=document.getElementById("evnav");if(n)document.documentElement.style.setProperty("--evh",n.offsetHeight+"px")}f();addEventListener("resize",f);addEventListener("load",f)})();</script>
+
+<div class="deck" id="deck">
+
+<!-- 1 · 封面 -->
+<section class="slide cover" id="s1" data-title="封面" role="group" aria-roledescription="幻灯片" aria-label="第1页，共15页：封面">
+  <img class="cover-img" src="../hero/solar-hero-shareholder-rooftop-day-16x9.jpg" alt="夕阳下安装屋顶光伏组件的两层独栋住宅" width="1672" height="941">
+  <div class="inner cover-in">
+    <p class="kick">致股东简报 · 数据核验日期：2026年11月30日</p>
+    <h1>以 AI 赋能构建<span class="nw">光伏经销商网络</span> <span class="tag-line">不增人手，实现倍增拓展</span></h1>
+    <p class="lead">我们为泰国光伏组件及设备进口商供货，销售增长取决于实现真实动销与持续复购的经销商数量。本演示文稿系统梳理泰国市场格局、经销商拓展计划、AI 赋能模块及今日提请审批的 4 项关键决策。</p>
+    <div class="cstats">
+      <div><b>673</b><span>来自 Google Maps 的光伏门店与安装商，已完成 A/B/C 分级</span></div>
+      <div><b>12</b><span>覆盖 6 大业务环节的 AI 模块</span></div>
+      <div><b>13个月</b><span>2026年12月 – 2027年12月执行日历</span></div>
+      <div><b>4</b><span>今日提请股东审批事项</span></div>
+    </div>
+    <p class="legend">数据可信度标识：✅ 经 ≥2 个独立信源交叉核实 · ☑️ 单一官方信源 · ⚠️ 非官方信源或估算值 · ⛔ 暂无公开数据</p>
+    <p class="hint">按 → 键或点击屏幕右半区翻页 · 移动端支持左右滑动</p>
+  </div>
+</section>
+
+<!-- 2 · 痛点与机遇 -->
+<section class="slide" id="s2" data-title="痛点与机遇" role="group" aria-roledescription="幻灯片" aria-label="第2页，共15页：痛点与机遇">
+  <div class="inner">
+    <header class="sh"><p class="kick">02 · 痛点与机遇</p><h2>政府屋顶光伏目标约为现有装机量的 3 倍，但触达终端家庭必须依靠经销商</h2></header>
+    <div class="g2">
+      <div class="card">
+        <h3>当前核心瓶颈</h3>
+        <ul class="ticks warn">
+          <li>依靠人工逐一电话开拓经销商，后续跟进覆盖不足</li>
+          <li>技术团队整日重复解答同质化咨询</li>
+          <li>广告投放获取的销售线索积压，缺乏承接转化机制</li>
+        </ul>
+        <p class="note"><b>破局思路</b> 由 AI 接管高频重复性工作——包括搜寻、筛选、撰写触达话术、解答技术问题、生成报价单、分配线索及汇总报表；人工团队则专注于建立高信任度的深度关系。</p>
+      </div>
+      <div class="card">
+        <h3>数据揭示的市场机遇</h3>
+        <ul class="facts">
+          <li><b>10 GW</b>2026年版电力发展规划（PDP 2026）草案屋顶光伏目标 · 户用净计费（Net Billing）500 MW · 首期覆盖 500,000 户家庭<span class="cf">✅ pv-magazine · 2026年8–9月</span></li>
+          <li><b>7.6%</b>100万个 50,000 泰铢政府补贴名额中已完成注册的比例（76,244 户），尚有海量潜在家庭市场<span class="cf">⚠️ headtopics 引述 MGR 新闻 · 2026年11月25日</span></li>
+          <li><b>PEA + MEA</b>泰国地方电力局与大都会电力局不自行施工，全部外包给承建商，订单将直接流向合格安装商<span class="cf">⚠️ headtopics 引述 MGR 新闻 · 2026年11月25日</span></li>
+          <li><b>156 起</b>泰国消保委（OCPB）受理的光伏投诉案件，终端客户高度重视安装商的可靠性<span class="cf">☑️ 《每日新闻》引述 OCPB · 2026年5月20日</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="bottomline"><b>为何必须立即行动</b>AI 工具月均投入仅数千泰铢即可启动，且经销商通常不会同时主推多个品牌——率先锁定优质经销商的品牌将占据先发优势。</p>
+  </div>
+</section>
+
+<!-- 3 · 市场规模 -->
+<section class="slide" id="s3" data-title="市场规模" role="group" aria-roledescription="幻灯片" aria-label="第3页，共15页：市场规模">
+  <div class="inner">
+    <header class="sh"><p class="kick">03 · 市场规模</p><h2>泰国屋顶光伏当前装机约 3.3 GW，PDP 草案目标直指 10 GW</h2><p class="sub">单位：吉瓦（GW）· 各柱状数据统计口径与年份不同，仅用于量级参考，切勿直接加减</p></header>
+    <div class="g32">
+      <div class="card">
+        <div role="img" aria-label="条形图：2025年户用装机估算值 1.38 GW，2024年底全国屋顶光伏约 3.3 GW，PDP 2026草案目标 10 GW">
+          <div class="hb">
+            <div class="hb-l">户用屋顶光伏<small>2025年 · 卫星遥感测算</small></div>
+            <div class="hb-t"><div class="hb-f" style="--v:13.8%;--c:var(--sun)"></div></div>
+            <div class="hb-v">1.38 GW</div>
+            <span class="cf">⚠️ TransitionZero（经 now.solar 引述）· 属估算值，非官方统计</span>
+          </div>
+          <div class="hb">
+            <div class="hb-l">全国屋顶光伏总计<small>户用 + 工商业 · 2024年底</small></div>
+            <div class="hb-t"><div class="hb-f" style="--v:33%;--c:var(--sky)"></div></div>
+            <div class="hb-v">~3.3 GW</div>
+            <span class="cf">✅ 泰国替代能源发展与效率局（DEDE）数据，经 pv-magazine 与 now.solar 共同引述</span>
+          </div>
+          <div class="hb">
+            <div class="hb-l">PDP 2026 草案目标<small>全部屋顶光伏 · 仍处草案阶段</small></div>
+            <div class="hb-t"><div class="hb-f tgt" style="--v:100%"></div></div>
+            <div class="hb-v">10 GW</div>
+            <span class="cf">✅ pv-magazine · 2026年8–9月</span>
+          </div>
+        </div>
+        <div class="axis" aria-hidden="true"><span></span><div><span>0</span><span>2.5</span><span>5</span><span>7.5</span><span>10</span></div><span></span></div>
+        <div class="conflict mt"><b>统计口径差异</b> IRENA 统计 2024 年底泰国全部光伏装机为 3,388 MW，而 Zero Carbon 统计为 9.9 GW，故不采用该组数据与屋顶光伏直接对比。</div>
+      </div>
+      <div class="stack">
+        <div class="card stat"><b>15.2% → 17.4%</b><span>户用光伏在总光伏装机中的占比（当前 vs 2030年预测；集中式电站占 61.1%，工商业占 23.7%）</span><span class="cf">☑️ Krungsri Research · 2025年1月27日</span></div>
+        <div class="card stat"><b>5,609 套系统</b><span>2019–2022年居民售电计划并网户数，总装机 30,845 kWp，户均约 5.5 kWp</span><span class="cf">☑️ Krungsri Research · 2025年1月27日</span></div>
+        <div class="card stat"><b>90 MW/年</b><span>原有户用余电上网年度配额，已于 2024 年满额</span><span class="cf">⚠️ now.solar</span></div>
+        <div class="na"><b>⛔ 暂无公开数据</b>2025–2026年户用光伏年度新增装机容量（MW）尚无官方统计。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · 政府补贴与注册进展 -->
+<section class="slide" id="s4" data-title="补贴与注册进展" role="group" aria-roledescription="幻灯片" aria-label="第4页，共15页：补贴与注册进展">
+  <div class="inner">
+    <header class="sh"><p class="kick">04 · 政府补贴与注册进展</p><h2>50,000 泰铢补贴名额仅使用 7.6%，且四分之三注册用户位于外府</h2><p class="sub">全民光伏补贴计划 · 1,000,000 个名额 · 5–10 kWp 系统 · 注册期 2026年10月27日 – 2027年1月31日 <span class="cf" style="display:inline">✅ PEA · Sanook</span></p></header>
+    <div class="g2">
+      <div class="card">
+        <h3>已完成注册数量</h3>
+        <p class="big">76,244 <small>/ 1,000,000 个名额</small></p>
+        <div class="prog" role="img" aria-label="已注册占比为总名额的 7.6%"><i style="--v:7.6%"></i></div>
+        <span class="cf">⚠️ 7.6% · 2026年11月25日 · 泰国内政部副部长向能源委员会通报（headtopics 引述 MGR，暂未检索到 MGR 原文）· 此前 11月2日仅 PEA 辖区已达 42,666 户 ☑️ MGR</span>
+        <h3 class="mt">按供电辖区分布</h3>
+        <div class="split" role="img" aria-label="外府 PEA 占比 72.8%，曼谷及周边 MEA 占比 27.2%">
+          <div class="gA" style="flex:72.8">外府（PEA）55,513 · 72.8%</div>
+          <div class="gB" style="flex:27.2">MEA 27.2%</div>
+        </div>
+        <span class="cf">⚠️ headtopics 引述 MGR · MEA（曼谷、暖武里、北榄府）共 20,731 户</span>
+        <p class="note">PEA 辖区意向申请共 80,361 户，其中 <b>26,509 户未通过资格审核（约占三分之一）</b><span class="cf">⚠️ headtopics 引述 MGR · 2026年11月25日</span></p>
+      </div>
+      <div class="card">
+        <h3>终端客户实付成本与政策红利</h3>
+        <ul class="facts">
+          <li><b>90,000 泰铢</b>5 kW 系统客户实际支付价（指导上限 140,000 泰铢 减去 50,000 泰铢 政府补贴）<span class="cf">✅ Thai PBS Policy Watch · PPTV（BAAC）· 2026年10月28日</span></li>
+          <li><b>2.5% · 7年</b>三大国有银行专项贷款，总额度 75,000 百万泰铢，月供约 1,169 泰铢（按 90,000 泰铢 本金测算）<span class="cf">☑️ Nation Thailand · 2026年10月2日 · 月供为自行测算</span></li>
+          <li><b>≤200,000 泰铢</b>光伏安装个人所得税抵扣额度（不可与 50,000 泰铢 现金补贴叠加使用）<span class="cf">✅ Thairath · Sanook · PEA</span></li>
+          <li><b>2.20 泰铢/度</b>余电上网收购电价（Net Billing）<span class="cf">✅ funnel-calendar-research</span></li>
+        </ul>
+        <div class="conflict mt"><b>信源冲突 · 购电合同期限</b><br>Thai PBS Policy Watch（2026年10月28日）称 20 年 · pv-magazine（2026年9月10日）称 10 年<br><b>须查阅能源监管委员会（ERC）正式公告核实</b>，方可用于对外销售宣传。</div>
+        <div class="na mt"><b>⛔ 暂无公开数据</b>关于“超 7 万名参与户尚未收到补贴款”的传闻无法核实（原报道页面无法访问）。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · 客户投资回报期 -->
+<section class="slide" id="s5" data-title="客户 5 kWp 回报期" role="group" aria-roledescription="幻灯片" aria-label="第5页，共15页：客户 5 kWp 投资回报期">
+  <div class="inner">
+    <header class="sh"><p class="kick">05 · 终端客户投资回报期（5 kWp 系统）</p><h2>享受补贴回本周期 <span class="nw">3.3–5.0 年</span>，无补贴为 <span class="nw">5.1–7.8 年</span></h2><p class="sub">基于调研页面参数自行测算 · <span class="cf" style="display:inline">⚠️ 仅作规划参考，正式报价前须实地勘测屋顶条件</span></p></header>
+    <div class="g32">
+      <div class="card">
+        <div class="lg"><span><i style="--c:var(--sun)"></i>含政府补贴（实投 90,000 泰铢）</span><span><i style="--c:var(--sky-soft);box-shadow:inset 0 0 0 2px var(--sky)"></i>无补贴（实投 140,000 泰铢）</span></div>
+        <div class="vchart" role="img" aria-label="投资回报期柱状图：情景A含补贴3.3年、无补贴5.1年；情景B含补贴4.0年、无补贴6.2年；情景C含补贴5.0年、无补贴7.8年">
+          <div class="vy" aria-hidden="true"><span style="bottom:0">0</span><span style="bottom:25%">2</span><span style="bottom:50%">4</span><span style="bottom:75%">6</span><span style="bottom:100%">8 年</span></div>
+          <div class="vplot">
+            <div class="vg"><div class="vb" style="--h:41.25%"><i>3.3</i></div><div class="vb n" style="--h:63.75%"><i>5.1</i></div></div>
+            <div class="vg"><div class="vb" style="--h:50%"><i>4.0</i></div><div class="vb n" style="--h:77.5%"><i>6.2</i></div></div>
+            <div class="vg"><div class="vb" style="--h:62.5%"><i>5.0</i></div><div class="vb n" style="--h:97.5%"><i>7.8</i></div></div>
+          </div>
+          <div class="vx"><div><b>A 高自用率</b><span>自用率 84%</span></div><div><b>B <span class="nw">均衡自用</span></b><span>自用率 50%</span></div><div><b>C 保守情景</b><span>1,300 kWh/kWp · 清洗费 3,000 泰铢/年</span></div></div>
+        </div>
+        <div class="save" aria-label="年度节省电费">
+          <div><b>27,336 泰铢</b>每年 · 情景 A</div>
+          <div><b>22,505 泰铢</b>每年 · 情景 B</div>
+          <div><b>17,898 泰铢</b>每年 · 情景 C</div>
+        </div>
+        <span class="cf">⚠️ 自行测算 · 月均节省电费约 1,500–2,300 泰铢</span>
+      </div>
+      <div class="stack">
+        <div class="card stat"><b>月供 1,169 泰铢 &lt; 省电 1,875 泰铢</b><span>若按 2.5% 年利率分 7 年贷款 90,000 泰铢，月供显著低于情景 B 的月均电费节省额，业主首月即可实现正向现金流。</span><span class="cf">⚠️ 自行测算 · 政府住房银行（GHB）披露月供约 1,200 泰铢 ✅ PPTV</span></div>
+        <div class="card">
+          <h3>核心测算参数</h3>
+          <ul class="facts">
+            <li>年发电量 1,400 kWh/kWp/年<span class="cf">⚠️ 规划参考值（尚未调阅原始文献）</span></li>
+            <li>无储能户用自用率 84%<span class="cf">⚠️ Chaianong et al. 2020（经 now.solar 引述）</span></li>
+            <li>终端电价 4.23 泰铢/度（含 VAT）· 余电上网 2.20 泰铢/度<span class="cf">✅ funnel-calendar-research</span></li>
+          </ul>
+        </div>
+        <div class="na"><b>尚未计入因素</b>组件年衰减约 0.5% · 第 10–12 年逆变器更换成本 · 燃料调整费（Ft）波动 · 外部基准参考：Krungsri 测算 6.1 年（FiT 模式）· KResearch 测算 2–6 年</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · 消保委投诉风险 -->
+<section class="slide" id="s6" data-title="OCPB 投诉与合规风险" role="group" aria-roledescription="幻灯片" aria-label="第6页，共15页：OCPB 投诉与合规风险">
+  <div class="inner">
+    <header class="sh"><p class="kick">06 · 为何必须严控经销商标准</p><h2>泰国消保委（OCPB）光伏投诉榜首为“设备不达标”</h2></header>
+    <div class="g23">
+      <div class="stack">
+        <div class="card">
+          <p class="big">156 <small>起光伏投诉（2024年起累计）</small></p>
+          <p class="note" style="margin-top:6px">已结案 84 起 · 累计索赔金额 <b>超 4,000 万泰铢</b><br>第 1 位：设备不符合标准 · 第 2 位：服务不公与违约纠纷</p>
+          <span class="cf">☑️ 《每日新闻》引述 OCPB · 2026年5月20日</span>
+        </div>
+        <div class="card">
+          <ul class="facts">
+            <li>OCPB 调查多起劣质施工事件，出现设备熔毁、散发焦糊味等安全隐患（2026年5月）<span class="cf">✅ pv-magazine · 《每日新闻》</span></li>
+            <li>Sigenergy 某型号逆变器发起召回，泰国市场涉及 48 台，暂未报告事故<span class="cf">⚠️ posttoday（公关稿）· 2026年11月5日</span></li>
+          </ul>
+          <div class="na mt"><b>⛔ 暂无公开数据</b>2025–2026年尚无可核实的安装商倒闭或跑路统计数据。</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>让不合规经销商直接受损的政策红线</h3>
+        <ul class="facts">
+          <li><b>补贴追回机制</b>若申报材料造假或由未注册安装商施工，政府有权拒绝、暂停或追回补贴款<span class="cf">☑️ Thai PBS Policy Watch · 2026年10月28日</span></li>
+          <li><b>PEA/MEA 白名单</b>安装商与设备均须通过 IEC + TIS 认证并证明系统寿命 ≥20 年，名录自 2026年10月15日起公示<span class="cf">✅ pv-magazine · Thairath</span></li>
+          <li><b>TIS 61730 强制标准</b>自 2026年10月30日起强制执行，目前已颁发 259 张许可证（按证计件，非工厂或型号总数）<span class="cf">✅ Thai PBS Policy Watch · Thairath</span></li>
+        </ul>
+        <h3 class="mt">我方对合作经销商的准入标准</h3>
+        <ul class="ticks ok">
+          <li>已列入 PEA 或 MEA 官方注册安装商名录</li>
+          <li>采用持有 TIS 认证且进入白名单的光伏组件与逆变器</li>
+          <li>通过我方安装工艺认证考核（M03 模块）</li>
+          <li>对外营销内容须通过合规话术审核后方可发布</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · 673家经销商拓展计划 -->
+<section class="slide" id="s7" data-title="673家经销商计划" role="group" aria-roledescription="幻灯片" aria-label="第7页，共15页：673家经销商拓展计划">
+  <div class="inner">
+    <header class="sh"><p class="kick">07 · 经销商拓展计划</p><h2>673 家目标名单已完成分级，优先攻坚 106 家 A 级经销商</h2><p class="sub">数据来源：Google Maps 覆盖 10 大区域的光伏门店与安装商 · 依据评论数、评分、官网/主页、联系电话、自有施工能力及非全国连锁等维度打分 · 当前仍为潜客名单，尚未转化为客户</p></header>
+    <div class="stk" role="img" aria-label="A级 106家，B级 235家，C级 332家">
+      <div class="gA" style="flex:106">A 106</div>
+      <div class="gB" style="flex:235">B 235</div>
+      <div class="gC" style="flex:332">C 332</div>
+    </div>
+    <div class="g3 mt">
+      <div class="card grade" style="--c:var(--sun)"><div class="gh"><b>A 级</b><span>106 家 · 16%</span></div><p>由销售团队优先一对一触达，定向邀约 3 月展会展位洽谈，并开放 AI 报价工具（M04）试用。</p></div>
+      <div class="card grade" style="--c:var(--sky)"><div class="gh"><b>B 级</b><span>235 家 · 35%</span></div><p>由 AI 生成定制化触达话术（M02），邀约参加首期培训，并在 7 月 ASEW 展会开展第二轮招募。</p></div>
+      <div class="card grade" style="--c:var(--faint)"><div class="gh"><b>C 级</b><span>332 家 · 49%</span></div><p>纳入自动化跟进序列，待补充新信息后重新评分，不消耗核心销售人力。</p></div>
+    </div>
+    <div class="g2 mt">
+      <div class="card">
+        <h3>区域分布</h3>
+        <div role="img" aria-label="各区域经销商名单数量">
+          <div class="rb"><span>曼谷及周边</span><span class="t"><i style="--v:100%"></i></span><b>295</b></div>
+          <div class="rb"><span>春武里 / 罗勇</span><span class="t"><i style="--v:28.8%"></i></span><b>85</b></div>
+          <div class="rb"><span>清迈</span><span class="t"><i style="--v:20%"></i></span><b>59</b></div>
+          <div class="rb"><span>呵叻（那空叻差是玛）</span><span class="t"><i style="--v:19.3%"></i></span><b>57</b></div>
+          <div class="rb"><span>孔敬</span><span class="t"><i style="--v:13.9%"></i></span><b>41</b></div>
+          <div class="rb"><span>素叻他尼</span><span class="t"><i style="--v:11.5%"></i></span><b>34</b></div>
+          <div class="rb"><span>乌隆他尼</span><span class="t"><i style="--v:11.5%"></i></span><b>34</b></div>
+          <div class="rb"><span>北榄坡（那空沙旺）</span><span class="t"><i style="--v:9.5%"></i></span><b>28</b></div>
+          <div class="rb"><span>合艾（宋卡）</span><span class="t"><i style="--v:7.5%"></i></span><b>22</b></div>
+          <div class="rb"><span>彭世洛</span><span class="t"><i style="--v:6.1%"></i></span><b>18</b></div>
+        </div>
+        <p class="note">政府补贴注册户 73% 位于外府 <span class="cf" style="display:inline">⚠️</span>，但我方现有名单仅 56% 在曼谷以外，后续须重点补齐外府经销商覆盖。</p>
+      </div>
+      <div class="card">
+        <h3>商户类型结构</h3>
+        <div class="chips">
+          <span class="chip">门店 / 代理商 <b>215</b></span>
+          <span class="chip">安装施工团队 <b>200</b></span>
+          <span class="chip">自有施工光伏公司 <b>184</b></span>
+          <span class="chip">待核实类型 <b>74</b></span>
+        </div>
+        <h3 class="mt">前 90 天验收里程碑（目标）</h3>
+        <ul class="ticks ok">
+          <li>第 2 周：完成 300 家可直接触达的分级名单</li>
+          <li>第 4 周：首批 5 家经销商上线使用销售赋能工具</li>
+          <li>第 90 天：7 家活跃成交经销商 · 累计出货 15 套系统</li>
+          <li>分层追踪回复率：目标 A 级回复率达到 C 级的 2–3 倍</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · AI 如何赋能经销商 -->
+<section class="slide" id="s8" data-title="AI 赋能经销商模块" role="group" aria-roledescription="幻灯片" aria-label="第8页，共15页：AI 赋能经销商模块">
+  <div class="inner">
+    <header class="sh"><p class="kick">08 · AI 如何赋能经销商</p><h2>12 大模块分阶段上线，坚守唯一原则：AI 起草，人工决策</h2></header>
+    <div class="g3">
+      <div class="phase">
+        <h3>第一阶段 <small>拓客 · 邀约 · 培训 · 成单</small></h3>
+        <div class="mod"><code>M01</code><b>经销商搜寻与评分</b><span>2 周内沉淀 300–500 家带 A/B/C 分级名单</span></div>
+        <div class="mod"><code>M02</code><b>定制化触达与跟进</b><span>单名销售可高效覆盖 200–300 家潜客，零遗漏</span></div>
+        <div class="mod"><code>M03</code><b>AI 专属导师 + 认证考核</b><span>提升首考通过率，降低因施工失误引发的售后索赔</span></div>
+        <div class="mod key"><code>M04</code><b>电费单智能报价工具</b><span>报价耗时从数小时缩短至几分钟 · 核心粘性抓手</span></div>
+      </div>
+      <div class="phase">
+        <h3>第二阶段 <small>运营自动化</small></h3>
+        <div class="mod"><code>M05</code><b>LINE 24小时技术助手</b><span>目标：机器人独立闭环 60–70% 常规技术问答</span></div>
+        <div class="mod"><code>M06</code><b>经销商内容工厂</b><span>赋能经销商每月稳定发布 ≥4 条专业内容，零制作负担</span></div>
+        <div class="mod key"><code>M07</code><b>智能线索分发系统</b><span>24 小时内将线索精准派发至对应区域经销商，并量化转化绩效</span></div>
+        <div class="mod"><code>M08</code><b>售后理赔智能初筛</b><span>加速理赔闭环，反向识别高频培训短板</span></div>
+      </div>
+      <div class="phase">
+        <h3>第三阶段 <small>数据资产沉淀与驱动</small></h3>
+        <div class="mod"><code>M09</code><b>经销商流失预警</b><span>提前识别活跃度下滑信号，抢在转向竞品前介入挽留</span></div>
+        <div class="mod"><code>M10</code><b>销量预测与库存协同</b><span>旺季不断货、淡季不压仓，优化资金周转</span></div>
+        <div class="mod"><code>M11</code><b>竞品价格与动态监测</b><span>保持渠道定价竞争力，防范窜货与恶性杀价</span></div>
+        <div class="mod"><code>M12</code><b>合同文档与经销商授信</b><span>加速文件起草，基于真实交易数据动态评估账期授信</span></div>
+      </div>
+    </div>
+    <h3 class="mt" style="margin-bottom:8px">海外标杆案例 <span class="cf" style="display:inline">⚠️ 均为相关企业自披露数据</span></h3>
+    <div class="ex">
+      <div><b>15 分钟 → 30 秒</b>Sunnova × OpenSolar 在经销商端应用引入 AI 屋顶设计 · pv-tech 2025年4月8日</div>
+      <div><b>耗时最高缩减 95%</b>Enphase Solargraf 借助 AI 在 10 分钟内生成并网审批图纸 · solarquarter 2024年11月12日</div>
+      <div><b>83% 仍需人工复核</b>Aurora Solar 实践表明，绝大多数 AI 屋顶建模仍需人工微调，故必须保留人工审核闭环</div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · 营销获客渠道 -->
+<section class="slide" id="s9" data-title="营销获客渠道" role="group" aria-roledescription="幻灯片" aria-label="第9页，共15页：营销获客渠道">
+  <div class="inner">
+    <header class="sh"><p class="kick">09 · 营销获客渠道</p><h2>借力创作者建立终端信任，再将高意向线索精准导流至就近经销商</h2><p class="sub">数据源自团队专项方案（Solar Creator Playbook · TikTok KOL · 代理机构短名单）· 暂未获取创作者或代理机构正式报价</p></header>
+    <div class="g3">
+      <div class="card ch">
+        <span class="tag">YouTube</span>
+        <h3>深度测评，直击经济账痛点</h3>
+        <p class="k">12 <small>张活动 AI 执行任务卡</small></p>
+        <p class="note" style="margin:0">联合创作者拍摄真实安装测评，引导观众使用电费收益测算工具，并无缝承接至本地经销商。</p>
+      </div>
+      <div class="card ch">
+        <span class="tag">TikTok KOL</span>
+        <h3>短视频引爆，扩大破圈触达</h3>
+        <p class="k">20 <small>位基于主页实证数据排名的 KOL</small></p>
+        <p class="note" style="margin:0">首批甄选 3–5 位不同量级达人试点，连续 2 周监测单泰铢播放成本，优胜劣汰后再放量。</p>
+      </div>
+      <div class="card ch">
+        <span class="tag">代理机构</span>
+        <h3>专业承接活动执行与 LINE OA 运营</h3>
+        <p class="k">16 <small>家经官网实查的泰国本地机构</small></p>
+        <p class="note" style="margin:0">按达人投放、B2B、LINE OA 三大方向精选 3 家优先约谈；因暂未见具备大型能源品牌实证案例者，约谈时须查验真实案例。</p>
+      </div>
+    </div>
+    <div class="card mt">
+      <h3>线索流转全链路</h3>
+      <div class="flow"><span>创作者视频种草</span><i>→</i><span>电费收益测算器</span><i>→</i><span>LINE OA + 中央数据库</span><i>→</i><span>AI 按区域智能分单（M07）</span><i>→</i><span>就近经销商 24 小时内跟进</span></div>
+      <p class="note">申请在第 2 个月（待线索承接系统就绪后）启动 3–4 个渠道的试点投放，彻底杜绝当前线索积压流失的问题。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · 13个月执行路线图 -->
+<section class="slide" id="s10" data-title="13个月执行计划" role="group" aria-roledescription="幻灯片" aria-label="第10页，共15页：13个月执行计划">
+  <div class="inner">
+    <header class="sh"><p class="kick">10 · 13个月执行路线图</p><h2>2026年12月 – 2027年12月紧密锚定政府政策节点与行业展会</h2><p class="sub">绿色顶边为政策截止节点 ✅ PEA · Sanook · 展会日期 ☑️ 源自官方主办方网站 · 尚未官宣 2027 年日期的展会未列入</p></header>
+    <div class="roll" aria-label="自获批起 AI 模块上线顺序">
+      <div><b>第 1–2 周</b>中央数据库 · M01 · M02<em>产出 300 家分级名单</em></div>
+      <div><b>第 3–4 周</b>M04 报价工具 · M03 首期培训<em>5 家经销商上线试用</em></div>
+      <div><b>第 2 个月</b>M05 LINE 机器人 · M06 内容工厂 · 创作者试点<em>机器人独立解答率 ≥50%</em></div>
+      <div><b>第 3 个月</b>M07 自动分单（此前经 LINE 人工派发）· M08 理赔初筛<em>关口：7 家活跃店 · 累计 15 套</em></div>
+      <div><b>第 4 个月起</b>M09–M12 基于前 3 个月沉淀数据运行<em>评估是否升级至第 3 档预算</em></div>
+    </div>
+    <div class="months mt">
+      <div class="mo key"><b>2026年12月</b>冲刺 50,000 泰铢 补贴注册 · 优先触达 106 家 A 级经销商</div>
+      <div class="mo key"><b>2027年1月</b>最后冲刺：2027年1月31日截止补贴注册</div>
+      <div class="mo"><b>2027年2月</b>承接获批户安装需求 + 邀约经销商莅临展会洽谈</div>
+      <div class="mo"><b>2027年3月</b>夏季旺季前集中招商<span class="ev">Solar &amp; Storage Live 3月4–5日 · ASEE 3月17–19日</span></div>
+      <div class="mo"><b>2027年4月</b>酷暑电费高峰，借真实账单促成转化<span class="ev">Architect'27 · 4月27日–5月2日</span></div>
+      <div class="mo"><b>2027年5月</b>重点解答分期融资、首付及余电上网收益</div>
+      <div class="mo"><b>2027年6月</b>雨季统筹施工排期 + 加快提交并网申请</div>
+      <div class="mo"><b>2027年7月</b>启动第二轮招商，重点攻坚 B 级经销商<span class="ev">ASEW · 7月7–9日</span></div>
+      <div class="mo key"><b>2027年8月</b>硬性节点：8月31日前全部项目递交并网申请</div>
+      <div class="mo key"><b>2027年9月</b>9月30日前完成验收并网 + 启动年末个税抵扣营销</div>
+      <div class="mo"><b>2027年10月</b>第四季度冲刺，赶在 2027 纳税年度内完成安装</div>
+      <div class="mo"><b>2027年11月</b>年底交付冲刺 + 拓展地方市政合作渠道</div>
+      <div class="mo"><b>2027年12月</b>2027 纳税年度收官 + 制定 2028 年度规划</div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · 预算与盈亏平衡 -->
+<section class="slide" id="s11" data-title="预算与盈亏平衡" role="group" aria-roledescription="幻灯片" aria-label="第11页，共15页：预算与盈亏平衡">
+  <div class="inner">
+    <header class="sh"><p class="kick">11 · 预算与盈亏平衡</p><h2>月投数千泰铢轻量起步，通过第 3 个月关口后再行扩容</h2><p class="sub">工具价格均核自 2026年11月30日官方定价页面 · 暂不含人员薪酬</p></header>
+    <div class="g3">
+      <div class="card tier"><b>第 1 档 · 轻量起步</b><span class="pr">数千泰铢/月</span><p>ChatGPT Plus 或 Claude Pro · Google Sheets · LINE OA 免费版</p><p class="note" style="margin:0">覆盖 M01、M02、M04（GPT 版）、M06</p></div>
+      <div class="card tier rec"><span class="rec-tag">建议本次审批</span><b>第 2 档 · 自动化进阶</b><span class="pr">≈ 3,000–5,000 泰铢/月</span><p>n8n Starter €20 · LINE OA 基础版 1,280 泰铢 · Apify 采集约 $1.50/千家 · HubSpot CRM 免费版</p><p class="note" style="margin:0">覆盖 M01–M08 · 需配置 1 名系统管理员</p></div>
+      <div class="card tier"><b>第 3 档 · 全功能平台</b><span class="pr">数万泰铢/月起</span><p>AI API 接口 · 独立数据库 · 经销商 Web 门户</p><p class="note" style="margin:0">覆盖全部 12 大模块 · 待第 3 个月复盘后决策</p></div>
+    </div>
+    <div class="g2 mt">
+      <div class="card">
+        <h3>每月需新增销售多少套系统方可回本</h3>
+        <div class="assume" style="margin-bottom:10px"><b>仅为测算假设，非财务预测</b> 第二栏为演示用假设毛利，请替换为公司真实单套毛利。</div>
+        <div class="calc">
+          <div><label for="c-cost">月度投入成本（泰铢）· 工具 + 人力</label><input id="c-cost" type="number" inputmode="numeric" min="0" step="500" value="5000"></div>
+          <div><label for="c-margin">公司单套 5 kWp 毛利贡献（泰铢）· 假设值</label><input id="c-margin" type="number" inputmode="numeric" min="0" step="500" value="5000"></div>
+          <div class="res" aria-live="polite"><output id="c-out" for="c-cost c-margin">1</output><span id="c-txt">套/月即达盈亏平衡点</span></div>
+        </div>
+        <p class="note">默认值 5,000 泰铢 为第 2 档工具预算上限，尚未计入系统管理员薪酬；计入人力后盈亏平衡点将相应上移。</p>
+      </div>
+      <div class="card">
+        <h3>可用于构建假设的公开参考基准</h3>
+        <ul class="facts">
+          <li><b>28,000 泰铢/kWp</b>政府计划指导上限（5 kW 系统 140,000 泰铢），整条价值链须控制在此线以内<span class="cf">☑️ 据 Thai PBS Policy Watch 测算 · 2026年10月28日</span></li>
+          <li><b>130,000–135,000 泰铢</b>5.3–5.9 kW 市场实际成交价，较指导上限低约 4–7%<span class="cf">⚠️ Thai PBS Policy Watch</span></li>
+          <li><b>17%</b>2016年美国 NREL 测算的安装商加成率，仅作建模占位假设<span class="cf">⚠️ energy-storage.news · 海外且年份较早</span></li>
+        </ul>
+        <div class="na mt"><b>⛔ 暂无公开数据</b>泰国本土批零价差与渠道账期无公开统计，须采用公司内部真实数据。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · 风险与应对 -->
+<section class="slide" id="s12" data-title="风险与应对措施" role="group" aria-roledescription="幻灯片" aria-label="第12页，共15页：风险与应对措施">
+  <div class="inner">
+    <header class="sh"><p class="kick">12 · 风险与应对措施</p><h2>市场外部风险与 AI 应用风险逐项应对方案</h2></header>
+    <div class="rt">
+      <div class="h">风险项</div><div class="h">应对措施</div>
+      <div class="r"><b>政府补贴计划推进缓慢</b>注册率仅 7.6% · 设备商订单放缓<span class="cf">⚠️ headtopics 引述 MGR</span></div>
+      <div class="g">不单一押注现金补贴，同步组合推广 ≤200,000 泰铢 个税抵扣 ✅ 与国有银行 2.5% 低息贷款 ☑️</div>
+      <div class="r"><b>补贴款被政府追回</b>因材料差错或选用未注册安装商<span class="cf">☑️ Thai PBS Policy Watch</span></div>
+      <div class="g">仅准入 PEA/MEA 白名单经销商，所有项目递交前实行材料必审制</div>
+      <div class="r"><b>购电合同期限存在 20 年 / 10 年争议</b>两大权威信源口径不一</div>
+      <div class="g">在核实能源监管委员会（ERC）正式公告前，严禁写入对外销售物料</div>
+      <div class="r"><b>补贴延迟发放传闻</b>目前无法核实<span class="cf">⛔ 暂无公开数据</span></div>
+      <div class="g">持续跟踪官方通告，未经核实前绝不用于市场传播</div>
+      <div class="r"><b>OCPB 累计 156 起投诉</b>劣质施工经销商可能连累品牌声誉<span class="cf">☑️ 《每日新闻》引述 OCPB</span></div>
+      <div class="g">严格执行经销商 4 项准入标准（第 6 页）· M03 认证考核 · M08 理赔初筛</div>
+      <div class="r"><b>AI 技术答复失误</b>可能导致误装与安全事故</div>
+      <div class="g">严格限定仅基于官方手册作答 · 涉及电气安全立即转人工 · 须由持证工程师签字确认</div>
+      <div class="r"><b>营销内容夸大宣传</b>引发客户投诉或平台删帖限流</div>
+      <div class="g">建立发布前合规审核关口 · 所有收益数字必须源自真实案例测算</div>
+      <div class="r"><b>个人数据合规（PDPA）</b>电费账单包含客户姓名与住址</div>
+      <div class="g">明确告知用途 · 最小化采集 · 支持随时申请删除 · 严禁向 AI 输入非必要隐私字段</div>
+      <div class="r"><b>客户沉淀在销售个人 LINE</b>人员离职即造成客户资产流失</div>
+      <div class="g">首日即强制统一归口至 LINE OA 与中央数据库，并配置备份管理员</div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · 待公司提供的数据清单 -->
+<section class="slide" id="s13" data-title="待申请数据清单" role="group" aria-roledescription="幻灯片" aria-label="第13页，共15页：待申请数据清单">
+  <div class="inner">
+    <header class="sh"><p class="kick">13 · 待申请数据清单</p><h2>将规划假设转化为精准财务预测，需由公司补充以下真实数据</h2></header>
+    <div class="g32">
+      <div class="card">
+        <h3>向进口商公司申请清单</h3>
+        <ol class="req">
+          <li><i>1</i><div><b>单套系统真实毛利与经销商账期政策</b><span>用于替换第 11 页假设值，测算真实盈亏平衡点</span></div></li>
+          <li><i>2</i><div><b>现有合作经销商数量及单店月均复购频次</b><span>作为基线指标，衡量 AI 赋能后的真实增量</span></div></li>
+          <li><i>3</i><div><b>在售组件与逆变器品牌型号、TIS 61730 认证及 PEA/MEA 白名单状态</b><span>经销商亟需确认我方产品符合政府补贴申报资质</span></div></li>
+          <li><i>4</i><div><b>过去 12 个月售后理赔与质保记录</b><span>用于训练理赔智能初筛模块（M08）</span></div></li>
+          <li><i>5</i><div><b>最新版安装手册与技术规格书</b><span>技术问答机器人（M05）严格限定仅据此作答</span></div></li>
+          <li><i>6</i><div><b>1 名 AI 系统管理员的薪酬预算</b><span>当前工具预算尚未涵盖的核心人力成本</span></div></li>
+          <li><i>7</i><div><b>现有数字化资产（LINE OA、主页、CRM、老客名单）及进口备货周期</b><span>用于打通中央数据库并驱动库存预测模块（M10）</span></div></li>
+        </ol>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <h3>已检索但暂缺的公开市场数据</h3>
+          <ul class="facts">
+            <li>⛔ 2025–2026年泰国户用光伏年度新增装机（MW）</li>
+            <li>⛔ 2026年 SCG、Sungrow、Jinko、Trina、Gunkul 报价及 10 kWp 户用系统价格</li>
+            <li>⛔ 各主流品牌在泰安装商网络具体规模</li>
+            <li>⛔ 通过 PEA/MEA 白名单审核的安装商及逆变器型号数量</li>
+            <li>⛔ 泰国本土渠道真实毛利率与账期惯例</li>
+          </ul>
+        </div>
+        <div class="conflict"><b>销售传播前必查项</b><br>购电合同期限究竟为 20 年还是 10 年 · 须查阅 ERC 正式公告确认。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · 提请审批事项 -->
+<section class="slide" id="s14" data-title="提请审批事项" role="group" aria-roledescription="幻灯片" aria-label="第14页，共15页：提请审批事项">
+  <div class="inner">
+    <header class="sh"><p class="kick">14 · 提请股东审批决策</p><h2>今日提请审批的 4 项核心事项</h2></header>
+    <div class="asks">
+      <div class="card ask"><span class="n">1</span><b>批准前 90 天第 2 档工具预算</b><p>约 3,000–5,000 泰铢/月（仅限软件工具），于第 3 个月关口复盘后再决定是否升级第 3 档。</p></div>
+      <div class="card ask"><span class="n">2</span><b>任命 1 名 AI 系统管理员</b><p>全权负责中央数据库与自动化流程运维（可由现有员工兼任或新聘）。</p></div>
+      <div class="card ask"><span class="n">3</span><b>确立数据资产归属制度</b><p>所有经销商与终端客户数据均归公司所有，强制沉淀于中央数据库，禁止留存个人 LINE。</p></div>
+      <div class="card ask"><span class="n">4</span><b>批准创作者试点营销活动</b><p>于第 2 个月启动 3–4 个渠道试点投放，拉升品牌声量并将线索导入中央系统。</p></div>
+    </div>
+    <h3 class="mt" style="margin-bottom:8px">阶段汇报与验收关口</h3>
+    <div class="gates">
+      <div><b>300 家</b>完成分级的经销商名单 · 第 2 周</div>
+      <div><b>&lt; 24 小时</b>线索精准派发至经销商 · 第 3 个月</div>
+      <div><b>7 家门店</b>实现真实动销 · 累计出货 15 套 · 第 90 天</div>
+    </div>
+    <p class="bottomline"><b>若未通过第 3 个月验收关口</b>立即冻结在第 2 档预算、停止扩容，并逐项复盘未达标原因向股东汇报。</p>
+  </div>
+</section>
+
+<!-- 15 · 参考信源 -->
+<section class="slide" id="s15" data-title="参考信源" role="group" aria-roledescription="幻灯片" aria-label="第15页，共15页：参考信源">
+  <div class="inner">
+    <header class="sh"><p class="kick">15 · 参考信源</p><h2>市场数据均源自以下页面（2026年11月30日实查）· 财务模型参数为占位假设，待公司真实成本替换</h2><p class="sub">✅ ≥2 个独立信源 · ☑️ 单一官方信源 · ⚠️ 非官方/估算/企业自披露 · ⛔ 暂无数据 · 详见 solar-market-research.md</p></header>
+    <ul class="src">
+      <li><b>pv-magazine</b> <span>2026年9月10日 · 屋顶光伏 3.3 GW、目标 10 GW、合同期 10 年 ·</span> <a href="https://www.pv-magazine.com/2026/09/10/thailand-paves-the-way-for-10-gw-of-rooftop-solar/" target="_blank" rel="noopener">查看</a></li>
+      <li><b>pv-magazine</b> <span>2026年8月5日 · 安装商与设备白名单、OCPB 施工质量调查 ·</span> <a href="https://www.pv-magazine.com/2026/08/05/thailand-registers-solar-installers-equipment-ahead-of-rooftop-pv-expansion/" target="_blank" rel="noopener">查看</a></li>
+      <li><b>now.solar (Zero Carbon Analytics)</b> <span>2026年9月3日 · 户用 1.38 GW · 自用率 84% · 90 MW 配额上限 ·</span> <a href="https://now.solar/2026/09/03/thai-households-with-rooftop-solar-already-save-on-bills-raising-the-net-billing-cap-could-mean-they-save-77-more-than-households-without-zero-carbon-analytics/" target="_blank" rel="noopener">查看</a></li>
+      <li><b>Krungsri Research</b> <span>2025年1月27日 · 户用占比 15.2% · 5,609 套系统 · 回本 6.1 年 ·</span> <a href="https://www.krungsri.com/en/research/research-intelligence/solar-rooftop-2025" target="_blank" rel="noopener">查看</a></li>
+      <li><b>Thai PBS Policy Watch</b> <span>2026年10月28日 · 140,000 泰铢 上限、市场价、补贴追回机制、20 年合同期 ·</span> <a href="https://policywatch.thaipbs.or.th/article/economy-310" target="_blank" rel="noopener">查看</a></li>
+      <li><b>Thai PBS Policy Watch</b> <span>TIS 61730 强制标准与 259 张许可证 ·</span> <a href="https://policywatch.thaipbs.or.th/article/economy-311" target="_blank" rel="noopener">查看</a></li>
+      <li><b>headtopics（引述 MGR）</b> <span>2026年11月25日 · 注册总数 76,244 户（分列 PEA/MEA）·</span> <a href="https://th.headtopics.com/news/365035953621363163500-90212744" target="_blank" rel="noopener">查看</a></li>
+      <li><b>MGR Online</b> <span>2026年11月2日 · PEA 辖区 42,666 户 ·</span> <a href="https://mgronline.com/business/detail/9690000105048" target="_blank" rel="noopener">查看</a></li>
+      <li><b>PPTV</b> <span>GSB / GHB / BAAC 2.5% 低息贷款 · 140,000 泰铢 标准价 ·</span> <a href="https://www.pptvhd36.com/news/Wealth/286014" target="_blank" rel="noopener">查看</a></li>
+      <li><b>Nation Thailand</b> <span>2026年10月2日 · 国有银行贷款总额度 75,000 百万泰铢 ·</span> <a href="https://www.nationthailand.com/thailand/general/40071771" target="_blank" rel="noopener">查看</a></li>
+      <li><b>《每日新闻》（Daily News）</b> <span>2026年5月20日 · OCPB 156 起投诉 ·</span> <a href="https://www.dailynews.co.th/news/5877116/" target="_blank" rel="noopener">查看</a></li>
+      <li><b>《泰叻报》（Thairath）</b> <span>PEA/MEA 安装商白名单 ·</span> <a href="https://www.thairath.co.th/news/local/2950874" target="_blank" rel="noopener">查看</a></li>
+      <li><b>posttoday</b> <span>2026年11月5日 · 逆变器型号召回通报 ·</span> <a href="https://www.posttoday.com/pr-news/751483" target="_blank" rel="noopener">查看</a></li>
+      <li><b>energy-storage.news</b> <span>2017年4月7日 · NREL 17% 安装商加成率研究 ·</span> <a href="https://www.energy-storage.news/nrel-study-aims-to-fill-gaps-in-residential-energy-storage-cost-benchmarking" target="_blank" rel="noopener">查看</a></li>
+      <li><b>pv-tech</b> <span>2025年4月8日 · Sunnova × OpenSolar AI 设计案例 ·</span> <a href="https://www.pv-tech.org/we-want-it-to-feel-like-magic-sunnova-saving-time-ai-rooftop-solar-designs/" target="_blank" rel="noopener">查看</a></li>
+      <li><b>solarquarter</b> <span>2024年11月12日 · Enphase Solargraf AI 报批方案 ·</span> <a href="https://solarquarter.com/2024/11/12/enphase-energy-unveils-ai-powered-diy-permitting-feature-for-solargraf-slashing-solar-permit-plan-creation-times-by-up-to-95/" target="_blank" rel="noopener">查看</a></li>
+      <li><b>Aurora Solar</b> <span>SmartRoof AI 屋顶建模实证 ·</span> <a href="https://aurorasolar.com/solar-design-ai-cut-soft-costs-without-replacing-designers/" target="_blank" rel="noopener">查看</a></li>
+      <li><b>funnel-calendar-research.md</b> <span>50,000 泰铢 补贴细则（PEA · Sanook）· ≤200,000 泰铢 个税抵扣 · 电价 4.23 泰铢 · 净计费 2.20 泰铢 · 展会排期</span></li>
+      <li><b>内部方案文档</b> <span>dealers.json（673 家）· solar-dealer-ai-shareholder（12 模块、预算与风险）· 13个月计划 · TikTok KOL · 代理机构短名单</span></li>
+    </ul>
+  </div>
+</section>
+
+</div>
+
+<nav class="nav" aria-label="幻灯片翻页">
+  <button class="nb" id="prev" type="button" aria-label="上一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <div class="dots" id="dots"></div>
+  <span class="ctr" id="counter" aria-live="polite">1 / 15</span>
+  <button class="nb" id="next" type="button" aria-label="下一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</nav>
+
+<script>
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=Array.prototype.slice.call(deck.querySelectorAll('.slide'));
+  var N=slides.length, cur=-1;
+  var dotsEl=document.getElementById('dots'), counter=document.getElementById('counter');
+  var prevB=document.getElementById('prev'), nextB=document.getElementById('next');
+  var dots=slides.map(function(s,i){
+    var b=document.createElement('button');
+    b.type='button'; b.className='dot';
+    b.setAttribute('aria-label','第 '+(i+1)+' 页 '+(s.getAttribute('data-title')||''));
+    b.addEventListener('click',function(){go(i);});
+    dotsEl.appendChild(b);
+    return b;
+  });
+  function fromHash(){
+    var m=/^#s(\d+)$/.exec(location.hash||'');
+    var n=m?parseInt(m[1],10)-1:0;
+    return (n>=0&&n<N)?n:0;
+  }
+  function render(i){
+    if(i===cur) return;
+    cur=i;
+    for(var k=0;k<N;k++){
+      var on=k===i;
+      slides[k].classList.toggle('on',on);
+      slides[k].setAttribute('aria-hidden',on?'false':'true');
+      if(on) dots[k].setAttribute('aria-current','step'); else dots[k].removeAttribute('aria-current');
+    }
+    slides[i].scrollTop=0;
+    counter.textContent=(i+1)+' / '+N;
+    prevB.disabled=(i===0);
+    nextB.disabled=(i===N-1);
+  }
+  function go(i){
+    i=Math.max(0,Math.min(N-1,i));
+    var h='#s'+(i+1);
+    if(location.hash!==h){
+      try{ history.replaceState(null,'',h); }
+      catch(e){ try{ location.hash=h; }catch(_){} }
+    }
+    render(i);
+  }
+  prevB.addEventListener('click',function(){go(cur-1);});
+  nextB.addEventListener('click',function(){go(cur+1);});
+
+  /* keyboard */
+  document.addEventListener('keydown',function(e){
+    if(e.altKey||e.ctrlKey||e.metaKey) return;
+    var t=e.target;
+    if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]')) return;
+    var k=e.key;
+    if((k===' '||k==='Enter')&&t&&t.closest&&t.closest('button,a')) return;
+    if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!e.shiftKey)){e.preventDefault();go(cur+1);}
+    else if(k==='ArrowLeft'||k==='PageUp'||(k===' '&&e.shiftKey)){e.preventDefault();go(cur-1);}
+    else if(k==='Home'){e.preventDefault();go(0);}
+    else if(k==='End'){e.preventDefault();go(N-1);}
+  });
+
+  /* tap / click left-right half */
+  var swiped=false;
+  deck.addEventListener('click',function(e){
+    if(swiped){swiped=false;return;}
+    var t=e.target;
+    if(t&&t.closest&&t.closest('a,button,input,label,select,textarea,output,summary')) return;
+    var sel=window.getSelection?String(window.getSelection()):'';
+    if(sel) return;
+    var w=window.innerWidth||document.documentElement.clientWidth;
+    go(e.clientX>w/2?cur+1:cur-1);
+  });
+
+  /* swipe */
+  var sx=0,sy=0,st=0,tracking=false;
+  deck.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1){tracking=false;return;}
+    var p=e.touches[0]; sx=p.clientX; sy=p.clientY; st=Date.now(); tracking=true;
+  },{passive:true});
+  deck.addEventListener('touchend',function(e){
+    if(!tracking) return; tracking=false;
+    var p=e.changedTouches[0], dx=p.clientX-sx, dy=p.clientY-sy;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5&&(Date.now()-st)<900){
+      swiped=true; setTimeout(function(){swiped=false;},450);
+      go(dx<0?cur+1:cur-1);
+    }
+  },{passive:true});
+
+  window.addEventListener('hashchange',function(){render(fromHash());});
+  render(fromHash());
+
+  /* break-even calculator (assumption only) */
+  var cIn=document.getElementById('c-cost'), mIn=document.getElementById('c-margin');
+  var out=document.getElementById('c-out'), txt=document.getElementById('c-txt');
+  function calc(){
+    var c=Math.max(0,Number(cIn.value)||0), m=Math.max(0,Number(mIn.value)||0);
+    if(m<=0){ out.textContent='—'; txt.textContent='请输入大于 0 的单套毛利贡献'; return; }
+    var be=c/m;
+    out.textContent=be.toLocaleString('zh-CN',{maximumFractionDigits:1});
+    txt.textContent='套/月即达盈亏平衡点（相对现有基线新增）';
+  }
+  if(cIn&&mIn){ cIn.addEventListener('input',calc); mIn.addEventListener('input',calc); calc(); }
+})();
+</script>
+<script src="../assets/lang-switch.js" defer></script>
+</body>
+</html>

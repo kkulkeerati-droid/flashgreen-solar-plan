@@ -1,0 +1,172 @@
+<!doctype html><html lang="th">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>บรีฟแคมเปญโซลาร์บ้าน · Solar Dealer Engine</title><meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&display=swap">
+<style>/* ev-base.css — หน้าตาหน้าเดี่ยวแบบ AI Dealer Engine (บริษัทในเครือ) */
+:root{--bg:#F6F2EC;--surface:#FFFFFF;--surface-2:#EEE7DD;--ink:#1A1612;--muted:#5E5348;--line:#E0D6C8;--blue:#0F766E;--lime:#8F4500;--limebg:#FFEFD6;--asph:#1E1914;--warn:#B42318;--warnbg:#FDECEA;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1A1612;--surface:#1E1A15;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#FFB547;--limebg:#33230F;--asph:#0E0B08;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A1612;--surface:#1E1A15;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#FFB547;--limebg:#33230F;--asph:#0E0B08;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}
+*{box-sizing:border-box}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;font-size:16px;line-height:1.65}
+h1,h2,h3{font-family:Mitr,"IBM Plex Sans Thai Looped",sans-serif;font-weight:500;line-height:1.3;margin:0;text-wrap:balance}
+a{color:var(--blue);overflow-wrap:anywhere}
+.hero{position:relative;overflow:hidden;background:var(--asph);color:#fff}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,11,8,.92) 0%,rgba(14,11,8,.55) 60%,rgba(14,11,8,.2) 100%)}
+.road{position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#FFB547 0 48px,transparent 48px 84px);z-index:2;opacity:.9}
+.hin{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:56px max(16px, env(safe-area-inset-right,0px)) 64px max(16px, env(safe-area-inset-left,0px))}
+.kick{display:inline-flex;gap:8px;align-items:center;font-size:13px;letter-spacing:.04em;color:#FFB547;border:1px solid rgba(255,181,71,.5);border-radius:999px;padding:4px 12px}
+.hero h1{font-size:clamp(30px,6.4vw,58px);margin:18px 0 12px;max-width:18ch}
+.hero h1 em{font-style:normal;color:#FFB547}
+.hero p{max-width:56ch;color:#E8DFD2;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:28px;max-width:760px}
+.st{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px}
+.st b{display:block;font-family:Mitr,sans-serif;font-size:28px;font-weight:500;color:#fff;line-height:1.1}
+.st span{font-size:13px;color:#D6C9B6}
+.wrap{max-width:1180px;margin:0 auto;padding:36px max(16px, env(safe-area-inset-right,0px)) 56px max(16px, env(safe-area-inset-left,0px))}
+.wrap>*{min-width:0}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:36px 0 16px}
+.sec-h h2{font-size:clamp(22px,4vw,30px)}
+.sec-h p{margin:0;color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.card,.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card h3,.box h3{font-size:18px;margin-bottom:8px}
+.card h3{color:var(--blue)}
+.box ol,.box ul{margin:0;padding-left:20px;color:var(--muted)}
+.box li{margin:4px 0}
+.tag{display:inline-block;font-size:12px;color:var(--lime);background:var(--limebg);border-radius:999px;padding:3px 10px}
+.tag.warn{color:var(--warn);background:var(--warnbg)}
+.note{margin-top:28px;padding:14px 16px;border-left:4px solid var(--lime);background:var(--surface);border-radius:14px;font-size:14px;color:var(--muted)}
+.tw{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+thead th{font-size:13px;font-weight:600;color:var(--muted);background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.n{font-variant-numeric:tabular-nums}
+code{font-family:inherit;background:var(--surface-2);border-radius:6px;padding:0 6px}
+blockquote{margin:12px 0;padding:10px 14px;border-left:4px solid var(--blue);background:var(--surface);border-radius:10px;color:var(--muted)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+.hero .ai-tag{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:14px;z-index:3;font-size:11.5px;color:#E8DFD2;background:rgba(14,11,8,.6);border-radius:999px;padding:2px 10px}
+@media (max-width:640px){.tw table,.tw thead,.tw tbody,.tw tr,.tw th,.tw td{display:block}.tw thead{display:none}.tw tr{border-bottom:1px solid var(--line);padding:8px 0}.tw tr:last-child{border-bottom:0}.tw td{border:0;padding:4px 14px}.tw td::before{content:attr(data-h);display:block;font-size:12px;color:var(--muted)}}
+ul,ol{padding-left:22px}li{margin:4px 0}
+</style>
+<!--NAV--><!--evnav--><style id="ev-nav">/* ev-nav.css — เมนูกลุ่มแบบเดียวกับ AI Dealer Engine (บริษัทในเครือ) · ใช้ทุกหน้าใน artifact */
+#evnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:1000;background:#1A1612;border-bottom:2px solid #FFB547;font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;max-width:100%}
+#evnav .ev-in{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;max-width:1180px;margin:0 auto;padding:6px max(16px, env(safe-area-inset-right,0px)) 6px max(16px, env(safe-area-inset-left,0px))}
+#evnav a{flex:none;display:flex;align-items:center;min-height:40px;color:#D8CDBE;text-decoration:none;font-size:14px;line-height:1.25;padding:8px 12px;border-radius:10px;white-space:nowrap;border:1px solid transparent;background:none}
+#evnav a.evb{font-family:Mitr,sans-serif;font-weight:500;color:#fff;padding-left:0;font-size:15px;gap:6px}
+#evnav a.evb b{color:#FFB547}
+#evnav .ev-gs{display:flex;flex-wrap:wrap;gap:6px}
+#evnav details{position:relative}
+#evnav summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #3A3128;color:#D8CDBE;font-size:14px;line-height:1.25;white-space:nowrap;user-select:none}
+#evnav summary::-webkit-details-marker{display:none}
+#evnav summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+#evnav details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+#evnav summary:hover,#evnav details[open]>summary{color:#fff;border-color:#FFB547}
+#evnav .cur>summary{background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600}
+#evnav a:focus-visible,#evnav summary:focus-visible{outline:3px solid #FFB547;outline-offset:2px}
+#evnav .ev-p{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;display:grid;gap:2px;padding:6px;background:#1E1A15;border:1px solid #FFB547;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.38);z-index:1001}
+#evnav .ev-g:last-child .ev-p{left:auto;right:0}
+#evnav .ev-p a{border-radius:8px;padding:10px 12px}
+#evnav .ev-p a:hover{background:#2E271F;color:#fff}
+#evnav .ev-p a[aria-current=page]{background:#FFB547;color:#1A1612;font-weight:600}
+#evnav .ev-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#evnav a.ev-tab{margin-left:auto;background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600;border-radius:999px;padding:8px 16px}
+#evnav a.ev-tab:hover{background:#FFC873;color:#1A1612}
+#evnav a.ev-tab[aria-current=page]{box-shadow:0 0 0 2px #1A1612,0 0 0 4px #FFB547}
+@media (max-width:640px){
+#evnav .ev-in{padding:6px 12px;gap:4px}
+#evnav .ev-gs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:4px;padding-bottom:4px}
+#evnav details{position:static;min-width:0}
+#evnav summary{justify-content:center;text-align:center;white-space:normal;border-radius:10px;font-size:12.5px;line-height:1.2;padding:6px 4px;min-height:44px;height:100%}
+#evnav summary::after{display:none}
+#evnav .ev-p,#evnav .ev-g:last-child .ev-p{top:auto;left:12px;right:12px;min-width:0;margin-top:6px}
+#evnav a.ev-tab{order:1;font-size:13px;min-height:40px;padding:6px 12px}
+#evnav .ev-gs{order:2}}
+body::before{background:#1A1612!important}
+</style>
+<style id="fg-logo">#evnav a.evb{gap:8px}#evnav a.evb img{display:block;height:auto;max-width:none}#evnav .evb-mk{width:24px}#evnav .evb-wm{width:96px}#evnav .evb-sub{font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;font-size:12px;font-weight:400;color:#9E9384;border-left:1px solid #3A322A;padding-left:8px}@media(max-width:520px){#evnav .evb-sub{display:none}}</style><link rel="stylesheet" href="assets/fg-brand.css">
+<nav id="evnav" aria-label="เมนูหลัก"><div class="ev-in"><a class="evb" href="index.html#overview" aria-label="Flash Green · Solar Dealer Engine"><img class="evb-mk" src="brand/flashgreen-mark-transparent.png" alt="" width="24" height="28"><img class="evb-wm" src="brand/flashgreen-wordmark-light.png" alt="FLASH GREEN" width="96" height="20"><span class="evb-sub">Solar Dealer Engine</span></a><div class="ev-gs">
+<details class="ev-g"><summary>ภาพรวม</summary><div class="ev-p">
+<a href="index.html#overview">หน้าแรก</a>
+<a href="plan-2027.html">แผนชิงตลาด 2027</a>
+<a href="ceo-checklist.html">เช็กลิสต์สำหรับ CEO</a>
+<a href="deck.html">สไลด์เสนอผู้ถือหุ้น</a>
+<a href="plan.html">แผนเต็ม (Board Pack)</a>
+<a href="brief.html">บรีฟ 1 หน้า</a>
+<a href="index.html#shareholder">ผู้ถือหุ้น · AI 12 โมดูล</a>
+</div></details>
+<details class="ev-g"><summary>แผนและตลาด</summary><div class="ev-p">
+<a href="market-survey.html">สำรวจตลาด Solar 3 ธ.ค.</a>
+<a href="market-cost.html">ต้นทุนนำเข้า (ภายใน)</a>
+<a href="index.html#funnel">Funnel ลูกค้า + dealer</a>
+<a href="index.html#calendar">แผนการตลาด 13 เดือน</a>
+<a href="index.html#youtube">อินฟลู YouTube</a>
+<a href="index.html#agency">Agency ไทย</a>
+<a href="index.html#tiktok">KOL TikTok 20</a>
+</div></details>
+<details class="ev-g"><summary>เครือข่ายร้าน</summary><div class="ev-p">
+<a href="index.html#dealers">Dealer เป้าหมาย 673</a>
+<a href="calls.html">สคริปต์โทรดีลเลอร์</a>
+<a href="index.html#playbook">คู่แข่ง & Playbook</a>
+</div></details>
+<details class="ev-g"><summary>ธุรกิจและการเงิน</summary><div class="ev-p">
+<a href="index.html#bizplan">แผนธุรกิจ + เครื่องคิดเลข</a>
+<a href="plan.html#financials">ประมาณการเงิน 3 กรณี</a>
+<a href="plan.html#risks">ความเสี่ยง</a>
+<a href="plan.html#summary">ขออนุมัติ</a>
+</div></details>
+</div><a class="ev-tab" href="data-request.html">ขอข้อมูลจากบริษัท</a></div></nav>
+<script id="ev-navjs">(function(){var n=document.getElementById("evnav");if(!n)return;var ds=[].slice.call(n.querySelectorAll("details"));function shut(x){ds.forEach(function(d){if(d!==x)d.open=false})}ds.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)shut(d)})});document.addEventListener("click",function(e){if(!n.contains(e.target))shut(null)});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;ds.forEach(function(d){if(d.open){d.open=false;d.querySelector("summary").focus()}})});
+var page=location.pathname.split("/").pop()||"index.html";var isHub=false;
+function mark(){isHub=!!document.querySelector("section[data-view]");var h=location.hash.replace("#","");var key=isHub?("#"+(h||"overview")):(page.indexOf(".html")>0?page:"index.html");var cur=null;
+[].forEach.call(n.querySelectorAll(".ev-p a"),function(a){var href=a.getAttribute("href");var k=isHub?href:href.split("#")[0];var on=isHub?(href===key):(k===page&&(href.indexOf("#")<0));if(on){a.setAttribute("aria-current","page");cur=a}else a.removeAttribute("aria-current")});
+ds.forEach(function(d){d.classList.toggle("cur",!!cur&&d.contains(cur))});shut(null)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mark);else mark();window.addEventListener("hashchange",mark);n.addEventListener("click",function(e){if(e.target.closest(".ev-p a"))setTimeout(function(){shut(null)},0)})})();</script><!--/evnav--><header class="hero"><img class="bgimg" src="hero/solar-hero-tiktok-vertical-shoot-16x9.jpg" alt=""><div class="hin">
+<span class="kick">⚡ บรีฟสำหรับ KOL และ Agency · 30 พ.ย. 2569</span>
+<h1>บรีฟแคมเปญ <em>โซลาร์บ้าน</em></h1>
+<p>เราต้องการให้เจ้าของบ้านไทยรู้ว่า <b>ติดโซลาร์บ้านคุ้มไหม ในช่วงที่รัฐช่วย 50,000 บาท</b> แล้วทักมาถามราคาหรือหาร้านติดตั้งใกล้บ้าน</p>
+<div class="stats"><div class="st"><b>50,000 ฿</b><span>เงินอุดหนุนต่อครัวเรือน</span></div><div class="st"><b>31 ม.ค. 70</b><span>ปิดลงทะเบียน</span></div><div class="st"><b>12 ธ.ค. 69</b><span>ส่งข้อเสนอกลับ</span></div></div>
+</div><div class="road"></div></header>
+<main class="wrap">
+<div class="sec-h"><h2>เราคือใคร และต้องการอะไร</h2></div>
+<div class="box"><ul>
+<li><b>ผู้จ้าง:</b> [ชื่อแบรนด์] นำเข้าและจัดจำหน่ายแผงโซลาร์ในไทย ขายผ่านร้านติดตั้ง (dealer) ทั่วประเทศ</li>
+<li><b>ช่วงแคมเปญ:</b> ธ.ค. 2569 – 31 ม.ค. 2570 (วันปิดลงทะเบียนเงินอุดหนุน)</li>
+<li><b>กลุ่มเป้าหมาย:</b> เจ้าของบ้านเดี่ยว/ทาวน์โฮม ค่าไฟ 2,000–5,000 บาท/เดือน และช่างหรือร้านไฟฟ้าที่อยากเป็นตัวแทน</li>
+<li><b>งบ:</b> [ใส่งบรวม] · ราคาต่อชิ้นให้เสนอมา</li></ul></div>
+<div class="sec-h"><h2>ข้อความหลักที่ต้องพูด</h2></div>
+<p>ตั้งคำถามว่า <b>คุ้มไหม</b> แล้วตอบด้วยตัวเลขจริง ไม่ใช่ไล่สเปกแผง คลิปโซลาร์ที่ยอดสูงสุดใน TikTok ไทยปีนี้ใช้มุมนี้ทั้งหมด</p>
+<div class="tw"><table><thead><tr><th>ข้อเท็จจริงที่พูดได้</th><th>ตัวเลข</th></tr></thead><tbody>
+<tr><td data-h="ข้อเท็จจริง">เงินอุดหนุนโซลาร์บ้าน (ระบบ 5–10 kWp)</td><td data-h="ตัวเลข">50,000 บาท/ครัวเรือน · ลงทะเบียน 27 ต.ค. 69 – 31 ม.ค. 70</td></tr>
+<tr><td data-h="ข้อเท็จจริง">ค่าไฟบ้านเฉลี่ย</td><td data-h="ตัวเลข">ราว 4.23 บาท/หน่วย รวม VAT (3.95 ก่อน VAT · ก.ย.–ธ.ค. 69)</td></tr>
+<tr><td data-h="ข้อเท็จจริง">ขายไฟส่วนเกินคืน (net billing)</td><td data-h="ตัวเลข">2.20 บาท/หน่วย</td></tr>
+<tr><td data-h="ข้อเท็จจริง">ลดหย่อนภาษี (ทางเลือกแทนเงินอุดหนุน ใช้คู่กันไม่ได้)</td><td data-h="ตัวเลข">สูงสุด 200,000 บาท ถึง 31 ธ.ค. 71</td></tr>
+<tr><td data-h="ข้อเท็จจริง">แผงต้องมี มอก. 61730-2</td><td data-h="ตัวเลข">บังคับตั้งแต่ 30 ต.ค. 69</td></tr>
+</tbody></table></div>
+<p class="note">ตัวเลขชุดนี้ตรวจจากแหล่งทางการเมื่อ 30 พ.ย. 69 เราจะส่งลิงก์แหล่งให้พร้อมบรีฟ พูดได้ตามนี้เท่านั้น</p>
+<div class="sec-h"><h2>สิ่งที่ห้ามพูดและกติกาโฆษณา</h2></div>
+<div class="box"><ul>
+<li>ห้ามเคลมตัวเลขประหยัดที่ไม่มีบิลจริง ถ้าโชว์บิลค่าไฟ ต้องเป็นบิลของบ้านที่ถ่ายจริง และบอกขนาดระบบ</li>
+<li>ห้ามใช้คำว่า "ค่าไฟ 0 บาท" "คืนทุนแน่นอน" "ดีที่สุด" หรือเทียบกับยี่ห้ออื่นแบบระบุชื่อ</li>
+<li>ห้ามบอกว่าได้เงินอุดหนุนแน่นอน ให้พูดว่า "ต้องลงทะเบียนและผ่านเงื่อนไขของรัฐ"</li>
+<li>ติดป้ายโฆษณาทุกชิ้น: TikTok เปิดสวิตช์ Paid partnership · YouTube ติ๊ก "มีการโปรโมตที่มีการชำระเงิน" · แคปชันใส่ #โฆษณา</li>
+<li>งานที่ปีนยังติด ต้องใส่เข็มขัดนิรภัยและให้ช่างมีใบอนุญาตทำงาน ห้ามทำเหมือนติดเองได้</li>
+<li>บทและคลิปต้องส่งให้เราตรวจก่อนโพสต์ 1 รอบ</li></ul></div>
+<div class="sec-h"><h2>ชิ้นงานที่ต้องการ</h2></div>
+<div class="tw"><table><thead><tr><th></th><th>KOL / ครีเอเตอร์</th><th>Agency</th></tr></thead><tbody>
+<tr><td data-h=""><b>งานหลัก</b></td><td data-h="KOL / ครีเอเตอร์">คลิปสั้น 1–2 คลิป (TikTok หรือ YouTube) เล่าจากบ้านจริงหรือคำถามจริงของคนดู</td><td data-h="Agency">คัดและดูแล KOL 5–10 คน พร้อมแผนโพสต์ถึง 31 ม.ค. 70</td></tr>
+<tr><td data-h=""><b>ปลายทางของคนดู</b></td><td data-h="KOL / ครีเอเตอร์">ลิงก์ LINE OA ของแบรนด์ หรือคีย์เวิร์ดคอมเมนต์ที่เรากำหนด</td><td data-h="Agency">ต่อ LINE OA เข้า CRM แล้วส่งลีดต่อให้ร้านติดตั้งใกล้บ้าน</td></tr>
+<tr><td data-h=""><b>สิทธิ์ใช้คลิป</b></td><td data-h="KOL / ครีเอเตอร์">ให้แบรนด์ยิงโฆษณาต่อ (Spark Ads) 60 วัน</td><td data-h="Agency">รวมในสัญญากับ KOL ทุกคน</td></tr>
+<tr><td data-h=""><b>เกณฑ์ผลงาน</b></td><td data-h="KOL / ครีเอเตอร์">ยอดวิว · คอมเมนต์ที่ถามราคา · คนกดเพิ่มเพื่อน LINE OA</td><td data-h="Agency">ต้นทุนต่อลีด · จำนวนลีดที่ส่งต่อให้ร้าน</td></tr>
+</tbody></table></div>
+<div class="sec-h"><h2>ขอให้ส่งกลับภายใน 12 ธ.ค. 2569</h2></div>
+<div class="cards">
+<div class="box"><h3>KOL</h3><ol><li>Media kit: ผู้ติดตามแยกอายุ เพศ จังหวัด และค่าเฉลี่ยวิว 10 คลิปล่าสุด</li><li>ราคาต่อคลิป และราคาเมื่อให้สิทธิ์ยิงโฆษณา 60 วัน</li><li>สถิติงานหมวดบ้านหรือพลังงานที่เคยทำ (วิว · คลิก · คอมเมนต์)</li><li>ตอบว่าตอนนี้ติดสัญญาผูกขาดกับแบรนด์โซลาร์หรืออินเวอร์เตอร์รายอื่นหรือไม่</li></ol></div>
+<div class="box"><h3>Agency</h3><ol><li>ใบเสนอราคาแยกค่าบริหารกับค่า KOL และรายชื่อ KOL ที่เสนอ</li><li>เคสจริงหมวดพลังงานหรือ EV พร้อมตัวเลขลีด</li><li>วิธีต่อ LINE OA เข้า CRM และรายงานรายสัปดาห์</li></ol></div>
+</div>
+<p class="note">ติดต่อกลับ: [ชื่อผู้ติดต่อ · LINE · อีเมล] · ฉบับแก้ไขได้ของบรีฟนี้อยู่ใน Claude Docs: <a href="https://claude.ai/artifact/2Nu9XgqD5bSViXwf6GCX4Q" target="_blank" rel="noopener">เปิดฉบับแก้ไข ↗</a></p>
+</main>
+<script src="assets/lang-switch.js" defer></script>

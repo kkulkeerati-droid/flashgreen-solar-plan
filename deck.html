@@ -1,0 +1,970 @@
+<!doctype html><html lang="th">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Solar Dealer Engine · สไลด์</title><meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap');
+/* Solar Dealer Deck · ธีมเดียวกับหน้า solar-dealer-ai-shareholder (solar-theme tokens) · ข้อมูลตลาดจาก solar-market-research.md 30 พ.ย. 2569 */
+:root{--bg:#F2F6FA;--surface:#FFFFFF;--soft:#E6EEF6;--line:#D3DFEB;--ink:#13233A;--muted:#42536A;--faint:#5A6A80;--sky:#1D5FA6;--sky-soft:#E2EDF8;--sky-ink:#164C86;--sun:#C97A06;--sun-soft:#FDF1D8;--sun-ink:#7A4800;--mint:#2B7A4E;--mint-soft:#E1F2E8;--mint-ink:#1D5A39;--coral:#B5452C;--coral-soft:#F9E5DF;--coral-ink:#87301D;--shadow:0 1px 2px rgba(19,35,58,.05),0 4px 14px rgba(19,35,58,.06);--panel-deep:#123E6E;--cellline:rgba(255,255,255,.10);--on-panel:#F4F8FD;--on-panel-muted:#C3D4E8;--sun-on-panel:#F2B540;--on-sun:#241600;--on-fill:#FFFFFF;--sunk:var(--soft);
+  --f-display:"Anuphan","IBM Plex Sans Thai",system-ui,sans-serif;--f-body:"IBM Plex Sans Thai","Anuphan",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --navh:56px;--padl:max(16px,env(safe-area-inset-left,0px));--padr:max(16px,env(safe-area-inset-right,0px));color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0C1522;--surface:#132134;--soft:#1A2B42;--line:#2A3D57;--ink:#E6EDF6;--muted:#A7B5C8;--faint:#8E9DB2;--sky:#7EB2EC;--sky-soft:#1C3554;--sky-ink:#BFD9F6;--sun:#F2B540;--sun-soft:#3A2C12;--sun-ink:#F7D597;--mint:#78C79C;--mint-soft:#193A2A;--mint-ink:#BDE6CF;--coral:#EC9886;--coral-soft:#3D2520;--coral-ink:#F5C9BE;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);--panel-deep:#0A2440;--cellline:rgba(255,255,255,.07);--on-panel:#F4F8FD;--on-panel-muted:#C3D4E8;--sun-on-panel:#F2B540;--on-sun:#241600;--on-fill:#0C1522;--sunk:var(--soft);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1522;--surface:#132134;--soft:#1A2B42;--line:#2A3D57;--ink:#E6EDF6;--muted:#A7B5C8;--faint:#8E9DB2;--sky:#7EB2EC;--sky-soft:#1C3554;--sky-ink:#BFD9F6;--sun:#F2B540;--sun-soft:#3A2C12;--sun-ink:#F7D597;--mint:#78C79C;--mint-soft:#193A2A;--mint-ink:#BDE6CF;--coral:#EC9886;--coral-soft:#3D2520;--coral-ink:#F5C9BE;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);--panel-deep:#0A2440;--cellline:rgba(255,255,255,.07);--on-panel:#F4F8FD;--on-panel-muted:#C3D4E8;--sun-on-panel:#F2B540;--on-sun:#241600;--on-fill:#0C1522;--sunk:var(--soft);color-scheme:dark}
+
+*{box-sizing:border-box}
+html{overflow-x:clip}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.6;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.3;margin:0;text-wrap:balance}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+a{color:var(--sky-ink);text-underline-offset:2px}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:6px}
+
+/* ---------- deck frame ---------- */
+.deck{position:fixed;left:0;right:0;top:0;bottom:calc(var(--navh) + env(safe-area-inset-bottom,0px));overflow:hidden}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:clamp(18px,3.4vh,34px) var(--padr) 20px var(--padl)}
+.slide.on{display:flex;animation:in .32s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.inner{width:100%;max-width:1180px;margin:auto;min-width:0}
+
+.sh{margin-bottom:clamp(12px,2.2vh,20px)}
+.kick{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.04em;color:var(--sky-ink);display:flex;align-items:center;gap:.55em;margin-bottom:6px}
+.kick::before{content:"";flex:none;width:.6em;height:.6em;border-radius:50%;background:var(--sun)}
+h2{font-size:clamp(1.3rem,2.45vw,1.9rem)}
+.sub{color:var(--muted);font-size:.88rem;margin-top:6px}
+h3{font-size:1rem}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.card h3{margin-bottom:10px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.g32{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px}
+.g23{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px}
+.stack{display:grid;gap:12px;align-content:start;min-width:0}
+.mt{margin-top:14px}
+
+/* confidence caption under each number */
+.cf{display:block;font-size:.72rem;line-height:1.45;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.na{border:1px dashed var(--faint);border-radius:12px;padding:9px 12px;font-size:.84rem;color:var(--muted);background:var(--sunk);line-height:1.5}
+.na b{color:var(--coral-ink);font-weight:600;margin-right:.35em}
+.assume{border-radius:12px;padding:9px 12px;font-size:.84rem;background:var(--sun-soft);color:var(--sun-ink);line-height:1.5}
+.assume b{font-weight:600}
+.conflict{border-left:4px solid var(--coral);background:var(--coral-soft);color:var(--coral-ink);border-radius:0 12px 12px 0;padding:9px 12px;font-size:.84rem;line-height:1.5}
+.conflict b{font-weight:600}
+
+.stat b{display:block;font-family:var(--f-display);font-size:1.35rem;font-weight:600;line-height:1.2;color:var(--sky-ink);font-variant-numeric:tabular-nums}
+.stat > span:not(.cf){display:block;font-size:.88rem;line-height:1.5;margin-top:2px}
+
+.facts li{padding:9px 0;border-top:1px solid var(--line);font-size:.9rem;line-height:1.5}
+.facts li:first-child{border-top:0;padding-top:0}
+.facts li > b{font-family:var(--f-display);font-size:1.08rem;color:var(--sky-ink);margin-right:.3em;font-variant-numeric:tabular-nums}
+.ticks li{position:relative;padding:5px 0 5px 22px;font-size:.92rem;line-height:1.5}
+.ticks li::before{content:"";position:absolute;left:3px;top:.85em;width:9px;height:9px;border-radius:50%;background:var(--c,var(--sky))}
+.ticks.warn{--c:var(--coral)}
+.ticks.ok{--c:var(--mint)}
+.note{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.55}
+.bottomline{margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--panel-deep);color:var(--on-panel);font-size:.92rem;line-height:1.55;background-image:repeating-linear-gradient(90deg,var(--cellline) 0 1px,transparent 1px 44px),repeating-linear-gradient(0deg,var(--cellline) 0 1px,transparent 1px 44px)}
+.bottomline b{color:var(--sun-on-panel);margin-right:.4em}
+
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.78rem;color:var(--muted)}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c)}
+
+/* ---------- horizontal bars (market) ---------- */
+.hb{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.hb:first-child{border-top:0;padding-top:4px}
+.hb-l{font-family:var(--f-display);font-weight:600;line-height:1.3;font-size:.95rem}
+.hb-l small{display:block;font-family:var(--f-body);font-weight:400;font-size:.76rem;color:var(--muted)}
+.hb-t{height:24px;background:var(--soft);border-radius:6px;overflow:hidden}
+.hb-f{height:100%;width:var(--v);background:var(--c,var(--sky));border-radius:6px}
+.hb-f.tgt{background:repeating-linear-gradient(135deg,var(--sun) 0 5px,transparent 5px 11px);box-shadow:inset 0 0 0 2px var(--sun)}
+.hb-v{font-family:var(--f-display);font-weight:600;font-variant-numeric:tabular-nums;min-width:4.6em;text-align:right;font-size:1.05rem}
+.hb .cf{grid-column:2/-1;margin:0}
+.axis{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 4.6em;gap:14px;font-family:var(--f-mono);font-size:.68rem;color:var(--muted);margin-top:2px}
+.axis div{display:flex;justify-content:space-between}
+
+/* ---------- progress / split ---------- */
+.prog{height:20px;background:var(--soft);border-radius:10px;overflow:hidden;margin:8px 0 4px}
+.prog i{display:block;height:100%;width:var(--v);min-width:6px;background:var(--sun);border-radius:10px}
+.split{display:flex;height:34px;border-radius:10px;overflow:hidden;gap:2px;margin:8px 0 4px}
+.split div{display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:600;font-size:.84rem;white-space:nowrap;overflow:hidden;min-width:0;padding:0 6px}
+.big{font-family:var(--f-display);font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:700;line-height:1.1;color:var(--sun-ink);font-variant-numeric:tabular-nums}
+.big small{font-size:.45em;font-weight:500;color:var(--muted);margin-left:.3em}
+
+/* ---------- vertical grouped bars (payback) ---------- */
+.vchart{display:grid;grid-template-columns:2.2em minmax(0,1fr);column-gap:8px;margin-top:26px}
+.vy{position:relative;height:var(--ch,230px);font-family:var(--f-mono);font-size:.68rem;color:var(--muted)}
+.vy span{position:absolute;right:0;transform:translateY(50%)}
+.vplot{height:var(--ch,230px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:2px solid var(--faint);background-image:linear-gradient(to bottom,var(--line) 1px,transparent 1px);background-size:100% 25%}
+.vg{display:flex;justify-content:center;align-items:flex-end;gap:8px;height:100%;min-width:0}
+.vb{position:relative;width:clamp(22px,30%,58px);height:var(--h);border-radius:6px 6px 0 0;background:var(--sun)}
+.vb.n{background:var(--sky-soft);box-shadow:inset 0 0 0 2px var(--sky)}
+.vb i{position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);font-style:normal;font-family:var(--f-display);font-weight:600;font-size:.86rem;white-space:nowrap;color:var(--ink)}
+.vx{grid-column:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;font-size:.78rem;line-height:1.4;margin-top:6px}
+.vx b{display:block;font-family:var(--f-display);font-size:.9rem}
+.vx span{color:var(--muted)}
+.save{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;text-align:center}
+.save div{background:var(--sunk);border-radius:10px;padding:6px 4px;font-size:.74rem;color:var(--muted);line-height:1.35}
+.save b{display:block;font-family:var(--f-display);font-size:.95rem;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* ---------- dealers ---------- */
+.stk{display:flex;height:46px;border-radius:12px;overflow:hidden;gap:2px}
+.stk div{display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:600;font-size:.88rem;min-width:0;white-space:nowrap;overflow:hidden;padding:0 4px}
+.gA{background:var(--sun);color:var(--on-sun)}
+.gB{background:var(--sky);color:var(--on-fill)}
+.gC{background:var(--faint);color:var(--on-fill)}
+.grade{border-top:4px solid var(--c);}
+.grade .gh{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.grade .gh b{font-family:var(--f-display);font-size:1.25rem;color:var(--ink)}
+.grade .gh span{font-size:.8rem;color:var(--muted)}
+.grade p{font-size:.86rem;line-height:1.5}
+.rb{display:grid;grid-template-columns:minmax(0,8.6em) minmax(0,1fr) 2.4em;gap:8px;align-items:center;font-size:.78rem;line-height:1.35;padding:1px 0}
+.rb .t{height:9px;background:var(--soft);border-radius:5px;overflow:hidden}
+.rb .t i{display:block;height:100%;width:var(--v);background:var(--sky);border-radius:5px}
+.rb b{font-family:var(--f-mono);font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;gap:5px;align-items:baseline;background:var(--sunk);border-radius:999px;padding:3px 10px;font-size:.78rem;line-height:1.5}
+.chip b{font-family:var(--f-mono);font-weight:500}
+
+/* ---------- AI modules ---------- */
+.phase{display:grid;gap:8px;align-content:start}
+.phase > h3{display:flex;align-items:baseline;gap:8px;font-size:.98rem}
+.phase > h3 small{font-family:var(--f-body);font-weight:400;font-size:.76rem;color:var(--muted)}
+.mod{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;align-items:start}
+.mod code{grid-row:span 2;font-family:var(--f-mono);font-size:.72rem;background:var(--sky-soft);color:var(--sky-ink);border-radius:8px;padding:3px 7px;margin-top:2px}
+.mod b{font-family:var(--f-display);font-weight:600;font-size:.88rem;line-height:1.35}
+.mod span{font-size:.78rem;color:var(--muted);line-height:1.45}
+.mod.key{border-color:var(--sun);box-shadow:inset 3px 0 0 var(--sun)}
+.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ex div{font-size:.82rem;line-height:1.45;padding:8px 12px;border-radius:12px;background:var(--sunk)}
+.ex b{display:block;font-family:var(--f-display);color:var(--ink)}
+
+/* ---------- channels ---------- */
+.ch{display:flex;flex-direction:column;gap:8px}
+.ch .tag{align-self:flex-start;font-family:var(--f-mono);font-size:.72rem;border-radius:999px;padding:2px 10px;background:var(--sky-soft);color:var(--sky-ink)}
+.ch h3{font-size:1.1rem}
+.ch .k{font-family:var(--f-display);font-size:1.6rem;font-weight:700;color:var(--sun-ink);line-height:1.1}
+.ch .k small{font-size:.5em;font-weight:500;color:var(--muted);margin-left:.3em}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;font-size:.84rem}
+.flow span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.flow i{font-style:normal;color:var(--sun-ink);font-weight:700}
+
+/* ---------- 13 months ---------- */
+.roll{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.roll div{background:var(--sky-soft);border-radius:12px;padding:8px 10px;font-size:.78rem;line-height:1.45;color:var(--ink);min-width:0}
+.roll b{display:block;font-family:var(--f-display);font-size:.84rem;color:var(--sky-ink)}
+.roll em{display:block;font-style:normal;color:var(--mint-ink);font-weight:600;margin-top:2px}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mo{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:.78rem;line-height:1.45;min-width:0}
+.mo > b{display:block;font-family:var(--f-display);font-size:.92rem;color:var(--ink)}
+.mo .ev{display:block;margin-top:4px;color:var(--sky-ink);font-weight:500}
+.mo.key{border-color:var(--sun);box-shadow:inset 0 3px 0 var(--sun)}
+.mo.gate{background:var(--sky-soft)}
+
+/* ---------- budget + calculator ---------- */
+.tier{display:flex;flex-direction:column;gap:6px}
+.tier .pr{align-self:flex-start;font-family:var(--f-display);font-weight:600;font-size:1rem;color:var(--sun-ink);background:var(--sun-soft);border-radius:10px;padding:3px 12px}
+.tier p{font-size:.82rem;line-height:1.5}
+.tier.rec{outline:3px solid var(--sun);outline-offset:-1px}
+.rec-tag{align-self:flex-start;font-size:.72rem;font-weight:600;background:var(--sun);color:var(--on-sun);border-radius:999px;padding:1px 10px}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;align-items:end}
+.calc label{display:block;font-size:.8rem;color:var(--muted);line-height:1.4;margin-bottom:4px}
+.calc input{width:100%;max-width:13em;font-family:var(--f-display);font-size:1.1rem;font-weight:600;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.res{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:10px 14px;border-radius:12px;background:var(--mint-soft);color:var(--mint-ink)}
+.res output{font-family:var(--f-display);font-size:1.8rem;font-weight:700;line-height:1.1}
+.res span{font-size:.86rem}
+
+/* ---------- risk table ---------- */
+.rt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.rt > div{padding:6px 14px;border-top:1px solid var(--line);font-size:.83rem;line-height:1.45;min-width:0}
+.rt > .h{border-top:0;background:var(--sunk);font-family:var(--f-display);font-weight:600;font-size:.84rem}
+.rt .r b{display:block;font-family:var(--f-display);font-weight:600;font-size:.9rem}
+.rt .r .cf{display:inline;margin-left:.45em}
+.rt .g{background:color-mix(in srgb,var(--mint-soft) 55%,var(--surface))}
+.rt .g::before{content:"ทางกัน";display:none}
+
+/* ---------- asks + sources ---------- */
+.asks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ask{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start}
+.ask .n{grid-row:span 2;width:38px;height:38px;border-radius:12px;background:var(--sky);color:var(--on-fill);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:1.05rem}
+.ask b{font-family:var(--f-display);font-weight:600;font-size:1rem;line-height:1.4}
+.ask p{font-size:.86rem;color:var(--muted);line-height:1.5}
+.gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gates div{border-radius:12px;padding:8px 12px;background:var(--mint-soft);color:var(--mint-ink);font-size:.82rem;line-height:1.45}
+.gates b{display:block;font-family:var(--f-display);font-size:1.15rem;color:var(--mint-ink)}
+.req li{display:grid;grid-template-columns:1.8em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:.86rem;line-height:1.5}
+.req li:first-child{border-top:0;padding-top:0}
+.req li > i{font-style:normal;font-family:var(--f-mono);font-size:.74rem;color:var(--sky-ink);background:var(--sky-soft);border-radius:8px;text-align:center;padding:2px 0;align-self:start;margin-top:2px}
+.req li b{font-weight:600}
+.req li span{display:block;color:var(--muted);font-size:.8rem}
+.src{columns:3 280px;column-gap:22px;font-size:.78rem;line-height:1.5}
+.src li{break-inside:avoid;padding:5px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.src li b{font-weight:600}
+.src li span{color:var(--muted)}
+
+/* ---------- cover ---------- */
+.cover{padding:0;background:#0A2440;color:#F4F8FD}
+.cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 50%;z-index:0}
+.cover::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(9,30,54,.95) 0%,rgba(9,30,54,.86) 36%,rgba(9,30,54,.4) 66%,rgba(9,30,54,.08) 100%)}
+.cover .inner{position:relative;z-index:1;padding:clamp(20px,5vh,48px) var(--padr) 22px var(--padl)}
+.cover-in > *{max-width:640px}
+.cover .kick{color:#C3D4E8}
+.cover .kick::before{background:#F2B540}
+.cover h1{font-size:clamp(1.75rem,4.1vw,3.1rem);line-height:1.22;color:#F4F8FD}
+.cover h1 .tag-line{display:block;color:#F2B540}
+.nw{white-space:nowrap}
+.cover .lead{margin-top:14px;font-size:clamp(.95rem,1.4vw,1.06rem);line-height:1.65;color:#DCE7F4}
+.cstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.cstats div{border-top:2px solid rgba(242,181,64,.75);padding-top:8px;min-width:0}
+.cstats b{display:block;font-family:var(--f-display);font-size:1.45rem;font-weight:700;color:#F2B540;line-height:1.15}
+.cstats span{display:block;font-size:.78rem;line-height:1.45;color:#C3D4E8}
+.legend{margin-top:18px;font-size:.76rem;line-height:1.6;color:#C3D4E8}
+.hint{margin-top:6px;font-family:var(--f-mono);font-size:.72rem;color:#9FB3CC}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;height:calc(var(--navh) + env(safe-area-inset-bottom,0px));padding:0 var(--padr) env(safe-area-inset-bottom,0px) var(--padl);display:flex;align-items:center;gap:8px;background:var(--surface);border-top:1px solid var(--line)}
+.nb{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.nb:disabled{opacity:.35;cursor:default}
+.nb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dots{flex:1;min-width:0;display:flex;justify-content:center;align-items:center;gap:2px;overflow:hidden}
+.dot{flex:none;width:15px;height:30px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dot::before{content:"";width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .2s,background-color .2s}
+.dot:hover::before{background:var(--faint)}
+.dot[aria-current]::before{width:13px;background:var(--sun)}
+.ctr{flex:none;font-family:var(--f-mono);font-size:.8rem;color:var(--muted);min-width:4.4em;text-align:center;font-variant-numeric:tabular-nums}
+
+/* ---------- responsive ---------- */
+@media (min-width:861px) and (max-height:780px){.slide{padding-top:16px;padding-bottom:12px}.sh{margin-bottom:12px}.sub{margin-top:4px}}
+@media (max-width:980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.roll{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){
+  .g2,.g3,.g32,.g23,.asks,.ex{grid-template-columns:minmax(0,1fr)}
+  .gates{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+  .cover::after{background:linear-gradient(180deg,rgba(9,30,54,.25) 0%,rgba(9,30,54,.78) 34%,rgba(9,30,54,.95) 60%,rgba(9,30,54,.97) 100%)}
+  .cover .inner{margin:auto 0 0}
+  .cover-img{object-position:62% 30%}
+  .cstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .roll{grid-template-columns:minmax(0,1fr)}
+  .rt{grid-template-columns:minmax(0,1fr)}
+  .rt > .h + .h{display:none}
+  .rt .g{border-top:0;padding-top:0}
+  .rt .g::before{display:block;font-family:var(--f-display);font-weight:600;font-size:.74rem;color:var(--mint-ink)}
+}
+@media (max-width:560px){
+  body{font-size:15px}
+  .hb{grid-template-columns:minmax(0,1fr) auto}
+  .hb-l{grid-column:1/-1}
+  .hb .cf{grid-column:1/-1}
+  .axis{display:none}
+  .calc{grid-template-columns:minmax(0,1fr)}
+  .save{gap:6px}
+  .vchart{--ch:190px}
+  .g4{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){
+  .nav{gap:6px}
+  .nb{width:36px;height:36px}
+  .dot{width:11px}
+  .dot::before{width:6px;height:6px}
+  .dot[aria-current]::before{width:10px}
+  .ctr{min-width:3.6em;font-size:.76rem}
+}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}.dot::before{transition:none}}
+@media print{
+  body{overflow:visible}
+  .deck{position:static}
+  .slide{position:relative;display:flex!important;inset:auto;min-height:100vh;break-after:page;overflow:visible}
+  .nav{display:none}
+}
+</style>
+<style id="ev-deck">/* ev-deck-skin — สไลด์ใช้ผิวเดียวกับ AI Dealer Engine */
+:root{--bg:#F6F2EC;--surface:#FFFFFF;--soft:#EEE7DD;--line:#E0D6C8;--ink:#1A1612;--muted:#5E5348;--faint:#6B5F52;--sky:#0F766E;--sky-soft:#DDF3EF;--sky-ink:#115E59;--sun:#FFB547;--on-sun:#1A1612;--sun-ink:#8F4500;--sun-soft:#FFEFD6;--panel-deep:#1E1914;--sun-on-panel:#FFB547;--on-panel-muted:#E8DFD2;--shadow:none;--f-display:Mitr,"IBM Plex Sans Thai Looped",system-ui,sans-serif;--f-body:"IBM Plex Sans Thai Looped",system-ui,sans-serif;--evh:52px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1A1612;--surface:#1E1A15;--soft:#28221B;--line:#3A3128;--ink:#F3EDE4;--muted:#BDB0A0;--faint:#A89A89;--sky:#2DD4BF;--sky-soft:#0F2A27;--sky-ink:#99F0E0;--sun-ink:#FFB547;--sun-soft:#33230F;--panel-deep:#0E0B08;--sun:#FFB547;--on-sun:#1A1612;--sun-on-panel:#FFB547;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A1612;--surface:#1E1A15;--soft:#28221B;--line:#3A3128;--ink:#F3EDE4;--muted:#BDB0A0;--faint:#A89A89;--sky:#2DD4BF;--sky-soft:#0F2A27;--sky-ink:#99F0E0;--sun-ink:#FFB547;--sun-soft:#33230F;--panel-deep:#0E0B08;--sun:#FFB547;--on-sun:#1A1612;--sun-on-panel:#FFB547;color-scheme:dark}
+h1,h2,h3{font-weight:500}
+#evnav{position:fixed!important;top:env(safe-area-inset-top,0px);left:0;right:0}
+.deck{top:calc(var(--evh) + env(safe-area-inset-top,0px))!important}
+.cover{background:#1E1914!important}
+.cover .kick::before{background:#FFB547!important}
+.cover h1 .tag-line,.cstats b{color:#FFB547!important}
+.cover::before{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#FFB547 0 48px,transparent 48px 84px);opacity:.9;z-index:3;pointer-events:none}
+.cover::after{background:linear-gradient(90deg,rgba(14,11,8,.95) 0%,rgba(14,11,8,.86) 36%,rgba(14,11,8,.45) 66%,rgba(14,11,8,.1) 100%)!important}
+@media (max-width:700px){.cover::after{background:linear-gradient(180deg,rgba(14,11,8,.25) 0%,rgba(14,11,8,.78) 34%,rgba(14,11,8,.95) 60%,rgba(14,11,8,.97) 100%)!important}}
+</style>
+<!--NAV--><!--evnav--><style id="ev-nav">/* ev-nav.css — เมนูกลุ่มแบบเดียวกับ AI Dealer Engine (บริษัทในเครือ) · ใช้ทุกหน้าใน artifact */
+#evnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:1000;background:#1A1612;border-bottom:2px solid #FFB547;font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;max-width:100%}
+#evnav .ev-in{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;max-width:1180px;margin:0 auto;padding:6px max(16px, env(safe-area-inset-right,0px)) 6px max(16px, env(safe-area-inset-left,0px))}
+#evnav a{flex:none;display:flex;align-items:center;min-height:40px;color:#D8CDBE;text-decoration:none;font-size:14px;line-height:1.25;padding:8px 12px;border-radius:10px;white-space:nowrap;border:1px solid transparent;background:none}
+#evnav a.evb{font-family:Mitr,sans-serif;font-weight:500;color:#fff;padding-left:0;font-size:15px;gap:6px}
+#evnav a.evb b{color:#FFB547}
+#evnav .ev-gs{display:flex;flex-wrap:wrap;gap:6px}
+#evnav details{position:relative}
+#evnav summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #3A3128;color:#D8CDBE;font-size:14px;line-height:1.25;white-space:nowrap;user-select:none}
+#evnav summary::-webkit-details-marker{display:none}
+#evnav summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+#evnav details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+#evnav summary:hover,#evnav details[open]>summary{color:#fff;border-color:#FFB547}
+#evnav .cur>summary{background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600}
+#evnav a:focus-visible,#evnav summary:focus-visible{outline:3px solid #FFB547;outline-offset:2px}
+#evnav .ev-p{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;display:grid;gap:2px;padding:6px;background:#1E1A15;border:1px solid #FFB547;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.38);z-index:1001}
+#evnav .ev-g:last-child .ev-p{left:auto;right:0}
+#evnav .ev-p a{border-radius:8px;padding:10px 12px}
+#evnav .ev-p a:hover{background:#2E271F;color:#fff}
+#evnav .ev-p a[aria-current=page]{background:#FFB547;color:#1A1612;font-weight:600}
+#evnav .ev-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#evnav a.ev-tab{margin-left:auto;background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600;border-radius:999px;padding:8px 16px}
+#evnav a.ev-tab:hover{background:#FFC873;color:#1A1612}
+#evnav a.ev-tab[aria-current=page]{box-shadow:0 0 0 2px #1A1612,0 0 0 4px #FFB547}
+@media (max-width:640px){
+#evnav .ev-in{padding:6px 12px;gap:4px}
+#evnav .ev-gs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:4px;padding-bottom:4px}
+#evnav details{position:static;min-width:0}
+#evnav summary{justify-content:center;text-align:center;white-space:normal;border-radius:10px;font-size:12.5px;line-height:1.2;padding:6px 4px;min-height:44px;height:100%}
+#evnav summary::after{display:none}
+#evnav .ev-p,#evnav .ev-g:last-child .ev-p{top:auto;left:12px;right:12px;min-width:0;margin-top:6px}
+#evnav a.ev-tab{order:1;font-size:13px;min-height:40px;padding:6px 12px}
+#evnav .ev-gs{order:2}}
+body::before{background:#1A1612!important}
+</style>
+<style id="fg-logo">#evnav a.evb{gap:8px}#evnav a.evb img{display:block;height:auto;max-width:none}#evnav .evb-mk{width:24px}#evnav .evb-wm{width:96px}#evnav .evb-sub{font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;font-size:12px;font-weight:400;color:#9E9384;border-left:1px solid #3A322A;padding-left:8px}@media(max-width:520px){#evnav .evb-sub{display:none}}</style><link rel="stylesheet" href="assets/fg-brand.css">
+<nav id="evnav" aria-label="เมนูหลัก"><div class="ev-in"><a class="evb" href="index.html#overview" aria-label="Flash Green · Solar Dealer Engine"><img class="evb-mk" src="brand/flashgreen-mark-transparent.png" alt="" width="24" height="28"><img class="evb-wm" src="brand/flashgreen-wordmark-light.png" alt="FLASH GREEN" width="96" height="20"><span class="evb-sub">Solar Dealer Engine</span></a><div class="ev-gs">
+<details class="ev-g"><summary>ภาพรวม</summary><div class="ev-p">
+<a href="index.html#overview">หน้าแรก</a>
+<a href="plan-2027.html">แผนชิงตลาด 2027</a>
+<a href="ceo-checklist.html">เช็กลิสต์สำหรับ CEO</a>
+<a href="deck.html">สไลด์เสนอผู้ถือหุ้น</a>
+<a href="plan.html">แผนเต็ม (Board Pack)</a>
+<a href="brief.html">บรีฟ 1 หน้า</a>
+<a href="index.html#shareholder">ผู้ถือหุ้น · AI 12 โมดูล</a>
+</div></details>
+<details class="ev-g"><summary>แผนและตลาด</summary><div class="ev-p">
+<a href="market-survey.html">สำรวจตลาด Solar 3 ธ.ค.</a>
+<a href="market-cost.html">ต้นทุนนำเข้า (ภายใน)</a>
+<a href="index.html#funnel">Funnel ลูกค้า + dealer</a>
+<a href="index.html#calendar">แผนการตลาด 13 เดือน</a>
+<a href="index.html#youtube">อินฟลู YouTube</a>
+<a href="index.html#agency">Agency ไทย</a>
+<a href="index.html#tiktok">KOL TikTok 20</a>
+</div></details>
+<details class="ev-g"><summary>เครือข่ายร้าน</summary><div class="ev-p">
+<a href="index.html#dealers">Dealer เป้าหมาย 673</a>
+<a href="calls.html">สคริปต์โทรดีลเลอร์</a>
+<a href="index.html#playbook">คู่แข่ง & Playbook</a>
+</div></details>
+<details class="ev-g"><summary>ธุรกิจและการเงิน</summary><div class="ev-p">
+<a href="index.html#bizplan">แผนธุรกิจ + เครื่องคิดเลข</a>
+<a href="plan.html#financials">ประมาณการเงิน 3 กรณี</a>
+<a href="plan.html#risks">ความเสี่ยง</a>
+<a href="plan.html#summary">ขออนุมัติ</a>
+</div></details>
+</div><a class="ev-tab" href="data-request.html">ขอข้อมูลจากบริษัท</a></div></nav>
+<script id="ev-navjs">(function(){var n=document.getElementById("evnav");if(!n)return;var ds=[].slice.call(n.querySelectorAll("details"));function shut(x){ds.forEach(function(d){if(d!==x)d.open=false})}ds.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)shut(d)})});document.addEventListener("click",function(e){if(!n.contains(e.target))shut(null)});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;ds.forEach(function(d){if(d.open){d.open=false;d.querySelector("summary").focus()}})});
+var page=location.pathname.split("/").pop()||"index.html";var isHub=false;
+function mark(){isHub=!!document.querySelector("section[data-view]");var h=location.hash.replace("#","");var key=isHub?("#"+(h||"overview")):(page.indexOf(".html")>0?page:"index.html");var cur=null;
+[].forEach.call(n.querySelectorAll(".ev-p a"),function(a){var href=a.getAttribute("href");var k=isHub?href:href.split("#")[0];var on=isHub?(href===key):(k===page&&(href.indexOf("#")<0));if(on){a.setAttribute("aria-current","page");cur=a}else a.removeAttribute("aria-current")});
+ds.forEach(function(d){d.classList.toggle("cur",!!cur&&d.contains(cur))});shut(null)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mark);else mark();window.addEventListener("hashchange",mark);n.addEventListener("click",function(e){if(e.target.closest(".ev-p a"))setTimeout(function(){shut(null)},0)})})();</script><!--/evnav--><script>(function(){function f(){var n=document.getElementById("evnav");if(n)document.documentElement.style.setProperty("--evh",n.offsetHeight+"px")}f();addEventListener("resize",f);addEventListener("load",f)})();</script>
+
+<div class="deck" id="deck">
+
+<!-- 1 · ปก -->
+<section class="slide cover" id="s1" data-title="ปก" role="group" aria-roledescription="สไลด์" aria-label="1 จาก 15: ปก">
+  <img class="cover-img" src="hero/solar-hero-shareholder-rooftop-day-16x9.jpg" alt="บ้านเดี่ยวสองชั้นติดแผงโซลาร์บนหลังคา ยามแดดเย็น" width="1672" height="941">
+  <div class="inner cover-in">
+    <p class="kick">สำหรับผู้ถือหุ้น · ข้อมูลตรวจเมื่อ 30 พ.ย. 2569</p>
+    <h1>ให้ AI ช่วยสร้าง<span class="nw">เครือข่าย</span> dealer โซลาร์ <span class="tag-line">ทีมเท่าเดิม แต่ไปได้ไกลกว่า</span></h1>
+    <p class="lead">เราจัดหาสินค้าให้บริษัทที่นำเข้าโซลาร์เซลล์มาขายในไทย ยอดขายขึ้นกับจำนวน dealer ที่ซื้อจริงและซื้อซ้ำ เด็คนี้สรุปตลาด แผน dealer และงานที่ AI จะช่วย พร้อม 4 เรื่องที่ขออนุมัติ</p>
+    <div class="cstats">
+      <div><b>673</b><span>ร้านและช่างจาก Google Maps คัดเกรด A/B/C แล้ว</span></div>
+      <div><b>12</b><span>โมดูล AI ใน 6 ช่วงงาน</span></div>
+      <div><b>13 เดือน</b><span>ปฏิทินงาน ธ.ค. 69 – ธ.ค. 70</span></div>
+      <div><b>4</b><span>เรื่องที่ขออนุมัติวันนี้</span></div>
+    </div>
+    <p class="legend">ป้ายใต้ตัวเลขทุกตัว: ✅ ยืนยัน ≥2 แหล่งอิสระ · ☑️ 1 แหล่งทางการ · ⚠️ แหล่งไม่ทางการหรือค่าประมาณ · ⛔ ยังไม่มีข้อมูล</p>
+    <p class="hint">กด → หรือแตะครึ่งขวาของจอเพื่อไปต่อ · ปัดซ้าย/ขวาบนมือถือ</p>
+  </div>
+</section>
+
+<!-- 2 · ปัญหา/โอกาส -->
+<section class="slide" id="s2" data-title="ปัญหาและโอกาส" role="group" aria-roledescription="สไลด์" aria-label="2 จาก 15: ปัญหาและโอกาส">
+  <div class="inner">
+    <header class="sh"><p class="kick">02 · ปัญหาและโอกาส</p><h2>เป้ารูฟท็อปของรัฐสูงราว 3 เท่าของที่ติดแล้ว แต่ทางไปถึงบ้านลูกค้าต้องผ่าน dealer</h2></header>
+    <div class="g2">
+      <div class="card">
+        <h3>ตอนนี้เราติดอะไร</h3>
+        <ul class="ticks warn">
+          <li>หา dealer ด้วยการโทรทีละราย และตามต่อไม่ครบ</li>
+          <li>ทีมเทคนิคตอบคำถามเดิมซ้ำทั้งวัน</li>
+          <li>lead จากโฆษณาค้างอยู่ ไม่มีใครรับไปขายต่อ</li>
+        </ul>
+        <p class="note"><b>แนวทาง</b> ให้ AI ทำงานที่ต้องทำซ้ำ ได้แก่ หา คัด ร่างข้อความ ตอบคำถามเทคนิค ทำใบเสนอราคา แบ่ง lead และสรุปรายงาน ส่วนคนทำงานที่ต้องใช้ความไว้ใจ</p>
+      </div>
+      <div class="card">
+        <h3>โอกาสที่เห็นจากข้อมูล</h3>
+        <ul class="facts">
+          <li><b>10 GW</b>เป้ารูฟท็อปในร่าง PDP 2026 · net billing บ้าน 500 MW · เฟสแรก 500,000 ครัวเรือน<span class="cf">✅ pv-magazine · ส.ค.–ก.ย. 2569</span></li>
+          <li><b>7.6%</b>ของ 1 ล้านสิทธิเงินอุดหนุน 50,000 ฿ ที่ลงทะเบียนสำเร็จแล้ว (76,244 ราย) ยังเหลือบ้านอีกมาก<span class="cf">⚠️ headtopics อ้างข่าว MGR · 25 พ.ย. 2569</span></li>
+          <li><b>กฟภ. + กฟน.</b>ไม่ติดตั้งเอง จะจ้างผู้รับเหมา งานจึงไหลไปที่ผู้ติดตั้ง<span class="cf">⚠️ headtopics อ้างข่าว MGR · 25 พ.ย. 2569</span></li>
+          <li><b>156 เรื่อง</b>ร้องเรียนโซลาร์ที่ สคบ. ลูกค้าจึงมองหาคนติดตั้งที่ไว้ใจได้<span class="cf">☑️ เดลินิวส์อ้าง สคบ. · 20 พ.ค. 2569</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="bottomline"><b>ทำไมต้องตอนนี้</b>เครื่องมือ AI เริ่มได้ในหลักพันบาทต่อเดือน และ dealer มักไม่ถือหลายแบรนด์พร้อมกัน แบรนด์ที่ได้ dealer ก่อนจึงได้เปรียบ</p>
+  </div>
+</section>
+
+<!-- 3 · ขนาดตลาด -->
+<section class="slide" id="s3" data-title="ขนาดตลาด" role="group" aria-roledescription="สไลด์" aria-label="3 จาก 15: ขนาดตลาด">
+  <div class="inner">
+    <header class="sh"><p class="kick">03 · ขนาดตลาด</p><h2>รูฟท็อปไทยวันนี้ราว 3.3 GW เป้าในร่าง PDP คือ 10 GW</h2><p class="sub">หน่วยกิกะวัตต์ (GW) · แต่ละแท่งนับคนละนิยามและคนละปี ใช้ดูขนาดเท่านั้น ห้ามนำมาบวกหรือลบกัน</p></header>
+    <div class="g32">
+      <div class="card">
+        <div role="img" aria-label="กราฟแท่ง: ภาคบ้าน 1.38 GW ปี 2568 ค่าประมาณ, รูฟท็อปทั้งประเทศ 3.3 GW สิ้นปี 2567, เป้าในร่าง PDP 2026 10 GW">
+          <div class="hb">
+            <div class="hb-l">ภาคบ้าน<small>ปี 2568 · ประเมินจากภาพดาวเทียม</small></div>
+            <div class="hb-t"><div class="hb-f" style="--v:13.8%;--c:var(--sun)"></div></div>
+            <div class="hb-v">1.38 GW</div>
+            <span class="cf">⚠️ TransitionZero ผ่าน now.solar · เป็นค่าประมาณ ไม่ใช่สถิติทางการ</span>
+          </div>
+          <div class="hb">
+            <div class="hb-l">รูฟท็อปทั้งประเทศ<small>บ้าน + พาณิชย์ · สิ้นปี 2567</small></div>
+            <div class="hb-t"><div class="hb-f" style="--v:33%;--c:var(--sky)"></div></div>
+            <div class="hb-v">~3.3 GW</div>
+            <span class="cf">✅ ข้อมูล พพ. ผ่าน pv-magazine และ now.solar (2 สื่อ ต้นทางเดียวกัน)</span>
+          </div>
+          <div class="hb">
+            <div class="hb-l">เป้าในร่าง PDP 2026<small>รูฟท็อปทั้งหมด · ยังเป็นร่าง</small></div>
+            <div class="hb-t"><div class="hb-f tgt" style="--v:100%"></div></div>
+            <div class="hb-v">10 GW</div>
+            <span class="cf">✅ pv-magazine · ส.ค.–ก.ย. 2569</span>
+          </div>
+        </div>
+        <div class="axis" aria-hidden="true"><span></span><div><span>0</span><span>2.5</span><span>5</span><span>7.5</span><span>10</span></div><span></span></div>
+        <div class="conflict mt"><b>นิยามไม่ตรงกัน</b> IRENA นับโซลาร์ทั้งหมดได้ 3,388 MW สิ้นปี 2567 ส่วน Zero Carbon นับได้ 9.9 GW จึงไม่ใช้ตัวเลขชุดนี้เทียบกับรูฟท็อป</div>
+      </div>
+      <div class="stack">
+        <div class="card stat"><b>15.2% → 17.4%</b><span>สัดส่วนบ้านในกำลังผลิตโซลาร์ทั้งหมด วันนี้ และที่คาดไว้ในปี 2573 (สาธารณูปโภค 61.1% · ธุรกิจ/อุตสาหกรรม 23.7%)</span><span class="cf">☑️ Krungsri Research · 27 ม.ค. 2568</span></div>
+        <div class="card stat"><b>5,609 ระบบ</b><span>บ้านในโครงการรับซื้อไฟปี 2562–2565 รวม 30,845 kWp เฉลี่ยราว 5.5 kWp ต่อหลัง</span><span class="cf">☑️ Krungsri Research · 27 ม.ค. 2568</span></div>
+        <div class="card stat"><b>90 MW/ปี</b><span>เพดานรับซื้อไฟจากบ้านแบบเดิม เต็มแล้วในปี 2567</span><span class="cf">⚠️ now.solar</span></div>
+        <div class="na"><b>⛔ ยังไม่มีข้อมูล</b>MW ที่ภาคบ้านติดตั้งใหม่ต่อปี (2568–2569) ไม่พบสถิติทางการ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · เงินอุดหนุน / ยอดลงทะเบียน -->
+<section class="slide" id="s4" data-title="เงินอุดหนุนและยอดลงทะเบียน" role="group" aria-roledescription="สไลด์" aria-label="4 จาก 15: เงินอุดหนุนและยอดลงทะเบียน">
+  <div class="inner">
+    <header class="sh"><p class="kick">04 · เงินอุดหนุนและยอดลงทะเบียน</p><h2>สิทธิ 50,000 ฿ ใช้ไปแค่ 7.6% และ 3 ใน 4 ของผู้ลงทะเบียนอยู่ต่างจังหวัด</h2><p class="sub">โครงการโซลาร์ภาคประชาชน · 1,000,000 สิทธิ · ระบบ 5–10 kWp · ลงทะเบียน 27 ต.ค. 69 – 31 ม.ค. 70 <span class="cf" style="display:inline">✅ PEA · Sanook</span></p></header>
+    <div class="g2">
+      <div class="card">
+        <h3>ลงทะเบียนสำเร็จแล้ว</h3>
+        <p class="big">76,244 <small>จาก 1,000,000 สิทธิ</small></p>
+        <div class="prog" role="img" aria-label="ลงทะเบียนแล้ว 7.6 เปอร์เซ็นต์ของสิทธิทั้งหมด"><i style="--v:7.6%"></i></div>
+        <span class="cf">⚠️ 7.6% · 25 พ.ย. 2569 · รมช.มหาดไทยแจ้ง กมธ.พลังงาน ผ่าน headtopics (ข่าว MGR) · ยังหาต้นฉบับ MGR ไม่เจอ · ก่อนหน้านั้น 2 พ.ย. เฉพาะ PEA 42,666 ราย ☑️ MGR</span>
+        <h3 class="mt">แยกตามพื้นที่</h3>
+        <div class="split" role="img" aria-label="ต่างจังหวัด PEA 72.8 เปอร์เซ็นต์ กรุงเทพและปริมณฑล MEA 27.2 เปอร์เซ็นต์">
+          <div class="gA" style="flex:72.8">ต่างจังหวัด (PEA) 55,513 · 72.8%</div>
+          <div class="gB" style="flex:27.2">MEA 27.2%</div>
+        </div>
+        <span class="cf">⚠️ headtopics อ้าง MGR · MEA = กรุงเทพฯ นนทบุรี สมุทรปราการ 20,731 ราย</span>
+        <p class="note">ในเขต PEA มีผู้สนใจ 80,361 ราย <b>ไม่ผ่านคุณสมบัติ 26,509 ราย (ราว 1 ใน 3)</b><span class="cf">⚠️ headtopics อ้าง MGR · 25 พ.ย. 2569</span></p>
+      </div>
+      <div class="card">
+        <h3>เงินที่ลูกค้าจ่ายและได้คืน</h3>
+        <ul class="facts">
+          <li><b>90,000 ฿</b>ราคาที่ลูกค้าจ่ายจริงสำหรับ 5 kW (เพดาน 140,000 ฿ หักเงินอุดหนุน 50,000 ฿)<span class="cf">✅ Thai PBS Policy Watch · PPTV (ธ.ก.ส.) · 28 ต.ค. 2569</span></li>
+          <li><b>2.5% · 7 ปี</b>สินเชื่อแบงก์รัฐ 3 แห่ง วงเงินรวม 75,000 ล้าน ฿ ผ่อนราว 1,169 ฿/เดือน (คำนวณจาก 90,000 ฿)<span class="cf">☑️ Nation Thailand · 2 ต.ค. 2569 · ค่าผ่อนคำนวณเอง</span></li>
+          <li><b>≤200,000 ฿</b>สิทธิลดหย่อนภาษีค่าติดตั้ง ใช้ซ้อนกับเงิน 50,000 ฿ ไม่ได้<span class="cf">✅ Thairath · Sanook · PEA</span></li>
+          <li><b>2.20 ฿/หน่วย</b>ราคาขายไฟส่วนเกินคืน (net billing)<span class="cf">✅ funnel-calendar-research</span></li>
+        </ul>
+        <div class="conflict mt"><b>ข้อมูลขัดกัน · อายุสัญญาขายไฟ</b><br>20 ปี ตาม Thai PBS Policy Watch (28 ต.ค. 69) · 10 ปี ตาม pv-magazine (10 ก.ย. 69)<br><b>ต้องเปิดประกาศ กกพ. ยืนยัน</b> ก่อนใช้ในสื่อขาย</div>
+        <div class="na mt"><b>⛔ ยังไม่มีข้อมูล</b>ข่าวว่าผู้เข้าร่วมกว่า 7 หมื่นรายยังไม่ได้เงิน ยืนยันไม่ได้ (หน้าข่าวเปิดไม่ได้)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · คืนทุนลูกค้า -->
+<section class="slide" id="s5" data-title="คืนทุนลูกค้า 5 kWp" role="group" aria-roledescription="สไลด์" aria-label="5 จาก 15: คืนทุนลูกค้า 5 kWp">
+  <div class="inner">
+    <header class="sh"><p class="kick">05 · คืนทุนของลูกค้า ระบบ 5 kWp</p><h2>มีเงินอุดหนุน คืนทุน <span class="nw">3.3–5.0 ปี</span> ถ้าไม่มี <span class="nw">5.1–7.8 ปี</span></h2><p class="sub">คำนวณเองจากข้อมูลในหน้า research · <span class="cf" style="display:inline">⚠️ ค่าวางแผน ต้องสำรวจหน้างานจริงก่อนเสนอลูกค้า</span></p></header>
+    <div class="g32">
+      <div class="card">
+        <div class="lg"><span><i style="--c:var(--sun)"></i>มีเงินอุดหนุน (ลงทุน 90,000 ฿)</span><span><i style="--c:var(--sky-soft);box-shadow:inset 0 0 0 2px var(--sky)"></i>ไม่มีเงินอุดหนุน (140,000 ฿)</span></div>
+        <div class="vchart" role="img" aria-label="ระยะคืนทุนเป็นปี กรณี A 3.3 ปี หรือ 5.1 ปีถ้าไม่มีเงินอุดหนุน, กรณี B 4.0 หรือ 6.2 ปี, กรณี C 5.0 หรือ 7.8 ปี">
+          <div class="vy" aria-hidden="true"><span style="bottom:0">0</span><span style="bottom:25%">2</span><span style="bottom:50%">4</span><span style="bottom:75%">6</span><span style="bottom:100%">8 ปี</span></div>
+          <div class="vplot">
+            <div class="vg"><div class="vb" style="--h:41.25%"><i>3.3</i></div><div class="vb n" style="--h:63.75%"><i>5.1</i></div></div>
+            <div class="vg"><div class="vb" style="--h:50%"><i>4.0</i></div><div class="vb n" style="--h:77.5%"><i>6.2</i></div></div>
+            <div class="vg"><div class="vb" style="--h:62.5%"><i>5.0</i></div><div class="vb n" style="--h:97.5%"><i>7.8</i></div></div>
+          </div>
+          <div class="vx"><div><b>A ใช้เองมาก</b><span>ใช้เอง 84%</span></div><div><b>B ใช้เอง<span class="nw">ครึ่งเดียว</span></b><span>ใช้เอง 50%</span></div><div><b>C ระวังสุด</b><span>1,300 kWh/kWp · ล้างแผง 3,000 ฿/ปี</span></div></div>
+        </div>
+        <div class="save" aria-label="ประหยัดต่อปี">
+          <div><b>27,336 ฿</b>ต่อปี · กรณี A</div>
+          <div><b>22,505 ฿</b>ต่อปี · กรณี B</div>
+          <div><b>17,898 ฿</b>ต่อปี · กรณี C</div>
+        </div>
+        <span class="cf">⚠️ คำนวณเอง · ประหยัดราว 1,500–2,300 ฿/เดือน</span>
+      </div>
+      <div class="stack">
+        <div class="card stat"><b>ผ่อน 1,169 ฿ &lt; ประหยัด 1,875 ฿</b><span>ถ้ากู้ 90,000 ฿ ที่ 2.5% นาน 7 ปี ค่าผ่อนต่อเดือนต่ำกว่าเงินที่ประหยัดได้ในกรณี B จึงมีกระแสเงินสดเป็นบวกตั้งแต่เดือนแรก</span><span class="cf">⚠️ คำนวณเอง · ธอส. แจ้งค่าผ่อนไว้ ~1,200 ฿ ✅ PPTV</span></div>
+        <div class="card">
+          <h3>ข้อมูลตั้งต้นที่ใช้</h3>
+          <ul class="facts">
+            <li>ผลผลิต 1,400 kWh/kWp/ปี<span class="cf">⚠️ ค่าวางแผน (งานวิจัยยังไม่ได้เปิดอ่านต้นฉบับ)</span></li>
+            <li>บ้านใช้ไฟเอง 84% (ไม่มีแบตเตอรี่)<span class="cf">⚠️ Chaianong et al. 2020 ผ่าน now.solar</span></li>
+            <li>ค่าไฟ 4.23 ฿/หน่วย รวม VAT · ขายคืน 2.20 ฿/หน่วย<span class="cf">✅ funnel-calendar-research</span></li>
+          </ul>
+        </div>
+        <div class="na"><b>ยังไม่ได้คิด</b>แผงเสื่อมราว 0.5%/ปี · เปลี่ยน<span class="nw">อินเวอร์เตอร์</span>ปีที่ 10–12 · ค่า Ft ที่เปลี่ยนไป · ค่าอ้างอิงภายนอก: Krungsri คืนทุน 6.1 ปี (ระบบ FiT) · KResearch 2–6 ปี</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · สคบ. -->
+<section class="slide" id="s6" data-title="ความเสี่ยงร้องเรียน สคบ." role="group" aria-roledescription="สไลด์" aria-label="6 จาก 15: ความเสี่ยงร้องเรียน สคบ.">
+  <div class="inner">
+    <header class="sh"><p class="kick">06 · ทำไม dealer ต้องมีมาตรฐาน</p><h2>ปัญหาอันดับ 1 ที่ลูกค้าร้อง สคบ. คืออุปกรณ์ไม่ได้มาตรฐาน</h2></header>
+    <div class="g23">
+      <div class="stack">
+        <div class="card">
+          <p class="big">156 <small>เรื่องร้องเรียนโซลาร์ ตั้งแต่ปี 2567</small></p>
+          <p class="note" style="margin-top:6px">ปิดแล้ว 84 เรื่อง · เรียกค่าเสียหายรวม <b>มากกว่า 40 ล้าน ฿</b><br>อันดับ 1 อุปกรณ์ไม่ได้มาตรฐาน · อันดับ 2 ใช้บริการแล้วไม่ได้รับความเป็นธรรม</p>
+          <span class="cf">☑️ เดลินิวส์อ้าง สคบ. · 20 พ.ค. 2569</span>
+        </div>
+        <div class="card">
+          <ul class="facts">
+            <li>สคบ. สอบงานติดตั้งไม่ได้มาตรฐาน อุปกรณ์ละลาย มีกลิ่นไหม้ (พ.ค. 2569)<span class="cf">✅ pv-magazine · เดลินิวส์</span></li>
+            <li><span class="nw">อินเวอร์เตอร์</span> Sigenergy รุ่นหนึ่งถูกเรียกคืน ในไทยมี 48 เครื่อง ยังไม่พบปัญหา<span class="cf">⚠️ posttoday (ข่าวประชาสัมพันธ์) · 5 พ.ย. 2569</span></li>
+          </ul>
+          <div class="na mt"><b>⛔ ยังไม่มีข้อมูล</b>ข่าวผู้ติดตั้งปิดกิจการหรือทิ้งงานปี 2568–2569 ที่ยืนยันได้</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>กติกาที่ทำให้ dealer ไม่มีมาตรฐานเสียเงินจริง</h3>
+        <ul class="facts">
+          <li><b>เรียกคืนได้</b>เงินอุดหนุนถูกปฏิเสธ ระงับ หรือเรียกคืนได้ ถ้าเอกสารผิดหรือใช้ผู้ติดตั้งที่ไม่ได้ขึ้นทะเบียน<span class="cf">☑️ Thai PBS Policy Watch · 28 ต.ค. 2569</span></li>
+          <li><b>ทะเบียน PEA/MEA</b>ผู้ติดตั้งและอุปกรณ์ต้องผ่าน IEC + มอก. และพิสูจน์อายุระบบ ≥20 ปี ประกาศรายชื่อตั้งแต่ 15 ต.ค. 2569<span class="cf">✅ pv-magazine · Thairath</span></li>
+          <li><b>มอก. 61730</b>บังคับตั้งแต่ 30 ต.ค. 2569 มีใบอนุญาตแล้ว 259 ใบ (นับเป็นใบอนุญาต ไม่ใช่จำนวนโรงงานหรือรุ่น)<span class="cf">✅ Thai PBS Policy Watch · Thairath</span></li>
+        </ul>
+        <h3 class="mt">มาตรฐานที่เราจะขอจาก dealer</h3>
+        <ul class="ticks ok">
+          <li>อยู่ในรายชื่อผู้ติดตั้งของ PEA หรือ MEA</li>
+          <li>ใช้แผงและ<span class="nw">อินเวอร์เตอร์</span>ที่มี มอก. และผ่านทะเบียน</li>
+          <li>สอบรับรองการติดตั้งกับเรา (โมดูล M03)</li>
+          <li><span class="nw">คอนเทนต์</span>ผ่านด่านตรวจคำเคลมก่อนโพสต์</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · แผน dealer 673 -->
+<section class="slide" id="s7" data-title="แผน dealer 673 ราย" role="group" aria-roledescription="สไลด์" aria-label="7 จาก 15: แผน dealer 673 ราย">
+  <div class="inner">
+    <header class="sh"><p class="kick">07 · แผน dealer</p><h2>รายชื่อ 673 ราย คัดเกรดแล้ว เริ่มทักเกรด A 106 รายก่อน</h2><p class="sub">ที่มา: ร้านและช่างโซลาร์จาก Google Maps ใน 10 พื้นที่ · ให้คะแนนจากรีวิว เรตติ้ง มีเว็บ/เพจ มีเบอร์ เป็นช่างติดตั้ง และไม่ใช่เครือใหญ่ระดับประเทศ · ยังเป็นรายชื่อ ยังไม่ใช่ลูกค้า</p></header>
+    <div class="stk" role="img" aria-label="เกรด A 106 ราย เกรด B 235 ราย เกรด C 332 ราย">
+      <div class="gA" style="flex:106">A 106</div>
+      <div class="gB" style="flex:235">B 235</div>
+      <div class="gC" style="flex:332">C 332</div>
+    </div>
+    <div class="g3 mt">
+      <div class="card grade" style="--c:var(--sun)"><div class="gh"><b>เกรด A</b><span>106 ราย · 16%</span></div><p>เซลล์ทักเองก่อน ส่งคำเชิญเฉพาะรายมาคุยที่บูธเดือน มี.ค. และให้ลองเครื่องเสนอราคา (M04)</p></div>
+      <div class="card grade" style="--c:var(--sky)"><div class="gh"><b>เกรด B</b><span>235 ราย · 35%</span></div><p>AI ร่างข้อความเฉพาะราย (M02) ชวนอบรมรุ่นแรก และหารอบสองที่งาน ASEW เดือน ก.ค.</p></div>
+      <div class="card grade" style="--c:var(--faint)"><div class="gh"><b>เกรด C</b><span>332 ราย · 49%</span></div><p>ตามรอบอัตโนมัติ และให้คะแนนใหม่เมื่อมีข้อมูลเพิ่ม ไม่ใช้เวลาเซลล์</p></div>
+    </div>
+    <div class="g2 mt">
+      <div class="card">
+        <h3>กระจายตามพื้นที่</h3>
+        <div role="img" aria-label="จำนวนรายชื่อตามพื้นที่">
+          <div class="rb"><span>กทม. และปริมณฑล</span><span class="t"><i style="--v:100%"></i></span><b>295</b></div>
+          <div class="rb"><span>ชลบุรี/ระยอง</span><span class="t"><i style="--v:28.8%"></i></span><b>85</b></div>
+          <div class="rb"><span>เชียงใหม่</span><span class="t"><i style="--v:20%"></i></span><b>59</b></div>
+          <div class="rb"><span>นครราชสีมา</span><span class="t"><i style="--v:19.3%"></i></span><b>57</b></div>
+          <div class="rb"><span>ขอนแก่น</span><span class="t"><i style="--v:13.9%"></i></span><b>41</b></div>
+          <div class="rb"><span>สุราษฎร์ธานี</span><span class="t"><i style="--v:11.5%"></i></span><b>34</b></div>
+          <div class="rb"><span>อุดรธานี</span><span class="t"><i style="--v:11.5%"></i></span><b>34</b></div>
+          <div class="rb"><span>นครสวรรค์</span><span class="t"><i style="--v:9.5%"></i></span><b>28</b></div>
+          <div class="rb"><span>หาดใหญ่ (สงขลา)</span><span class="t"><i style="--v:7.5%"></i></span><b>22</b></div>
+          <div class="rb"><span>พิษณุโลก</span><span class="t"><i style="--v:6.1%"></i></span><b>18</b></div>
+        </div>
+        <p class="note">ผู้ลงทะเบียนเงินอุดหนุน 73% อยู่ต่างจังหวัด <span class="cf" style="display:inline">⚠️</span> แต่รายชื่อเรา 56% อยู่นอก กทม. ต้องเติม dealer ต่างจังหวัดเพิ่ม</p>
+      </div>
+      <div class="card">
+        <h3>ประเภทร้าน</h3>
+        <div class="chips">
+          <span class="chip">ร้าน/ตัวแทนจำหน่าย <b>215</b></span>
+          <span class="chip">ช่างติดตั้ง <b>200</b></span>
+          <span class="chip">บริษัทโซลาร์ที่ติดตั้งเอง <b>184</b></span>
+          <span class="chip">ยังไม่ชัดเจน <b>74</b></span>
+        </div>
+        <h3 class="mt">ด่านวัดผล 90 วันแรก (เป้า)</h3>
+        <ul class="ticks ok">
+          <li>สัปดาห์ที่ 2: รายชื่อคัดเกรดพร้อมใช้ 300 ราย</li>
+          <li>สัปดาห์ที่ 4: dealer 5 รายแรกใช้เครื่องมือขาย</li>
+          <li>วันที่ 90: ร้านขายได้จริง 7 ร้าน · ขายสะสม 15 ระบบ</li>
+          <li>วัด % ตอบกลับแยกเกรด เป้าคือเกรด A ตอบกลับมากกว่าเกรด C 2–3 เท่า</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · AI ช่วย dealer -->
+<section class="slide" id="s8" data-title="AI ช่วย dealer ทำอะไร" role="group" aria-roledescription="สไลด์" aria-label="8 จาก 15: AI ช่วย dealer ทำอะไร">
+  <div class="inner">
+    <header class="sh"><p class="kick">08 · AI ช่วย dealer ทำอะไร</p><h2>12 โมดูล เปิดทีละเฟส หลักการเดียวคือ AI ร่าง คนตัดสิน</h2></header>
+    <div class="g3">
+      <div class="phase">
+        <h3>เฟส 1 <small>หา ชวน อบรม ขาย</small></h3>
+        <div class="mod"><code>M01</code><b>หาและให้คะแนน dealer</b><span>รายชื่อ 300–500 ราย พร้อมเกรด A/B/C ใน 2 สัปดาห์</span></div>
+        <div class="mod"><code>M02</code><b>ทักและตามต่อเฉพาะราย</b><span>เซลล์ 1 คนดูแลได้ 200–300 รายโดยไม่มีใครตกหล่น</span></div>
+        <div class="mod"><code>M03</code><b>ครูประจำตัว + สอบรับรอง</b><span>สอบผ่านรอบแรกได้มากขึ้น เคลมจากติดตั้งผิดลดลง</span></div>
+        <div class="mod key"><code>M04</code><b>เสนอราคาจากบิลค่าไฟ</b><span>จากหลายชั่วโมงเหลือไม่กี่นาที · ตัวผูก dealer</span></div>
+      </div>
+      <div class="phase">
+        <h3>เฟส 2 <small>ทำงานอัตโนมัติ</small></h3>
+        <div class="mod"><code>M05</code><b>ผู้ช่วยเทคนิค 24 ชม. ใน LINE</b><span>เป้า: บอตตอบจบเอง 60–70% ของคำถาม</span></div>
+        <div class="mod"><code>M06</code><b>โรงงาน<span class="nw">คอนเทนต์</span>ให้ dealer</b><span>dealer โพสต์อย่างน้อย 4 ครั้ง/เดือน โดยไม่ต้องทำเอง</span></div>
+        <div class="mod key"><code>M07</code><b>แบ่ง lead ให้ dealer</b><span>lead ถึงมือ dealer ใน 24 ชม. และวัดฝีมือ dealer ได้</span></div>
+        <div class="mod"><code>M08</code><b>คัดกรองเคลม</b><span>ปิดเคลมเร็วขึ้น และรู้ว่าต้องอบรมเรื่องไหนเพิ่ม</span></div>
+      </div>
+      <div class="phase">
+        <h3>เฟส 3 <small>ใช้ข้อมูลที่สะสม</small></h3>
+        <div class="mod"><code>M09</code><b>เตือน dealer ที่กำลังหลุด</b><span>เข้าไปแก้ก่อน dealer ย้ายไปแบรนด์อื่น</span></div>
+        <div class="mod"><code>M10</code><b>คาดการณ์ยอดและสต็อก</b><span>ของไม่ขาดช่วงยอดสูง ไม่จมทุนช่วงยอดต่ำ</span></div>
+        <div class="mod"><code>M11</code><b>ติดตามราคาและคู่แข่ง</b><span>ตั้งราคา dealer ให้แข่งได้ กันตัดราคากันเอง</span></div>
+        <div class="mod"><code>M12</code><b>เอกสารและเครดิต dealer</b><span>ร่างเอกสารเร็วขึ้น ให้เครดิตจากข้อมูลจริง</span></div>
+      </div>
+    </div>
+    <h3 class="mt" style="margin-bottom:8px">ตัวอย่างต่างประเทศ <span class="cf" style="display:inline">⚠️ ทุกข้อเป็นตัวเลขที่บริษัทพูดเอง</span></h3>
+    <div class="ex">
+      <div><b>15 นาที → 30 วินาที</b>Sunnova × OpenSolar ใช้ AI ออกแบบระบบบนหลังคาในแอปของ dealer · pv-tech 8 เม.ย. 2568</div>
+      <div><b>ลดเวลาสูงสุด 95%</b>Enphase Solargraf ทำแบบขออนุญาตติดตั้งด้วย AI ภายใน 10 นาที · solarquarter 12 พ.ย. 2567</div>
+      <div><b>83% ยังต้องแก้</b>Aurora Solar: งานที่ใช้โมเดลหลังคาจาก AI ส่วนใหญ่ยังต้องให้คนแก้ จึงต้องมีคนตรวจเสมอ</div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · ช่องทางการตลาด -->
+<section class="slide" id="s9" data-title="ช่องทางการตลาด" role="group" aria-roledescription="สไลด์" aria-label="9 จาก 15: ช่องทางการตลาด">
+  <div class="inner">
+    <header class="sh"><p class="kick">09 · ช่องทางการตลาด</p><h2><span class="nw">ครีเอเตอร์</span>สร้างความเชื่อใจ แล้วส่ง lead ให้ dealer ใกล้บ้านลูกค้า</h2><p class="sub">ข้อมูลจากหน้าแผนที่ทีมทำไว้ (Solar Creator Playbook · TikTok KOL · Agency Shortlist) · ยังไม่มีใบเสนอราคาค่าจ้าง<span class="nw">ครีเอเตอร์</span>หรือ agency</p></header>
+    <div class="g3">
+      <div class="card ch">
+        <span class="tag">YouTube</span>
+        <h3>รีวิวยาว ตอบคำถามเรื่องเงิน</h3>
+        <p class="k">12 <small>การ์ดงาน AI ใน<span class="nw">แคมเปญ</span></small></p>
+        <p class="note" style="margin:0">ให้<span class="nw">ครีเอเตอร์</span>รีวิวติดตั้งจริง แล้วพาคนดูไปเครื่องคำนวณค่าไฟ และต่อไปที่ dealer ในพื้นที่</p>
+      </div>
+      <div class="card ch">
+        <span class="tag">TikTok KOL</span>
+        <h3>คลิปสั้น เข้าถึงคนวงกว้าง</h3>
+        <p class="k">20 <small>KOL ที่จัดอันดับจากหลักฐานบนโปรไฟล์</small></p>
+        <p class="note" style="margin:0">นำร่อง 3–5 คนที่ขนาดต่างกัน วัดยอดวิวต่อบาท 2 สัปดาห์ แล้วค่อยขยายคนที่คุ้ม</p>
+      </div>
+      <div class="card ch">
+        <span class="tag">Agency</span>
+        <h3>คนช่วยรัน<span class="nw">แคมเปญ</span>และ LINE OA</h3>
+        <p class="k">16 <small>agency ไทยที่เปิดดูเว็บจริงแล้ว</small></p>
+        <p class="note" style="margin:0">คัด 3 รายที่ควรนัดคุยก่อน แยกตามงาน อินฟลู · B2B · LINE OA · ยังไม่พบรายที่มีเคสแบรนด์พลังงานรายใหญ่พร้อมหลักฐาน จึงต้องขอดูเคสจริงตอนนัด</p>
+      </div>
+    </div>
+    <div class="card mt">
+      <h3>เส้นทางของ lead</h3>
+      <div class="flow"><span>คลิป<span class="nw">ครีเอเตอร์</span></span><i>→</i><span>เครื่องคำนวณค่าไฟ</span><i>→</i><span>LINE OA + ฐานข้อมูลกลาง</span><i>→</i><span>AI แบ่ง lead ตามพื้นที่ (M07)</span><i>→</i><span>dealer ใกล้บ้าน ภายใน 24 ชม.</span></div>
+      <p class="note">ขออนุมัติ<span class="nw">แคมเปญ</span>นำร่อง 3–4 ช่องในเดือนที่ 2 หลังจากระบบรับ lead พร้อมแล้ว เพื่อไม่ให้ lead ค้างแบบที่เกิดอยู่ตอนนี้</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · แผน 13 เดือน -->
+<section class="slide" id="s10" data-title="แผน 13 เดือน" role="group" aria-roledescription="สไลด์" aria-label="10 จาก 15: แผน 13 เดือน">
+  <div class="inner">
+    <header class="sh"><p class="kick">10 · แผน 13 เดือน</p><h2>ธ.ค. 69 – ธ.ค. 70 ผูกกับเส้นตายของรัฐและงานแสดงสินค้า</h2><p class="sub">กรอบสีเขียวคือเดือนที่มีเส้นตาย ✅ PEA · Sanook · วันงานแสดงสินค้า ☑️ จากเว็บผู้จัด · งานที่ยังไม่ประกาศวันปี 2570 ไม่ได้ใส่</p></header>
+    <div class="roll" aria-label="ลำดับเปิดใช้ AI นับจากวันอนุมัติ">
+      <div><b>สัปดาห์ 1–2</b>ฐานข้อมูลกลาง · M01 · M02<em>รายชื่อ 300 ราย</em></div>
+      <div><b>สัปดาห์ 3–4</b>M04 เสนอราคา · M03 อบรมรุ่นแรก<em>dealer 5 รายใช้เครื่องมือ</em></div>
+      <div><b>เดือน 2</b>M05 บอต LINE · M06 <span class="nw">คอนเทนต์</span> · เริ่ม<span class="nw">ครีเอเตอร์</span><em>บอตตอบจบเอง ≥50%</em></div>
+      <div><b>เดือน 3</b>M07 แบ่ง lead อัตโนมัติ (ก่อนหน้านี้ส่งทาง LINE ด้วยมือ) · M08 เคลม<em>ด่าน: 7 dealer ขายได้จริง · ขายสะสม 15 ระบบ</em></div>
+      <div><b>เดือน 4 เป็นต้นไป</b>M09–M12 ใช้ข้อมูลที่สะสม 3 เดือน<em>ตัดสินใจงบระดับ 3</em></div>
+    </div>
+    <div class="months mt">
+      <div class="mo key"><b>ธ.ค. 69</b>เร่งลงทะเบียน 50,000 ฿ · ทัก dealer เกรด A 106 รายก่อน</div>
+      <div class="mo key"><b>ม.ค. 70</b>โค้งสุดท้าย ปิดลงทะเบียน 31 ม.ค. 70</div>
+      <div class="mo"><b>ก.พ. 70</b>ติดตั้งให้ผู้ได้สิทธิ + ชวน dealer มาเจอที่บูธ</div>
+      <div class="mo"><b>มี.ค. 70</b>เดือนหา dealer ก่อนหน้าร้อน<span class="ev">Solar &amp; Storage Live 4–5 มี.ค. · ASEE 17–19 มี.ค.</span></div>
+      <div class="mo"><b>เม.ย. 70</b>หน้าร้อน ขายจากบิลค่าไฟจริง<span class="ev">Architect'27 · 27 เม.ย.–2 พ.ค.</span></div>
+      <div class="mo"><b>พ.ค. 70</b>ตอบเรื่องผ่อนและเงินก้อน + ขายไฟคืน</div>
+      <div class="mo"><b>มิ.ย. 70</b>หน้าฝน วางคิวติดตั้ง + เร่งยื่นเชื่อมต่อ</div>
+      <div class="mo"><b>ก.ค. 70</b>หา dealer รอบสอง เน้นเกรด B<span class="ev">ASEW · 7–9 ก.ค.</span></div>
+      <div class="mo key"><b>ส.ค. 70</b>เส้นตาย 31 ส.ค. 70 ยื่นขอเชื่อมต่อให้ครบทุกงาน</div>
+      <div class="mo key"><b>ก.ย. 70</b>ตรวจและเชื่อมต่อสำเร็จภายใน 30 ก.ย. 70 + เริ่มขายลดหย่อนปลายปี</div>
+      <div class="mo"><b>ต.ค. 70</b>ไตรมาสสุดท้าย ติดตั้งให้ทันลดหย่อนปีภาษี 2570</div>
+      <div class="mo"><b>พ.ย. 70</b>เร่งงานก่อนสิ้นปี + เปิดตลาดเทศบาล</div>
+      <div class="mo"><b>ธ.ค. 70</b>ปิดปีภาษี 2570 + วางแผนปี 2571</div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · งบ + ROI -->
+<section class="slide" id="s11" data-title="งบและจุดคุ้มทุน" role="group" aria-roledescription="สไลด์" aria-label="11 จาก 15: งบและจุดคุ้มทุน">
+  <div class="inner">
+    <header class="sh"><p class="kick">11 · งบและจุดคุ้มทุน</p><h2>เริ่มที่หลักพันบาทต่อเดือน ขยายเมื่อผ่านด่านเดือนที่ 3</h2><p class="sub">ราคาเครื่องมือตรวจจากหน้าราคาทางการ 30 พ.ย. 2569 · ยังไม่รวมเงินเดือนคน</p></header>
+    <div class="g3">
+      <div class="card tier"><b>ระดับ 1 · เริ่มต้น</b><span class="pr">หลักพันบาท/เดือน</span><p>ChatGPT Plus หรือ Claude Pro · Google Sheet · LINE OA ฟรี</p><p class="note" style="margin:0">ครอบ M01 M02 M04 (แบบ GPT) M06</p></div>
+      <div class="card tier rec"><span class="rec-tag">แนะนำให้อนุมัติ</span><b>ระดับ 2 · อัตโนมัติ</b><span class="pr">≈ 3,000–5,000 ฿/เดือน</span><p>n8n Starter €20 · LINE OA Basic 1,280 ฿ · ดึงรายชื่อ Apify ~$1.50 ต่อ 1,000 ร้าน · HubSpot CRM ฟรี</p><p class="note" style="margin:0">ครอบ M01–M08 · ต้องมีผู้ดูแลระบบ 1 คน</p></div>
+      <div class="card tier"><b>ระดับ 3 · ระบบเต็ม</b><span class="pr">หลักหมื่นขึ้นไป</span><p>API ของ AI · ฐานข้อมูล · เว็บพอร์ทัล dealer</p><p class="note" style="margin:0">ครบ 12 โมดูล · ตัดสินใจหลังเห็นผลเดือนที่ 3</p></div>
+    </div>
+    <div class="g2 mt">
+      <div class="card">
+        <h3>ขายเพิ่มกี่ระบบต่อเดือนถึงคุ้ม</h3>
+        <div class="assume" style="margin-bottom:10px"><b>สมมติฐาน ไม่ใช่ประมาณการ</b> ช่องที่สองเป็นตัวเลขสมมติเพื่อแสดงวิธีคิด ให้ใส่ส่วนต่างจริงของบริษัทแทน</div>
+        <div class="calc">
+          <div><label for="c-cost">ค่าใช้จ่ายต่อเดือน (฿) · เครื่องมือ + คน</label><input id="c-cost" type="number" inputmode="numeric" min="0" step="500" value="5000"></div>
+          <div><label for="c-margin">ส่วนต่างที่บริษัทได้ต่อ 1 ระบบ 5 kWp (฿) · สมมติ</label><input id="c-margin" type="number" inputmode="numeric" min="0" step="500" value="5000"></div>
+          <div class="res" aria-live="polite"><output id="c-out" for="c-cost c-margin">1</output><span id="c-txt">ระบบต่อเดือน คือจุดคุ้มทุน</span></div>
+        </div>
+        <p class="note">ค่าเริ่มต้น 5,000 ฿ คือเพดานงบระดับ 2 ยังไม่รวมเงินเดือนผู้ดูแลระบบ ถ้ารวมแล้วจุดคุ้มทุนจะสูงขึ้น</p>
+      </div>
+      <div class="card">
+        <h3>ข้อมูลที่มีให้ใช้ตั้งสมมติฐาน</h3>
+        <ul class="facts">
+          <li><b>28,000 ฿/kWp</b>เพดานราคาโครงการ (140,000 ฿ ต่อ 5 kW) ทั้งห่วงโซ่ต้องอยู่ใต้นี้<span class="cf">☑️ คำนวณจาก Thai PBS Policy Watch · 28 ต.ค. 2569</span></li>
+          <li><b>130,000–135,000 ฿</b>ราคาตลาด 5.3–5.9 kW ต่ำกว่าเพดานราว 4–7%<span class="cf">⚠️ Thai PBS Policy Watch</span></li>
+          <li><b>17%</b>ส่วนต่างที่ NREL บวกให้ผู้ติดตั้ง (สหรัฐ 2559) ใช้ตั้งสมมติฐานเท่านั้น<span class="cf">⚠️ energy-storage.news · ต่างประเทศและเก่า</span></li>
+        </ul>
+        <div class="na mt"><b>⛔ ยังไม่มีข้อมูล</b>ส่วนต่างขายส่ง–ขายปลีกและเครดิตเทอมในไทย ต้องใช้ตัวเลขของบริษัทเอง</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · ความเสี่ยง -->
+<section class="slide" id="s12" data-title="ความเสี่ยงและทางกัน" role="group" aria-roledescription="สไลด์" aria-label="12 จาก 15: ความเสี่ยงและทางกัน">
+  <div class="inner">
+    <header class="sh"><p class="kick">12 · ความเสี่ยงและทางกัน</p><h2>ความเสี่ยงจากตลาดและจากการใช้ AI พร้อมวิธีกันแต่ละข้อ</h2></header>
+    <div class="rt">
+      <div class="h">ความเสี่ยง</div><div class="h">ทางกัน</div>
+      <div class="r"><b>โครงการรัฐเดินช้า</b>ลงทะเบียน 7.6% · ผู้ค้าอุปกรณ์ได้คำสั่งซื้อน้อย<span class="cf">⚠️ headtopics อ้าง MGR</span></div>
+      <div class="g">ไม่ผูกยอดกับเงินอุดหนุนอย่างเดียว ขายคู่สิทธิลดหย่อนภาษี ≤200,000 ฿ ✅ และสินเชื่อแบงก์รัฐ 2.5% ☑️</div>
+      <div class="r"><b>เงินอุดหนุนถูกเรียกคืน</b>ถ้าเอกสารผิดหรือผู้ติดตั้งไม่ได้ขึ้นทะเบียน<span class="cf">☑️ Thai PBS Policy Watch</span></div>
+      <div class="g">รับเฉพาะ dealer ที่อยู่ในรายชื่อ PEA/MEA และตรวจเอกสารก่อนยื่นทุกงาน</div>
+      <div class="r"><b>อายุสัญญาขายไฟ 20 หรือ 10 ปี</b>สองแหล่งให้ตัวเลขขัดกัน</div>
+      <div class="g">ห้ามใส่ในสื่อขายจนกว่าจะเปิดประกาศ กกพ. ยืนยัน</div>
+      <div class="r"><b>ข่าวเงินอุดหนุนยังไม่จ่าย</b>ยืนยันไม่ได้<span class="cf">⛔ ยังไม่มีข้อมูล</span></div>
+      <div class="g">ติดตามประกาศทางการ ไม่นำไปใช้ในสื่อจนกว่าจะยืนยันได้</div>
+      <div class="r"><b>ร้องเรียน สคบ. 156 เรื่อง</b>ชื่อแบรนด์เสียไปกับ dealer ที่ทำงานไม่ดี<span class="cf">☑️ เดลินิวส์อ้าง สคบ.</span></div>
+      <div class="g">มาตรฐาน dealer 4 ข้อ (สไลด์ 6) · สอบรับรอง M03 · คัดกรองเคลม M08</div>
+      <div class="r"><b>AI ตอบข้อมูลเทคนิคผิด</b>อาจทำให้ติดตั้งผิดและเกิดอันตราย</div>
+      <div class="g">ตอบจากคู่มือเท่านั้น · เรื่องความปลอดภัยส่งให้คนทันที · วิศวกรรับรองงาน</div>
+      <div class="r"><b><span class="nw">คอนเทนต์</span>เคลมเกินจริง</b>ลูกค้าร้องเรียน แพลตฟอร์มลบโพสต์</div>
+      <div class="g">ด่านตรวจคำเคลมก่อนโพสต์ · ตัวเลขต้องมาจากเคสจริง</div>
+      <div class="r"><b>ข้อมูลส่วนบุคคล (PDPA)</b>บิลค่าไฟมีชื่อและที่อยู่ลูกค้า</div>
+      <div class="g">แจ้งวัตถุประสงค์ · เก็บเท่าที่จำเป็น · ให้ขอลบได้ · ไม่ส่งข้อมูลเกินจำเป็นเข้า AI</div>
+      <div class="r"><b>ข้อมูลอยู่ใน LINE ส่วนตัวของเซลล์</b>หายเมื่อคนลาออก</div>
+      <div class="g">LINE OA และฐานข้อมูลกลางตั้งแต่วันแรก · มีคนสำรองดูแลระบบ</div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · ข้อมูลที่ต้องขอ -->
+<section class="slide" id="s13" data-title="ข้อมูลที่ยังต้องขอ" role="group" aria-roledescription="สไลด์" aria-label="13 จาก 15: ข้อมูลที่ยังต้องขอ">
+  <div class="inner">
+    <header class="sh"><p class="kick">13 · ข้อมูลที่ยังต้องขอ</p><h2>ตัวเลขที่จะทำให้แผนนี้เป็นประมาณการจริง ต้องมาจากบริษัท</h2></header>
+    <div class="g32">
+      <div class="card">
+        <h3>ขอจากบริษัทผู้นำเข้า</h3>
+        <ol class="req">
+          <li><i>1</i><div><b>ส่วนต่างต่อระบบและเครดิตเทอมที่ให้ dealer</b><span>ใช้คำนวณจุดคุ้มทุนจริงแทนตัวเลขสมมติในสไลด์ 11</span></div></li>
+          <li><i>2</i><div><b>จำนวน dealer ปัจจุบัน และยอดซื้อซ้ำต่อรายต่อเดือน</b><span>เป็นเส้นฐานเพื่อวัดว่า AI ช่วยได้จริงไหม</span></div></li>
+          <li><i>3</i><div><b>แบรนด์และรุ่นแผง/<span class="nw">อินเวอร์เตอร์</span>ที่ขาย พร้อมสถานะ มอก. 61730 และทะเบียน PEA/MEA</b><span>dealer ต้องรู้ว่าของเรายื่นเงินอุดหนุนได้</span></div></li>
+          <li><i>4</i><div><b>ข้อมูลเคลมและรับประกัน 12 เดือนล่าสุด</b><span>ป้อนโมดูลคัดกรองเคลม (M08)</span></div></li>
+          <li><i>5</i><div><b>คู่มือติดตั้งและเอกสารเทคนิคฉบับล่าสุด</b><span>บอตเทคนิค (M05) ตอบจากเอกสารนี้เท่านั้น</span></div></li>
+          <li><i>6</i><div><b>งบเงินเดือนผู้ดูแลระบบ AI 1 คน</b><span>ต้นทุนหลักที่ยังไม่อยู่ในงบเครื่องมือ</span></div></li>
+          <li><i>7</i><div><b>ช่องทางที่มีอยู่ (LINE OA เพจ CRM รายชื่อลูกค้าเดิม) และรอบนำเข้า/สต็อก</b><span>เชื่อมเข้าฐานข้อมูลกลาง และใช้วางแผนสต็อก (M10)</span></div></li>
+        </ol>
+      </div>
+      <div class="stack">
+        <div class="card">
+          <h3>ข้อมูลตลาดที่ค้นแล้วยังไม่พบ</h3>
+          <ul class="facts">
+            <li>⛔ MW ที่ภาคบ้านติดตั้งใหม่ต่อปี (2568–2569)</li>
+            <li>⛔ ราคา SCG · Sungrow · Jinko · Trina · Gunkul ปี 2569 และราคาระบบ 10 kWp ของบ้าน</li>
+            <li>⛔ ขนาด<span class="nw">เครือข่าย</span>ผู้ติดตั้งของแต่ละแบรนด์ในไทย</li>
+            <li>⛔ จำนวนผู้ติดตั้งและรุ่น<span class="nw">อินเวอร์เตอร์</span>ที่ผ่านทะเบียน PEA/MEA</li>
+            <li>⛔ ส่วนต่างกำไรและเครดิตเทอมในไทย</li>
+          </ul>
+        </div>
+        <div class="conflict"><b>ต้องยืนยันก่อนใช้ในสื่อขาย</b><br>อายุสัญญาขายไฟ 20 ปี หรือ 10 ปี · เปิดประกาศ กกพ.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · การตัดสินใจ -->
+<section class="slide" id="s14" data-title="การตัดสินใจที่ขอ" role="group" aria-roledescription="สไลด์" aria-label="14 จาก 15: การตัดสินใจที่ขอ">
+  <div class="inner">
+    <header class="sh"><p class="kick">14 · การตัดสินใจที่ขอจากผู้ถือหุ้น</p><h2>4 เรื่องที่ขออนุมัติวันนี้</h2></header>
+    <div class="asks">
+      <div class="card ask"><span class="n">1</span><b>งบระดับ 2 สำหรับ 90 วัน</b><p>≈ 3,000–5,000 ฿/เดือน เฉพาะเครื่องมือ แล้วทบทวนที่ด่านเดือนที่ 3 ก่อนขยายเป็นระดับ 3</p></div>
+      <div class="card ask"><span class="n">2</span><b>ผู้ดูแลระบบ AI 1 คน</b><p>รับผิดชอบฐานข้อมูลกลางและระบบอัตโนมัติ (คนเดิมหรือจ้างเพิ่ม)</p></div>
+      <div class="card ask"><span class="n">3</span><b>นโยบายข้อมูล</b><p>ข้อมูล dealer และลูกค้าเป็นของบริษัท อยู่ในฐานข้อมูลกลางเท่านั้น ไม่อยู่ใน LINE ส่วนตัว</p></div>
+      <div class="card ask"><span class="n">4</span><b><span class="nw">แคมเปญ</span><span class="nw">ครีเอเตอร์</span>นำร่อง</b><p>3–4 ช่องในเดือนที่ 2 เพื่อสร้างการรับรู้และส่ง lead เข้าระบบ</p></div>
+    </div>
+    <h3 class="mt" style="margin-bottom:8px">ด่านที่จะรายงานกลับ</h3>
+    <div class="gates">
+      <div><b>300 ราย</b>รายชื่อ dealer คัดเกรดแล้ว · สัปดาห์ที่ 2</div>
+      <div><b>&lt; 24 ชม.</b>lead ถึงมือ dealer · เดือนที่ 3</div>
+      <div><b>7 ร้าน</b>ขายได้จริง · ขายสะสม 15 ระบบ · วันที่ 90</div>
+    </div>
+    <p class="bottomline"><b>ถ้าไม่ผ่านด่านเดือนที่ 3</b>หยุดที่งบระดับ 2 ไม่ขยาย และรายงานว่าข้อไหนไม่ได้ผลเพราะอะไร</p>
+  </div>
+</section>
+
+<!-- 15 · แหล่งข้อมูล -->
+<section class="slide" id="s15" data-title="แหล่งข้อมูล" role="group" aria-roledescription="สไลด์" aria-label="15 จาก 15: แหล่งข้อมูล">
+  <div class="inner">
+    <header class="sh"><p class="kick">15 · แหล่งข้อมูล</p><h2>ตัวเลขตลาดมาจากหน้า<span class="nw">เหล่านี้</span> เปิดอ่านจริงเมื่อ 30 พ.ย. 2569 · ตัวเลขโมเดลการเงินเป็นสมมติฐาน รอต้นทุนจริงจากบริษัท</h2><p class="sub">✅ ≥2 แหล่งอิสระ · ☑️ 1 แหล่งทางการ · ⚠️ ไม่ทางการ/ค่าประมาณ/บริษัทพูดเอง · ⛔ ยังไม่มีข้อมูล · รายละเอียดอยู่ใน solar-market-research.md</p></header>
+    <ul class="src">
+      <li><b>pv-magazine</b> <span>10 ก.ย. 69 · รูฟท็อป 3.3 GW เป้า 10 GW อายุสัญญา 10 ปี ·</span> <a href="https://www.pv-magazine.com/2026/09/10/thailand-paves-the-way-for-10-gw-of-rooftop-solar/" target="_blank" rel="noopener">เปิด</a></li>
+      <li><b>pv-magazine</b> <span>5 ส.ค. 69 · ทะเบียนผู้ติดตั้งและอุปกรณ์ สคบ. สอบงานติดตั้ง ·</span> <a href="https://www.pv-magazine.com/2026/08/05/thailand-registers-solar-installers-equipment-ahead-of-rooftop-pv-expansion/" target="_blank" rel="noopener">เปิด</a></li>
+      <li><b>now.solar (Zero Carbon Analytics)</b> <span>3 ก.ย. 69 · ภาคบ้าน 1.38 GW · ใช้เอง 84% · เพดาน 90 MW ·</span> <a href="https://now.solar/2026/09/03/thai-households-with-rooftop-solar-already-save-on-bills-raising-the-net-billing-cap-could-mean-they-save-77-more-than-households-without-zero-carbon-analytics/" target="_blank" rel="noopener">เปิด</a></li>
+      <li><b>Krungsri Research</b> <span>27 ม.ค. 68 · สัดส่วนบ้าน 15.2% · 5,609 ระบบ · คืนทุน 6.1 ปี ·</span> <a href="https://www.krungsri.com/en/research/research-intelligence/solar-rooftop-2025" target="_blank" rel="noopener">เปิด</a></li>
+      <li><b>Thai PBS Policy Watch</b> <span>28 ต.ค. 69 · เพดาน 140,000 ฿ ราคาตลาด เรียกคืนเงินอุดหนุน สัญญา 20 ปี ·</span> <a href="https://policywatch.thaipbs.or.th/article/economy-310" target="_blank" rel="noopener">เปิด</a></li>
+      <li><b>Thai PBS Policy Watch</b> <span>มอก. 61730 ใบอนุญาต 259 ใบ ·</span> <a href="https://policywatch.thaipbs.or.th/article/economy-311" target="_blank" rel="noopener">เปิด</a></li>
+      <li><b>headtopics (ข่าวจาก MGR)</b> <span>25 พ.ย. 69 · ลงทะเบียน 76,244 ราย แยก PEA/MEA ·</span> <a href="https://th.headtopics.com/news/365035953621363163500-90212744" target="_blank" rel="noopener">เปิด</a></li>
+      <li><b>MGR Online</b> <span>2 พ.ย. 69 · PEA 42,666 ราย ·</span> <a href="https://mgronline.com/business/detail/9690000105048" target="_blank" rel="noopener">เปิด</a></li>
+      <li><b>PPTV</b> <span>สินเชื่อออมสิน ธอส. ธ.ก.ส. 2.5% · ราคามาตรฐาน 140,000 ฿ ·</span> <a href="https://www.pptvhd36.com/news/Wealth/286014" target="_blank" rel="noopener">เปิด</a></li>
+      <li><b>Nation Thailand</b> <span>2 ต.ค. 69 · วงเงินกู้รวม 75,000 ล้าน ฿ ·</span> <a href="https://www.nationthailand.com/thailand/general/40071771" target="_blank" rel="noopener">เปิด</a></li>
+      <li><b>เดลินิวส์</b> <span>20 พ.ค. 69 · สคบ. 156 เรื่อง ·</span> <a href="https://www.dailynews.co.th/news/5877116/" target="_blank" rel="noopener">เปิด</a></li>
+      <li><b>Thairath</b> <span>ทะเบียนผู้ติดตั้ง PEA/MEA ·</span> <a href="https://www.thairath.co.th/news/local/2950874" target="_blank" rel="noopener">เปิด</a></li>
+      <li><b>posttoday</b> <span>5 พ.ย. 69 · <span class="nw">อินเวอร์เตอร์</span>ถูกเรียกคืน ·</span> <a href="https://www.posttoday.com/pr-news/751483" target="_blank" rel="noopener">เปิด</a></li>
+      <li><b>energy-storage.news</b> <span>7 เม.ย. 60 · NREL ส่วนต่าง 17% ·</span> <a href="https://www.energy-storage.news/nrel-study-aims-to-fill-gaps-in-residential-energy-storage-cost-benchmarking" target="_blank" rel="noopener">เปิด</a></li>
+      <li><b>pv-tech</b> <span>8 เม.ย. 68 · Sunnova × OpenSolar ·</span> <a href="https://www.pv-tech.org/we-want-it-to-feel-like-magic-sunnova-saving-time-ai-rooftop-solar-designs/" target="_blank" rel="noopener">เปิด</a></li>
+      <li><b>solarquarter</b> <span>12 พ.ย. 67 · Enphase Solargraf ·</span> <a href="https://solarquarter.com/2024/11/12/enphase-energy-unveils-ai-powered-diy-permitting-feature-for-solargraf-slashing-solar-permit-plan-creation-times-by-up-to-95/" target="_blank" rel="noopener">เปิด</a></li>
+      <li><b>Aurora Solar</b> <span>SmartRoof AI ·</span> <a href="https://aurorasolar.com/solar-design-ai-cut-soft-costs-without-replacing-designers/" target="_blank" rel="noopener">เปิด</a></li>
+      <li><b>funnel-calendar-research.md</b> <span>เงื่อนไข 50,000 ฿ (PEA · Sanook) · ลดหย่อน ≤200,000 ฿ · ค่าไฟ 4.23 ฿ · net billing 2.20 ฿ · วันงานแสดงสินค้า</span></li>
+      <li><b>แผนภายใน</b> <span>dealers.json (673 ราย) · solar-dealer-ai-shareholder (12 โมดูล งบ ความเสี่ยง) · แผน 13 เดือน · TikTok KOL · Agency Shortlist</span></li>
+    </ul>
+  </div>
+</section>
+
+</div>
+
+<nav class="nav" aria-label="เลื่อนสไลด์">
+  <button class="nb" id="prev" type="button" aria-label="สไลด์ก่อนหน้า"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <div class="dots" id="dots"></div>
+  <span class="ctr" id="counter" aria-live="polite">1 / 15</span>
+  <button class="nb" id="next" type="button" aria-label="สไลด์ถัดไป"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</nav>
+
+<script>
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=Array.prototype.slice.call(deck.querySelectorAll('.slide'));
+  var N=slides.length, cur=-1;
+  var dotsEl=document.getElementById('dots'), counter=document.getElementById('counter');
+  var prevB=document.getElementById('prev'), nextB=document.getElementById('next');
+  var dots=slides.map(function(s,i){
+    var b=document.createElement('button');
+    b.type='button'; b.className='dot';
+    b.setAttribute('aria-label','สไลด์ '+(i+1)+' '+(s.getAttribute('data-title')||''));
+    b.addEventListener('click',function(){go(i);});
+    dotsEl.appendChild(b);
+    return b;
+  });
+  function fromHash(){
+    var m=/^#s(\d+)$/.exec(location.hash||'');
+    var n=m?parseInt(m[1],10)-1:0;
+    return (n>=0&&n<N)?n:0;
+  }
+  function render(i){
+    if(i===cur) return;
+    cur=i;
+    for(var k=0;k<N;k++){
+      var on=k===i;
+      slides[k].classList.toggle('on',on);
+      slides[k].setAttribute('aria-hidden',on?'false':'true');
+      if(on) dots[k].setAttribute('aria-current','step'); else dots[k].removeAttribute('aria-current');
+    }
+    slides[i].scrollTop=0;
+    counter.textContent=(i+1)+' / '+N;
+    prevB.disabled=(i===0);
+    nextB.disabled=(i===N-1);
+  }
+  function go(i){
+    i=Math.max(0,Math.min(N-1,i));
+    var h='#s'+(i+1);
+    if(location.hash!==h){
+      try{ history.replaceState(null,'',h); }
+      catch(e){ try{ location.hash=h; }catch(_){} }
+    }
+    render(i);
+  }
+  prevB.addEventListener('click',function(){go(cur-1);});
+  nextB.addEventListener('click',function(){go(cur+1);});
+
+  /* keyboard */
+  document.addEventListener('keydown',function(e){
+    if(e.altKey||e.ctrlKey||e.metaKey) return;
+    var t=e.target;
+    if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable]')) return;
+    var k=e.key;
+    if((k===' '||k==='Enter')&&t&&t.closest&&t.closest('button,a')) return;
+    if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!e.shiftKey)){e.preventDefault();go(cur+1);}
+    else if(k==='ArrowLeft'||k==='PageUp'||(k===' '&&e.shiftKey)){e.preventDefault();go(cur-1);}
+    else if(k==='Home'){e.preventDefault();go(0);}
+    else if(k==='End'){e.preventDefault();go(N-1);}
+  });
+
+  /* tap / click left-right half */
+  var swiped=false;
+  deck.addEventListener('click',function(e){
+    if(swiped){swiped=false;return;}
+    var t=e.target;
+    if(t&&t.closest&&t.closest('a,button,input,label,select,textarea,output,summary')) return;
+    var sel=window.getSelection?String(window.getSelection()):'';
+    if(sel) return;
+    var w=window.innerWidth||document.documentElement.clientWidth;
+    go(e.clientX>w/2?cur+1:cur-1);
+  });
+
+  /* swipe */
+  var sx=0,sy=0,st=0,tracking=false;
+  deck.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1){tracking=false;return;}
+    var p=e.touches[0]; sx=p.clientX; sy=p.clientY; st=Date.now(); tracking=true;
+  },{passive:true});
+  deck.addEventListener('touchend',function(e){
+    if(!tracking) return; tracking=false;
+    var p=e.changedTouches[0], dx=p.clientX-sx, dy=p.clientY-sy;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5&&(Date.now()-st)<900){
+      swiped=true; setTimeout(function(){swiped=false;},450);
+      go(dx<0?cur+1:cur-1);
+    }
+  },{passive:true});
+
+  window.addEventListener('hashchange',function(){render(fromHash());});
+  render(fromHash());
+
+  /* break-even calculator (assumption only) */
+  var cIn=document.getElementById('c-cost'), mIn=document.getElementById('c-margin');
+  var out=document.getElementById('c-out'), txt=document.getElementById('c-txt');
+  function calc(){
+    var c=Math.max(0,Number(cIn.value)||0), m=Math.max(0,Number(mIn.value)||0);
+    if(m<=0){ out.textContent='—'; txt.textContent='ใส่ส่วนต่างต่อระบบที่มากกว่า 0'; return; }
+    var be=c/m;
+    out.textContent=be.toLocaleString('th-TH',{maximumFractionDigits:1});
+    txt.textContent='ระบบต่อเดือน คือจุดคุ้มทุน (ขายเพิ่มจากเดิม)';
+  }
+  if(cIn&&mIn){ cIn.addEventListener('input',calc); mIn.addEventListener('input',calc); calc(); }
+})();
+</script>
+<script src="assets/lang-switch.js" defer></script>

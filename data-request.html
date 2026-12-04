@@ -1,0 +1,297 @@
+<!doctype html><html lang="th">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ขอข้อมูลจากบริษัท · Solar Dealer Engine</title><meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&display=swap">
+<style>/* ev-base.css — หน้าตาหน้าเดี่ยวแบบ AI Dealer Engine (บริษัทในเครือ) */
+:root{--bg:#F6F2EC;--surface:#FFFFFF;--surface-2:#EEE7DD;--ink:#1A1612;--muted:#5E5348;--line:#E0D6C8;--blue:#0F766E;--lime:#8F4500;--limebg:#FFEFD6;--asph:#1E1914;--warn:#B42318;--warnbg:#FDECEA;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1A1612;--surface:#1E1A15;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#FFB547;--limebg:#33230F;--asph:#0E0B08;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A1612;--surface:#1E1A15;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#FFB547;--limebg:#33230F;--asph:#0E0B08;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}
+*{box-sizing:border-box}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;font-size:16px;line-height:1.65}
+h1,h2,h3{font-family:Mitr,"IBM Plex Sans Thai Looped",sans-serif;font-weight:500;line-height:1.3;margin:0;text-wrap:balance}
+a{color:var(--blue);overflow-wrap:anywhere}
+.hero{position:relative;overflow:hidden;background:var(--asph);color:#fff}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,11,8,.92) 0%,rgba(14,11,8,.55) 60%,rgba(14,11,8,.2) 100%)}
+.road{position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#FFB547 0 48px,transparent 48px 84px);z-index:2;opacity:.9}
+.hin{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:56px max(16px, env(safe-area-inset-right,0px)) 64px max(16px, env(safe-area-inset-left,0px))}
+.kick{display:inline-flex;gap:8px;align-items:center;font-size:13px;letter-spacing:.04em;color:#FFB547;border:1px solid rgba(255,181,71,.5);border-radius:999px;padding:4px 12px}
+.hero h1{font-size:clamp(30px,6.4vw,58px);margin:18px 0 12px;max-width:18ch}
+.hero h1 em{font-style:normal;color:#FFB547}
+.hero p{max-width:56ch;color:#E8DFD2;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:28px;max-width:760px}
+.st{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px}
+.st b{display:block;font-family:Mitr,sans-serif;font-size:28px;font-weight:500;color:#fff;line-height:1.1}
+.st span{font-size:13px;color:#D6C9B6}
+.wrap{max-width:1180px;margin:0 auto;padding:36px max(16px, env(safe-area-inset-right,0px)) 56px max(16px, env(safe-area-inset-left,0px))}
+.wrap>*{min-width:0}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:36px 0 16px}
+.sec-h h2{font-size:clamp(22px,4vw,30px)}
+.sec-h p{margin:0;color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.card,.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card h3,.box h3{font-size:18px;margin-bottom:8px}
+.card h3{color:var(--blue)}
+.box ol,.box ul{margin:0;padding-left:20px;color:var(--muted)}
+.box li{margin:4px 0}
+.tag{display:inline-block;font-size:12px;color:var(--lime);background:var(--limebg);border-radius:999px;padding:3px 10px}
+.tag.warn{color:var(--warn);background:var(--warnbg)}
+.note{margin-top:28px;padding:14px 16px;border-left:4px solid var(--lime);background:var(--surface);border-radius:14px;font-size:14px;color:var(--muted)}
+.tw{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+thead th{font-size:13px;font-weight:600;color:var(--muted);background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.n{font-variant-numeric:tabular-nums}
+code{font-family:inherit;background:var(--surface-2);border-radius:6px;padding:0 6px}
+blockquote{margin:12px 0;padding:10px 14px;border-left:4px solid var(--blue);background:var(--surface);border-radius:10px;color:var(--muted)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+.hero .ai-tag{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:14px;z-index:3;font-size:11.5px;color:#E8DFD2;background:rgba(14,11,8,.6);border-radius:999px;padding:2px 10px}
+@media (max-width:640px){.tw table,.tw thead,.tw tbody,.tw tr,.tw th,.tw td{display:block}.tw thead{display:none}.tw tr{border-bottom:1px solid var(--line);padding:8px 0}.tw tr:last-child{border-bottom:0}.tw td{border:0;padding:4px 14px}.tw td::before{content:attr(data-h);display:block;font-size:12px;color:var(--muted)}}
+ul,ol{padding-left:22px}li{margin:4px 0}
+</style>
+<style>.hero .bgimg{opacity:.5}.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}.card ul{margin:8px 0 10px;color:var(--muted)}</style>
+<link rel="stylesheet" href="assets/fg-brand.css">
+<body>
+<!--NAV--><!--evnav--><style id="ev-nav">/* ev-nav.css — เมนูกลุ่มแบบเดียวกับ AI Dealer Engine (บริษัทในเครือ) · ใช้ทุกหน้าใน artifact */
+#evnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:1000;background:#1A1612;border-bottom:2px solid #FFB547;font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;max-width:100%}
+#evnav .ev-in{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;max-width:1180px;margin:0 auto;padding:6px max(16px, env(safe-area-inset-right,0px)) 6px max(16px, env(safe-area-inset-left,0px))}
+#evnav a{flex:none;display:flex;align-items:center;min-height:40px;color:#D8CDBE;text-decoration:none;font-size:14px;line-height:1.25;padding:8px 12px;border-radius:10px;white-space:nowrap;border:1px solid transparent;background:none}
+#evnav a.evb{font-family:Mitr,sans-serif;font-weight:500;color:#fff;padding-left:0;font-size:15px;gap:6px}
+#evnav a.evb b{color:#FFB547}
+#evnav .ev-gs{display:flex;flex-wrap:wrap;gap:6px}
+#evnav details{position:relative}
+#evnav summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #3A3128;color:#D8CDBE;font-size:14px;line-height:1.25;white-space:nowrap;user-select:none}
+#evnav summary::-webkit-details-marker{display:none}
+#evnav summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+#evnav details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+#evnav summary:hover,#evnav details[open]>summary{color:#fff;border-color:#FFB547}
+#evnav .cur>summary{background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600}
+#evnav a:focus-visible,#evnav summary:focus-visible{outline:3px solid #FFB547;outline-offset:2px}
+#evnav .ev-p{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;display:grid;gap:2px;padding:6px;background:#1E1A15;border:1px solid #FFB547;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.38);z-index:1001}
+#evnav .ev-g:last-child .ev-p{left:auto;right:0}
+#evnav .ev-p a{border-radius:8px;padding:10px 12px}
+#evnav .ev-p a:hover{background:#2E271F;color:#fff}
+#evnav .ev-p a[aria-current=page]{background:#FFB547;color:#1A1612;font-weight:600}
+#evnav .ev-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#evnav a.ev-tab{margin-left:auto;background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600;border-radius:999px;padding:8px 16px}
+#evnav a.ev-tab:hover{background:#FFC873;color:#1A1612}
+#evnav a.ev-tab[aria-current=page]{box-shadow:0 0 0 2px #1A1612,0 0 0 4px #FFB547}
+@media (max-width:640px){
+#evnav .ev-in{padding:6px 12px;gap:4px}
+#evnav .ev-gs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:4px;padding-bottom:4px}
+#evnav details{position:static;min-width:0}
+#evnav summary{justify-content:center;text-align:center;white-space:normal;border-radius:10px;font-size:12.5px;line-height:1.2;padding:6px 4px;min-height:44px;height:100%}
+#evnav summary::after{display:none}
+#evnav .ev-p,#evnav .ev-g:last-child .ev-p{top:auto;left:12px;right:12px;min-width:0;margin-top:6px}
+#evnav a.ev-tab{order:1;font-size:13px;min-height:40px;padding:6px 12px}
+#evnav .ev-gs{order:2}}
+body::before{background:#1A1612!important}
+</style>
+<style id="fg-logo">#evnav a.evb{gap:8px}#evnav a.evb img{display:block;height:auto;max-width:none}#evnav .evb-mk{width:24px}#evnav .evb-wm{width:96px}#evnav .evb-sub{font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;font-size:12px;font-weight:400;color:#9E9384;border-left:1px solid #3A322A;padding-left:8px}@media(max-width:520px){#evnav .evb-sub{display:none}}</style><nav id="evnav" aria-label="เมนูหลัก"><div class="ev-in"><a class="evb" href="index.html#overview" aria-label="Flash Green · Solar Dealer Engine"><img class="evb-mk" src="brand/flashgreen-mark-transparent.png" alt="" width="24" height="28"><img class="evb-wm" src="brand/flashgreen-wordmark-light.png" alt="FLASH GREEN" width="96" height="20"><span class="evb-sub">Solar Dealer Engine</span></a><div class="ev-gs">
+<details class="ev-g"><summary>ภาพรวม</summary><div class="ev-p">
+<a href="index.html#overview">หน้าแรก</a>
+<a href="plan-2027.html">แผนชิงตลาด 2027</a>
+<a href="ceo-checklist.html">เช็กลิสต์สำหรับ CEO</a>
+<a href="deck.html">สไลด์เสนอผู้ถือหุ้น</a>
+<a href="plan.html">แผนเต็ม (Board Pack)</a>
+<a href="brief.html">บรีฟ 1 หน้า</a>
+<a href="index.html#shareholder">ผู้ถือหุ้น · AI 12 โมดูล</a>
+</div></details>
+<details class="ev-g"><summary>แผนและตลาด</summary><div class="ev-p">
+<a href="market-survey.html">สำรวจตลาด Solar 3 ธ.ค.</a>
+<a href="market-cost.html">ต้นทุนนำเข้า (ภายใน)</a>
+<a href="index.html#funnel">Funnel ลูกค้า + dealer</a>
+<a href="index.html#calendar">แผนการตลาด 13 เดือน</a>
+<a href="index.html#youtube">อินฟลู YouTube</a>
+<a href="index.html#agency">Agency ไทย</a>
+<a href="index.html#tiktok">KOL TikTok 20</a>
+</div></details>
+<details class="ev-g"><summary>เครือข่ายร้าน</summary><div class="ev-p">
+<a href="index.html#dealers">Dealer เป้าหมาย 673</a>
+<a href="calls.html">สคริปต์โทรดีลเลอร์</a>
+<a href="index.html#playbook">คู่แข่ง & Playbook</a>
+</div></details>
+<details class="ev-g"><summary>ธุรกิจและการเงิน</summary><div class="ev-p">
+<a href="index.html#bizplan">แผนธุรกิจ + เครื่องคิดเลข</a>
+<a href="plan.html#financials">ประมาณการเงิน 3 กรณี</a>
+<a href="plan.html#risks">ความเสี่ยง</a>
+<a href="plan.html#summary">ขออนุมัติ</a>
+</div></details>
+</div><a class="ev-tab" href="data-request.html" aria-current="page">ขอข้อมูลจากบริษัท</a></div></nav>
+<script id="ev-navjs">(function(){var n=document.getElementById("evnav");if(!n)return;var ds=[].slice.call(n.querySelectorAll("details"));function shut(x){ds.forEach(function(d){if(d!==x)d.open=false})}ds.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)shut(d)})});document.addEventListener("click",function(e){if(!n.contains(e.target))shut(null)});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;ds.forEach(function(d){if(d.open){d.open=false;d.querySelector("summary").focus()}})});
+var page=location.pathname.split("/").pop()||"index.html";var isHub=false;
+function mark(){isHub=!!document.querySelector("section[data-view]");var h=location.hash.replace("#","");var key=isHub?("#"+(h||"overview")):(page.indexOf(".html")>0?page:"index.html");var cur=null;
+[].forEach.call(n.querySelectorAll(".ev-p a"),function(a){var href=a.getAttribute("href");var k=isHub?href:href.split("#")[0];var on=isHub?(href===key):(k===page&&(href.indexOf("#")<0));if(on){a.setAttribute("aria-current","page");cur=a}else a.removeAttribute("aria-current")});
+ds.forEach(function(d){d.classList.toggle("cur",!!cur&&d.contains(cur))});shut(null)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mark);else mark();window.addEventListener("hashchange",mark);n.addEventListener("click",function(e){if(e.target.closest(".ev-p a"))setTimeout(function(){shut(null)},0)})})();</script><!--/evnav-->
+<style id="rq-css">
+.rq-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.rq-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;font:inherit;font-weight:600;text-decoration:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);cursor:pointer}
+.rq-btn.pri{background:#FFB547;color:#1A1612;border-color:#FFB547}
+.rq-prog{font-size:14px;color:var(--muted)}
+.rq-ban{margin:0 0 16px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);line-height:1.55;font-size:14.5px}
+.rq-ban.ok{background:var(--limebg)}
+.rq-cat{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin:0 0 18px;padding:6px 0 14px;min-width:0}
+.rq-cat>h3{margin:0;padding:14px 16px 4px;font-family:Mitr,"IBM Plex Sans Thai Looped",sans-serif;font-weight:500;font-size:19px}
+.rq-cat>h3 span{font-size:13px;font-weight:400;color:var(--muted);margin-left:8px}
+.rq-list{list-style:none;margin:0;padding:6px 10px;display:grid;gap:8px}
+.rq-it{border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.rq-it.done{background:var(--limebg)}
+.rq-it label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;cursor:pointer;line-height:1.55}
+.rq-it input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;accent-color:var(--blue)}
+.rq-it.done .rq-t b{text-decoration:line-through;opacity:.7}
+.rq-t b{font-family:Mitr,"IBM Plex Sans Thai Looped",sans-serif;font-weight:500}
+.rq-t small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.rq-lv{display:inline-block;margin-right:6px}
+.rq-note{width:100%;box-sizing:border-box;margin:8px 0 0;min-height:42px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px}
+.rq-drive{margin:6px 16px 0;padding-top:10px;border-top:1px dashed var(--line)}
+.rq-drive h4{margin:0 0 6px;font-size:15px;font-weight:600}
+.rq-links{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:6px}
+.rq-links li{display:flex;gap:8px;align-items:center;min-width:0}
+.rq-links a{overflow-wrap:anywhere;min-width:0;flex:1}
+.rq-x{min-height:36px;min-width:36px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font:inherit}
+.rq-add{display:flex;flex-wrap:wrap;gap:8px}
+.rq-add input{flex:1 1 220px;min-width:0;box-sizing:border-box;min-height:42px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px}
+.rq-add input.lbl{flex:0 1 160px}
+.rq-err{color:#C0392B;font-size:14px;margin:6px 0 0;min-height:0}
+.rq-sum{width:100%;box-sizing:border-box;min-height:200px;margin:10px 0 0;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;line-height:1.6}
+</style>
+<header class="hero">
+<img class="bgimg" src="hero/solar-card-14-plan-2027-day-16x9.jpg" alt="">
+<div class="hin">
+<span class="kick">สำหรับ CEO และทีมบริษัท · แผนชิงตลาด ปี 2570 (2027)</span>
+<h1>ขอข้อมูลจากบริษัท: ติ๊กเมื่อส่งแล้ว แนบไฟล์ Drive แยกหมวด</h1>
+<p>ตอนนี้ตัวเลขในแผนเป็นสมมติฐาน เพราะยังไม่มีข้อมูลสินค้าและบริษัท ส่งเป็นช่วงประมาณมาก่อนก็ได้ ดีกว่ารอให้ครบ ทีมผู้วางแผนจะเปิดอ่านคำตอบแล้วอัปเดตโมเดลและแผนให้</p>
+</div>
+<div class="road"></div>
+</header>
+<main class="wrap">
+<div class="rq-bar"><a class="rq-btn" href="ceo-checklist.html">← เช็กลิสต์สำหรับ CEO</a><a class="rq-btn" href="plan-2027.html">เปิดแผนชิงตลาด 2027</a><button type="button" class="rq-btn pri" id="rq-copy">คัดลอกสรุปส่งกลับ</button><span class="rq-prog" id="rq-prog" aria-live="polite"></span></div>
+<div class="rq-ban" id="rq-ban" role="status">กำลังเชื่อมต่อที่เก็บร่วมของทีม…</div>
+<div class="box"><ul>
+<li>🔴 ขอก่อน (ใช้รันโมเดลใหม่) · 🟡 ภายใน 2 สัปดาห์ (ใช้ทำคอนเทนต์ สคริปต์ เอกสารดีลเลอร์) · 🟢 มีแล้วแผนแม่นขึ้น</li>
+<li>แต่ละหมวดมีช่องวางลิงก์ Google Drive ของตัวเอง: อัปโหลดไฟล์ขึ้น Drive ก่อน ตั้งสิทธิ์ให้คนที่ส่งลิงก์นี้ให้คุณเปิดได้ แล้วค่อยวางลิงก์</li>
+<li>อย่ากรอกรหัสผ่าน เลขบัญชี หรือเลขบัตรในหน้านี้ ผู้ที่เปิดอาร์ติแฟกต์นี้ได้อาจเห็นสิ่งที่กรอก</li>
+</ul></div>
+<div id="rq-root"></div>
+<div class="sec-h"><h2>ส่งสรุปกลับให้ผู้วางแผน</h2></div>
+<p class="note">ถ้าหน้านี้ขึ้นว่า "บันทึกในเบราว์เซอร์นี้เท่านั้น" ให้กดปุ่มคัดลอกสรุป แล้วส่งข้อความนั้นกลับทาง LINE หรืออีเมล</p>
+<textarea class="rq-sum" id="rq-sum" readonly hidden aria-label="สรุปที่จะส่งกลับ"></textarea>
+</main>
+<script>(function(){
+var CATS=[{"id": "fin", "e": "💰", "t": "การเงินและงบ", "items": [{"id": "q01", "lv": 1, "t": "งบการตลาดปี 2570 เป็นบาท", "d": "ใช้แบ่งสัดส่วนงบ และคำนวณจำนวนระบบที่ต้องขายให้คุ้ม"}, {"id": "q02", "lv": 1, "t": "ต้นทุนต่อระบบ (ขนาดที่ขายหลัก เช่น 5 kW)", "d": "ใช้หากำไรต่อระบบ และเทียบกับจุดคุ้มทุน 374 ระบบ"}, {"id": "q03", "lv": 1, "t": "ราคาขายถึงมือดีลเลอร์ และราคาแนะนำถึงลูกค้า", "d": "ใช้เช็กเพดาน 140,000 บาท/5 kW และส่วนต่างของร้าน"}]}, {"id": "stock", "e": "📦", "t": "สต็อกและการส่งของ", "items": [{"id": "q04", "lv": 1, "t": "ปริมาณสต็อกที่มี และที่สั่งได้ก่อนช่วงติดตั้งหนัก ก.พ.–ก.ย.", "d": "ใช้คำนวณเงินหมุนเวียนและกันของขาดตลาด"}, {"id": "q10", "lv": 2, "t": "ระยะเวลาส่งของจากสั่งซื้อถึงร้าน และศักยภาพทีมติดตั้ง/บริการหลังการขาย", "d": ""}]}, {"id": "prod", "e": "🔧", "t": "ข้อมูลสินค้า", "items": [{"id": "q06", "lv": 2, "t": "ข้อมูลสินค้า", "d": "รุ่นและยี่ห้อแผง กำลังวัตต์ อินเวอร์เตอร์ (และแบตเตอรี่ถ้ามี) · ประกันสินค้าและประกันการติดตั้งกี่ปี · ภาพถ่ายจริงและเอกสารสเปก"}]}, {"id": "cert", "e": "📜", "t": "มาตรฐานและเอกสารรับรอง", "items": [{"id": "q07", "lv": 2, "t": "เอกสารรับรองมาตรฐาน", "d": "ใบรับรอง มอก. ของแผงและอุปกรณ์ · สถานะของอินเวอร์เตอร์ว่าอยู่ในรายชื่อที่การไฟฟ้ารับเชื่อมต่อหรือยัง (ผู้วางแผนยังไม่ได้ยืนยันกับหน่วยงาน ต้องใช้เอกสารจริงของบริษัท)"}]}, {"id": "deal", "e": "🤝", "t": "ดีลเลอร์และผ่อนจ่าย", "items": [{"id": "q08", "lv": 2, "t": "เงื่อนไขดีลเลอร์", "d": "ส่วนแบ่งกำไรร้านที่เสนอ วงเงินเครดิต เงื่อนไขจ่ายเงิน · ยอดสั่งขั้นต่ำ ส่วนลดตามปริมาณ · ใครเป็นผู้ติดตั้งและรับประกัน"}, {"id": "q09", "lv": 2, "t": "ข้อตกลงผ่อนจ่ายกับสถาบันการเงิน", "d": "แผนบอกว่าต้องลงนามภายใน 15 ธ.ค. ตอนนี้ถึงขั้นไหนแล้ว ใครเป็นคู่สัญญา"}, {"id": "q11", "lv": 3, "t": "รายชื่อดีลเลอร์ที่เคยทำงานด้วยอยู่แล้ว และยอดขายย้อนหลัง", "d": "ใช้เทียบกับกรวยร้าน 673 → 25 ร้านที่แผนสมมติไว้"}]}, {"id": "mkt", "e": "🏁", "t": "ตลาดและแบรนด์", "items": [{"id": "q12", "lv": 3, "t": "คู่แข่งที่บริษัทเห็นว่าสำคัญที่สุด 3 เจ้า", "d": ""}, {"id": "q13", "lv": 3, "t": "ไฟล์แบรนด์: โลโก้ สี ฟอนต์ น้ำเสียงที่ใช้ และคำที่ห้ามพูด", "d": ""}]}, {"id": "team", "e": "👤", "t": "ทีมและการตัดสินใจ", "items": [{"id": "q14", "lv": 3, "t": "ผู้ตัดสินใจและวงเงินอนุมัติ", "d": "ใครเซ็นงบการตลาด ใครอนุมัติเอเจนซีและ KOL"}, {"id": "q15", "lv": 3, "t": "ข้อมูลที่ใช้ร่วมกับบริษัทพี่น้องฝั่ง EV ได้", "d": "เช่น ฐานลูกค้า ทีมขาย ช่องทาง"}, {"id": "q16", "lv": 3, "t": "เป้าที่บอร์ดคาดหวังจริง ๆ ปี 2570", "d": "กี่ระบบ รายได้เท่าไร · แผนตอนนี้ตั้งเป็นกรณีกลาง ไม่ใช่เพดาน"}]}, {"id": "ans", "e": "✅", "t": "ตอบคำถามแผน", "items": [{"id": "q05", "lv": 1, "t": "จะส่งข้อมูลระดับ 🔴 ได้เมื่อไร", "d": "ใส่วันที่ในช่องหมายเหตุ"}, {"id": "q17", "lv": 1, "t": "เห็นด้วยกับ 7 เรื่องที่ขอตัดสินใจกี่ข้อ ข้อไหนอยากปรับ", "d": "ดูหัวข้อ 9 ของแผน 2027 แล้วเขียนสั้น ๆ ในช่องหมายเหตุ", "href": "plan-2027.html"}]}];
+var LS="ceo-req-v1";
+var OK_HOSTS={"drive.google.com":1,"docs.google.com":1,"drive.usercontent.google.com":1};
+var state={items:{},drive:{}};
+try{var s0=JSON.parse(localStorage.getItem(LS)||"{}");if(s0&&s0.items)state.items=s0.items;if(s0&&s0.drive)state.drive=s0.drive}catch(e){}
+var mode="local",db=null,wq={},failed=false,gotLive=false;
+var $=function(i){return document.getElementById(i)};
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+function banner(kind,msg){var b=$("rq-ban");b.textContent=msg;b.className="rq-ban"+(kind==="ok"?" ok":"")}
+function okUrl(v){try{var u=new URL(String(v));return u.protocol==="https:"&&OK_HOSTS[u.hostname]&&String(v).length<=500}catch(e){return false}}
+function item(id){return state.items[id]||(state.items[id]={done:false,note:""})}
+function links(cid){return state.drive[cid]||(state.drive[cid]=[])}
+function writeDoc(path,body){
+ if(mode!=="shared"||!db)return;
+ var prev=wq[path]||Promise.resolve();
+ wq[path]=prev.then(function(){return db.doc(path).set(body)}).catch(function(e){
+  if(failed)return;failed=true;mode="local";
+  banner("","บันทึกร่วมกับทีมไม่ได้ (ต้องได้สิทธิ์ผู้ร่วมแก้ไขจากผู้วางแผน) · ตอนนี้เก็บไว้ในเบราว์เซอร์นี้ ใช้ปุ่ม \u201cคัดลอกสรุปส่งกลับ\u201d ได้")});
+}
+function pushItem(id){var it=item(id);writeDoc("requests/"+id,{done:!!it.done,note:String(it.note||"").slice(0,300),t:Date.now()})}
+function pushDrive(cid){writeDoc("drive/"+cid,{links:links(cid).slice(0,20),t:Date.now()})}
+var els={};
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+var LV={1:"\ud83d\udd34",2:"\ud83d\udfe1",3:"\ud83d\udfe2"};
+function build(){
+ var root=$("rq-root");
+ CATS.forEach(function(c){
+  var sec=mk("section","rq-cat");var h=mk("h3",null,c.e+" "+c.t);var cnt=mk("span",null,"");h.appendChild(cnt);sec.appendChild(h);
+  var ul=mk("ul","rq-list");
+  c.items.forEach(function(x){
+   var li=mk("li","rq-it");var lab=mk("label");var cb=mk("input");cb.type="checkbox";
+   var span=mk("span","rq-t");var b=mk("b");b.appendChild(mk("span","rq-lv",LV[x.lv]||""));b.appendChild(document.createTextNode(x.t));span.appendChild(b);
+   if(x.d){span.appendChild(mk("small",null,x.d))}
+   if(x.href){var a=mk("a",null,"เปิดดู \u2192");a.href=x.href;a.style.display="inline-block";a.style.marginTop="4px";span.appendChild(a)}
+   lab.appendChild(cb);lab.appendChild(span);li.appendChild(lab);
+   var nt=mk("input","rq-note");nt.type="text";nt.maxLength=300;nt.placeholder="ตัวเลข ช่วงประมาณ หรือหมายเหตุ (ไม่บังคับ)";nt.setAttribute("aria-label","หมายเหตุ: "+x.t);li.appendChild(nt);
+   cb.addEventListener("change",function(){item(x.id).done=cb.checked;saveLocal();paint();pushItem(x.id)});
+   var tm=null;nt.addEventListener("input",function(){item(x.id).note=nt.value;saveLocal();clearTimeout(tm);tm=setTimeout(function(){pushItem(x.id)},700)});
+   nt.addEventListener("blur",function(){clearTimeout(tm);pushItem(x.id)});
+   els[x.id]={li:li,cb:cb,nt:nt};ul.appendChild(li);
+  });
+  sec.appendChild(ul);
+  var dv=mk("div","rq-drive");dv.appendChild(mk("h4",null,"\ud83d\udcc1 แนบไฟล์ Google Drive ของหมวดนี้"));
+  var lu=mk("ul","rq-links");dv.appendChild(lu);
+  var ad=mk("div","rq-add");var ui=mk("input");ui.type="url";ui.placeholder="วางลิงก์ https://drive.google.com/...";ui.setAttribute("aria-label","ลิงก์ Drive หมวด "+c.t);
+  var li2=mk("input","lbl");li2.type="text";li2.maxLength=80;li2.placeholder="ชื่อไฟล์ (ไม่บังคับ)";li2.setAttribute("aria-label","ชื่อไฟล์");
+  var ab=mk("button","rq-btn","เพิ่มลิงก์");ab.type="button";
+  var er=mk("p","rq-err","");er.setAttribute("role","alert");
+  ab.addEventListener("click",function(){
+   var v=ui.value.trim();if(!v){er.textContent="";return}
+   if(!okUrl(v)){er.textContent="วางได้เฉพาะลิงก์ Google Drive หรือ Google Docs (ขึ้นต้น https://drive.google.com/ หรือ https://docs.google.com/)";return}
+   if(links(c.id).length>=20){er.textContent="เพิ่มได้สูงสุด 20 ลิงก์ต่อหมวด";return}
+   er.textContent="";links(c.id).push({u:v,l:li2.value.trim().slice(0,80)});ui.value="";li2.value="";saveLocal();paintDrive(c.id);pushDrive(c.id);
+  });
+  ad.appendChild(ui);ad.appendChild(li2);ad.appendChild(ab);dv.appendChild(ad);dv.appendChild(er);sec.appendChild(dv);
+  els["cat:"+c.id]={cnt:cnt,lu:lu};root.appendChild(sec);
+ });
+}
+function paintDrive(cid){
+ var lu=els["cat:"+cid].lu;while(lu.firstChild)lu.removeChild(lu.firstChild);
+ links(cid).forEach(function(L,i){
+  if(!L||!okUrl(L.u))return;
+  var li=mk("li");var a=mk("a",null,L.l||"ไฟล์ Drive");a.href=L.u;a.target="_blank";a.rel="noopener noreferrer";
+  var x=mk("button","rq-x","\u00d7");x.type="button";x.setAttribute("aria-label","ลบลิงก์นี้");
+  x.addEventListener("click",function(){links(cid).splice(i,1);saveLocal();paintDrive(cid);pushDrive(cid)});
+  li.appendChild(a);li.appendChild(x);lu.appendChild(li);
+ });
+}
+function paint(){
+ var total=0,done=0;
+ CATS.forEach(function(c){
+  var d=0;
+  c.items.forEach(function(x){var it=item(x.id),e=els[x.id];total++;if(it.done){done++;d++}
+   e.cb.checked=!!it.done;e.li.className="rq-it"+(it.done?" done":"");
+   if(document.activeElement!==e.nt&&e.nt.value!==(it.note||""))e.nt.value=it.note||"";
+  });
+  els["cat:"+c.id].cnt.textContent=d+"/"+c.items.length+" ข้อ";
+ });
+ $("rq-prog").textContent="ส่งแล้ว "+done+" จาก "+total+" ข้อ";
+}
+function summary(){
+ var L=["สรุปข้อมูลที่ส่งกลับ · แผนชิงตลาดโซลาร์ 2570",""];
+ CATS.forEach(function(c){
+  L.push(c.e+" "+c.t);
+  c.items.forEach(function(x){var it=item(x.id);L.push("  "+(it.done?"[x] ":"[ ] ")+x.t+(it.note?" \u2192 "+it.note:""))});
+  links(c.id).forEach(function(k){if(k&&okUrl(k.u))L.push("  Drive: "+(k.l?k.l+" ":"")+k.u)});
+  L.push("");
+ });
+ return L.join("\n");
+}
+$("rq-copy").addEventListener("click",function(){
+ var t=summary(),ta=$("rq-sum");ta.value=t;ta.hidden=false;
+ function sel(){ta.focus();ta.select()}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){$("rq-prog").textContent="คัดลอกสรุปแล้ว วางส่งกลับได้เลย"},sel)}else{sel()}
+});
+build();CATS.forEach(function(c){paintDrive(c.id)});paint();
+banner("","กำลังเชื่อมต่อที่เก็บร่วมของทีม…");
+function localMode(){mode="local";banner("","บันทึกในเบราว์เซอร์นี้เท่านั้น: กรอกเสร็จแล้วกดปุ่ม \u201cคัดลอกสรุปส่งกลับ\u201d แล้วส่งให้ผู้วางแผน")}
+function onSnapReqs(s){gotLive=true;s.docs.forEach(function(d){var v=d.data()||{};state.items[d.id]={done:!!v.done,note:String(v.note||"")}});saveLocal();paint();if(!failed)banner("ok","บันทึกร่วมกับทีมแล้ว: คนที่ได้สิทธิ์ร่วมแก้ไขเห็นคำตอบชุดเดียวกัน และผู้วางแผนอ่านไปอัปเดตแผนได้")}
+function onSnapDrive(s){gotLive=true;s.docs.forEach(function(d){var v=d.data()||{};state.drive[d.id]=Array.isArray(v.links)?v.links.filter(function(k){return k&&okUrl(k.u)}).map(function(k){return {u:String(k.u),l:String(k.l||"").slice(0,80)}}):[]});saveLocal();CATS.forEach(function(c){paintDrive(c.id)})}
+function snapErr(){if(!failed){failed=true;localMode()}}
+try{
+ if(!window.claude||typeof window.claude.use!=="function"){localMode()}
+ else{window.claude.use("db").then(function(d){
+  if(!d){localMode();return}
+  db=d;mode="shared";
+  try{db.collection("requests").onSnapshot(onSnapReqs,snapErr);db.collection("drive").onSnapshot(onSnapDrive,snapErr)}catch(e){localMode();return}
+  setTimeout(function(){if(!gotLive&&!failed)banner("","เชื่อมต่อที่เก็บร่วมช้า ยังไม่ทราบว่าคำตอบเก่าของทีมโหลดครบหรือไม่ · ที่กรอกตอนนี้เก็บในเบราว์เซอร์นี้ไว้ก่อน")},10000);
+ }).catch(function(){localMode()})}
+}catch(e){localMode()}
+})();</script>
+<script src="assets/lang-switch.js" defer></script>
+</body>

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Solar Dealer Call Scripts · Solar Dealer Engine</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ev-base.css — Single-page layout for Solar Dealer Engine */
+:root{--bg:#F6F2EC;--surface:#FFFFFF;--surface-2:#EEE7DD;--ink:#1A1612;--muted:#5E5348;--line:#E0D6C8;--blue:#0F766E;--lime:#8F4500;--limebg:#FFEFD6;--asph:#1E1914;--warn:#B42318;--warnbg:#FDECEA;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1A1612;--surface:#1E1A15;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#FFB547;--limebg:#33230F;--asph:#0E0B08;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A1612;--surface:#1E1A15;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#FFB547;--limebg:#33230F;--asph:#0E0B08;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}
+*{box-sizing:border-box}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;font-size:16px;line-height:1.65}
+h1,h2,h3{font-family:Mitr,"IBM Plex Sans Thai Looped",sans-serif;font-weight:500;line-height:1.3;margin:0;text-wrap:balance}
+a{color:var(--blue);overflow-wrap:anywhere}
+.hero{position:relative;overflow:hidden;background:var(--asph);color:#fff}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,11,8,.92) 0%,rgba(14,11,8,.55) 60%,rgba(14,11,8,.2) 100%)}
+.road{position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#FFB547 0 48px,transparent 48px 84px);z-index:2;opacity:.9}
+.hin{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:56px max(16px, env(safe-area-inset-right,0px)) 64px max(16px, env(safe-area-inset-left,0px))}
+.kick{display:inline-flex;gap:8px;align-items:center;font-size:13px;letter-spacing:.04em;color:#FFB547;border:1px solid rgba(255,181,71,.5);border-radius:999px;padding:4px 12px}
+.hero h1{font-size:clamp(30px,6.4vw,58px);margin:18px 0 12px;max-width:18ch}
+.hero h1 em{font-style:normal;color:#FFB547}
+.hero p{max-width:56ch;color:#E8DFD2;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:28px;max-width:760px}
+.st{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px}
+.st b{display:block;font-family:Mitr,sans-serif;font-size:28px;font-weight:500;color:#fff;line-height:1.1}
+.st span{font-size:13px;color:#D6C9B6}
+.wrap{max-width:1180px;margin:0 auto;padding:36px max(16px, env(safe-area-inset-right,0px)) 56px max(16px, env(safe-area-inset-left,0px))}
+.wrap>*{min-width:0}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:36px 0 16px}
+.sec-h h2{font-size:clamp(22px,4vw,30px)}
+.sec-h p{margin:0;color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.card,.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card h3,.box h3{font-size:18px;margin-bottom:8px}
+.card h3{color:var(--blue)}
+.box ol,.box ul{margin:0;padding-left:20px;color:var(--muted)}
+.box li{margin:4px 0}
+.tag{display:inline-block;font-size:12px;color:var(--lime);background:var(--limebg);border-radius:999px;padding:3px 10px}
+.tag.warn{color:var(--warn);background:var(--warnbg)}
+.note{margin-top:28px;padding:14px 16px;border-left:4px solid var(--lime);background:var(--surface);border-radius:14px;font-size:14px;color:var(--muted)}
+.tw{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+thead th{font-size:13px;font-weight:600;color:var(--muted);background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.n{font-variant-numeric:tabular-nums}
+code{font-family:inherit;background:var(--surface-2);border-radius:6px;padding:0 6px}
+blockquote{margin:12px 0;padding:10px 14px;border-left:4px solid var(--blue);background:var(--surface);border-radius:10px;color:var(--muted)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* calls.html — supplementary rules using ev-base tokens */
+.hero .lab{position:absolute;right:max(16px, env(safe-area-inset-right,0px));bottom:16px;z-index:3;font-size:12px;color:#E8DFD2;background:var(--asph);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.toc li{min-width:0}
+.toc a{display:inline-block;padding:6px 14px;min-height:36px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;font-size:14px;line-height:1.5;text-decoration:none}
+.toc a:hover{border-color:var(--blue);color:var(--blue)}
+.sec{scroll-margin-top:72px}
+.sec>p{margin:12px 0}
+.legend{display:grid;gap:10px;margin:0 0 4px}
+.legend blockquote{margin:0}
+.stack{display:grid;gap:14px;margin:14px 0}
+.stack>*{min-width:0}
+.bh{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.bh h3{margin:0;min-width:0}
+.box>p{margin:10px 0}
+.box p:last-child{margin-bottom:0}
+.line{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;margin:6px 0}
+.who{font-weight:700;font-size:14px;color:var(--blue);white-space:nowrap}
+.say{margin:0;overflow-wrap:anywhere}
+.box .say{color:var(--ink)}
+.box ol.qs,.box ul.qs{color:var(--ink)}
+.tip{border-left-color:var(--lime)}
+.cp{font:inherit;font-size:14px;line-height:1.4;cursor:pointer;background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 16px;min-height:40px}
+.cp:hover{border-color:var(--blue);color:var(--blue)}
+.cp[data-state="ok"]{color:var(--lime);background:var(--limebg);border-color:var(--lime)}
+.cp[data-state="sel"]{color:var(--warn);background:var(--warnbg);border-color:var(--warn)}
+.script{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-family:inherit;font-size:15px;line-height:1.7;background:var(--surface-2);color:var(--ink);border-radius:10px;padding:14px}
+.sec-h h2 small{display:block;margin-top:4px;font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;font-size:14px;font-weight:400;line-height:1.5;color:var(--muted)}
+td .say,td .tag{overflow-wrap:anywhere}
+.tw td:first-child{min-width:7.5em}
+@media (max-width:640px){
+.tw{border:0;background:transparent;overflow:visible;border-radius:0}
+.tw table,.tw tbody,.tw tr,.tw td{display:block;width:100%}
+.tw thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tw tr{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin:0 0 10px}
+.box .tw tr{background:var(--bg)}
+.tw td{border:0;border-bottom:1px dashed var(--line);padding:8px 0}
+.tw td:last-child{border-bottom:0}
+.tw td:first-child{min-width:0}
+.tw td[data-label="#"]{border-bottom:0;padding-bottom:0;font-weight:600;color:var(--blue)}
+.tw td[data-label="#"]::before{display:none}
+.tw td[data-label]:not([data-label=""]):not([data-label="#"])::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:2px}
+}
+</style>
+<link rel="stylesheet" href="../assets/fg-brand.css">
+</head>
+<body>
+<!--NAV--><!--evnav--><style id="ev-nav">/* ev-nav.css — Shared navigation bar across all pages */
+#evnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:1000;background:#1A1612;border-bottom:2px solid #FFB547;font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;max-width:100%}
+#evnav .ev-in{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;max-width:1180px;margin:0 auto;padding:6px max(16px, env(safe-area-inset-right,0px)) 6px max(16px, env(safe-area-inset-left,0px))}
+#evnav a{flex:none;display:flex;align-items:center;min-height:40px;color:#D8CDBE;text-decoration:none;font-size:14px;line-height:1.25;padding:8px 12px;border-radius:10px;white-space:nowrap;border:1px solid transparent;background:none}
+#evnav a.evb{font-family:Mitr,sans-serif;font-weight:500;color:#fff;padding-left:0;font-size:15px;gap:6px}
+#evnav a.evb b{color:#FFB547}
+#evnav .ev-gs{display:flex;flex-wrap:wrap;gap:6px}
+#evnav details{position:relative}
+#evnav summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #3A3128;color:#D8CDBE;font-size:14px;line-height:1.25;white-space:nowrap;user-select:none}
+#evnav summary::-webkit-details-marker{display:none}
+#evnav summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+#evnav details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+#evnav summary:hover,#evnav details[open]>summary{color:#fff;border-color:#FFB547}
+#evnav .cur>summary{background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600}
+#evnav a:focus-visible,#evnav summary:focus-visible{outline:3px solid #FFB547;outline-offset:2px}
+#evnav .ev-p{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;display:grid;gap:2px;padding:6px;background:#1E1A15;border:1px solid #FFB547;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.38);z-index:1001}
+#evnav .ev-g:last-child .ev-p{left:auto;right:0}
+#evnav .ev-p a{border-radius:8px;padding:10px 12px}
+#evnav .ev-p a:hover{background:#2E271F;color:#fff}
+#evnav .ev-p a[aria-current=page]{background:#FFB547;color:#1A1612;font-weight:600}
+#evnav .ev-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#evnav a.ev-tab{margin-left:auto;background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600;border-radius:999px;padding:8px 16px}
+#evnav a.ev-tab:hover{background:#FFC873;color:#1A1612}
+#evnav a.ev-tab[aria-current=page]{box-shadow:0 0 0 2px #1A1612,0 0 0 4px #FFB547}
+@media (max-width:640px){
+#evnav .ev-in{padding:6px 12px;gap:4px}
+#evnav .ev-gs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:4px;padding-bottom:4px}
+#evnav details{position:static;min-width:0}
+#evnav summary{justify-content:center;text-align:center;white-space:normal;border-radius:10px;font-size:12.5px;line-height:1.2;padding:6px 4px;min-height:44px;height:100%}
+#evnav summary::after{display:none}
+#evnav .ev-p,#evnav .ev-g:last-child .ev-p{top:auto;left:12px;right:12px;min-width:0;margin-top:6px}
+#evnav a.ev-tab{order:1;font-size:13px;min-height:40px;padding:6px 12px}
+#evnav .ev-gs{order:2}}
+body::before{background:#1A1612!important}
+</style>
+<style id="fg-logo">#evnav a.evb{gap:8px}#evnav a.evb img{display:block;height:auto;max-width:none}#evnav .evb-mk{width:24px}#evnav .evb-wm{width:96px}#evnav .evb-sub{font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;font-size:12px;font-weight:400;color:#9E9384;border-left:1px solid #3A322A;padding-left:8px}@media(max-width:520px){#evnav .evb-sub{display:none}}</style><nav id="evnav" aria-label="Main navigation"><div class="ev-in"><a class="evb" href="index.html#overview" aria-label="Flash Green · Solar Dealer Engine"><img class="evb-mk" src="../brand/flashgreen-mark-transparent.png" alt="" width="24" height="28"><img class="evb-wm" src="../brand/flashgreen-wordmark-light.png" alt="FLASH GREEN" width="96" height="20"><span class="evb-sub">Solar Dealer Engine</span></a><div class="ev-gs">
+<details class="ev-g"><summary>Overview</summary><div class="ev-p">
+<a href="index.html#overview">Home</a>
+<a href="plan-2027.html">2027 Market Capture Plan</a>
+<a href="ceo-checklist.html">CEO Checklist</a>
+<a href="deck.html">Shareholder Deck</a>
+<a href="plan.html">Full Plan (Board Pack)</a>
+<a href="brief.html">1-Page Brief</a>
+<a href="index.html#shareholder">Shareholders · 12 AI Modules</a>
+</div></details>
+<details class="ev-g"><summary>Plan &amp; Market</summary><div class="ev-p">
+<a href="market-survey.html">Solar Market Survey (3 Dec)</a>
+<a href="market-cost.html">Import Costs (Internal)</a>
+<a href="index.html#funnel">Customer + Dealer Funnel</a>
+<a href="index.html#calendar">13-Month Marketing Plan</a>
+<a href="index.html#youtube">YouTube Creators</a>
+<a href="index.html#agency">Thai Agencies</a>
+<a href="index.html#tiktok">20 TikTok KOLs</a>
+</div></details>
+<details class="ev-g"><summary>Dealer Network</summary><div class="ev-p">
+<a href="index.html#dealers">673 Target Dealers</a>
+<a href="calls.html">Dealer Call Scripts</a>
+<a href="index.html#playbook">Competitors &amp; Playbook</a>
+</div></details>
+<details class="ev-g"><summary>Business &amp; Finance</summary><div class="ev-p">
+<a href="index.html#bizplan">Business Plan + Calculator</a>
+<a href="plan.html#financials">3-Case Financial Model</a>
+<a href="plan.html#risks">Risks</a>
+<a href="plan.html#summary">Approval Request</a>
+</div></details>
+</div><a class="ev-tab" href="data-request.html">Company Data Request</a></div></nav>
+<script id="ev-navjs">(function(){var n=document.getElementById("evnav");if(!n)return;var ds=[].slice.call(n.querySelectorAll("details"));function shut(x){ds.forEach(function(d){if(d!==x)d.open=false})}ds.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)shut(d)})});document.addEventListener("click",function(e){if(!n.contains(e.target))shut(null)});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;ds.forEach(function(d){if(d.open){d.open=false;d.querySelector("summary").focus()}})});
+var page=location.pathname.split("/").pop()||"index.html";var isHub=false;
+function mark(){isHub=!!document.querySelector("section[data-view]");var h=location.hash.replace("#","");var key=isHub?("#"+(h||"overview")):(page.indexOf(".html")>0?page:"index.html");var cur=null;
+[].forEach.call(n.querySelectorAll(".ev-p a"),function(a){var href=a.getAttribute("href");var k=isHub?href:href.split("#")[0];var on=isHub?(href===key):(k===page&&(href.indexOf("#")<0));if(on){a.setAttribute("aria-current","page");cur=a}else a.removeAttribute("aria-current")});
+ds.forEach(function(d){d.classList.toggle("cur",!!cur&&d.contains(cur))});shut(null)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mark);else mark();window.addEventListener("hashchange",mark);n.addEventListener("click",function(e){if(e.target.closest(".ev-p a"))setTimeout(function(){shut(null)},0)})})();</script><!--/evnav--><header class="hero">
+<img class="bgimg" src="../hero/solar-hero-agency-team-meeting-day-16x9.jpg" alt="">
+
+<div class="hin">
+<span class="kick">📞 For Sales Team · Edition 30 Nov 2026</span>
+<h1>Outbound Call Scripts for <em>Solar Dealers</em></h1>
+<p>Designed to pair with the 673-dealer directory (Google Sheet, Dealers tab) · Edition 30 Nov 2026</p>
+<div class="stats">
+<div class="st"><b class="n">673</b><span>Leads in Sheet</span></div>
+<div class="st"><b class="n">106</b><span>Grade A</span></div>
+<div class="st"><b class="n">235</b><span>Grade B</span></div>
+<div class="st"><b class="n">332</b><span>Grade C</span></div>
+<div class="st"><b class="n">7</b><span>Inputs Needed Pre-Call</span></div>
+</div>
+</div>
+<div class="road" aria-hidden="true"></div>
+</header>
+<main class="wrap">
+<div class="legend"><blockquote>Placeholders in <code>[ ]</code> must be filled in by the company before dialing. Never quote unconfirmed figures or commercial terms.</blockquote><blockquote>Badge <span class="tag warn">[Confirm Before Saying]</span> = planned capability not yet live. Skip that sentence until officially confirmed by the company.</blockquote></div>
+<nav aria-label="On-page table of contents"><ul class="toc"><li><a href="#s0">0. 7 Company Inputs Required Before Dialing</a></li><li><a href="#s1">1. 30-Second Sheet Check Before Calling</a></li><li><a href="#s2">2. Core Call Script (All Grades)</a></li><li><a href="#s3">3. Installers vs. Retail Shops</a></li><li><a href="#s4">4. Gatekeeper / Non-Owner Answers</a></li><li><a href="#s5">5. No Answer / Voicemail</a></li><li><a href="#s6">6. Objection Handling (Top 10)</a></li><li><a href="#s7">7. Logging Outcomes in the Sheet</a></li><li><a href="#s8">8. Same-Day Follow-Up LINE Message</a></li><li><a href="#s9">9. Mandatory Calling Rules</a></li></ul></nav>
+<section class="sec" id="s0">
+<div class="sec-h"><h2>0. 7 Company Inputs Required Before Dialing</h2></div>
+<div class="tw"><table class="mid"><thead><tr><th scope="col">#</th><th scope="col">Item</th><th scope="col">Script Variable</th></tr></thead><tbody><tr><td data-label="#">1</td><td data-label="Item">Brand name / company name / caller name</td><td data-label="Script Variable"><code>[Brand]</code> <code>[Company]</code> <code>[Name]</code></td></tr><tr><td data-label="#">2</td><td data-label="Item">Whether panels hold a valid TISI license (most critical—do NOT start calling without this)</td><td data-label="Script Variable"><code>[TISI License No. …]</code></td></tr><tr><td data-label="#">3</td><td data-label="Item">Panel &amp; inverter warranty period and who handles claims</td><td data-label="Script Variable"><code>[Years]</code></td></tr><tr><td data-label="#">4</td><td data-label="Item">Minimum order quantity (MOQ), warehouse location, delivery lead time</td><td data-label="Script Variable"><code>[MOQ]</code> <code>[Warehouse]</code> <code>[Delivery Days]</code></td></tr><tr><td data-label="#">5</td><td data-label="Item">Dealer pricing / dealer tiers (if applicable)</td><td data-label="Script Variable"><code>[Tier]</code></td></tr><tr><td data-label="#">6</td><td data-label="Item">Whether customer lead routing to dealers is live yet</td><td data-label="Script Variable">Yes / Not yet</td></tr><tr><td data-label="#">7</td><td data-label="Item">Catalog delivery channel (LINE OA / email) + link</td><td data-label="Script Variable"><code>[LINE]</code></td></tr></tbody></table></div>
+</section>
+<section class="sec" id="s1">
+<div class="sec-h"><h2>1. 30-Second Sheet Check Before Calling</h2></div>
+<p>Scan just 5 columns: <strong>grade · business_type · area · review_count/rating · website_or_fb</strong><br>Then pick your script version from the table below (counts reflect the actual 673-row sheet):</p>
+<div class="tw"><table class="wide"><thead><tr><th scope="col">Grade</th><th scope="col">Sheet Breakdown (<code>business_type</code>)</th><th scope="col">Script Version</th><th scope="col">Call Objective</th></tr></thead><tbody><tr><td data-label="Grade">A (70+) · 106 leads</td><td data-label="Sheet Breakdown (business_type)">installer 58 · solar company 38 · shop 10</td><td data-label="Script Version"><strong>A · Partner-Level Pitch</strong></td><td data-label="Call Objective">Book a 20-minute meeting or on-site visit</td></tr><tr><td data-label="Grade">B (50–69) · 235 leads</td><td data-label="Sheet Breakdown (business_type)">installer 69 · solar company 66 · shop 73 · other 27</td><td data-label="Script Version"><strong>B · Lead with Stock &amp; Warranty</strong></td><td data-label="Call Objective">Permission to send catalog + set callback date</td></tr><tr><td data-label="Grade">C (&lt;50) · 332 leads</td><td data-label="Sheet Breakdown (business_type)">shop 132 · solar company 80 · installer 73 · other 47</td><td data-label="Script Version"><strong>C · Quick Qualification First</strong></td><td data-label="Call Objective">Confirm fit in under 2 minutes</td></tr><tr><td data-label="Grade">C with negative <code>penalty_national</code></td><td data-label="Sheet Breakdown (business_type)">National chain / major brand</td><td data-label="Script Version"><strong>Do not pitch dealer sign-up</strong></td><td data-label="Call Objective">Ask only who handles procurement and log it</td></tr></tbody></table></div>
+<p>Dial order: Start with Grade A sorted highest score first, grouped by <code>area</code> so you can speak fluently about delivery lead times in that region.</p>
+<p>Check 1 recent installation photo on their website or Facebook page as a natural icebreaker ("I saw the rooftop job you completed in … last month").</p>
+</section>
+<section class="sec" id="s2">
+<div class="sec-h"><h2>2. Core Call Script (All Grades Share One Structure)</h2></div>
+<div class="stack">
+<div class="box"><div class="bh"><h3>① Opening · 15 Seconds</h3><button type="button" class="cp" data-copy="v1" aria-label="Copy script text">Copy</button></div><div id="v1"><div class="line"><span class="who">Caller</span><p class="say">Hello, I'm <code>[Name]</code> from <code>[Company]</code>—we import and distribute <code>[Brand]</code> solar panels.</p></div><div class="line"><span class="who">Caller</span><p class="say">I found your shop's number on Google Maps. Do you have 2 minutes?</p></div></div>
+<ul><li>If "Yes" → proceed to ②</li><li>If "Busy" → "No problem at all—when is a better time to call back, this afternoon or tomorrow morning?" → log callback time and hang up</li><li>If the person answering is not the owner → jump to Section 4 (Gatekeeper script)</li></ul>
+</div>
+<div class="box"><div class="bh"><h3>② Discover Before Pitching · 3 Questions</h3><button type="button" class="cp" data-copy="v2" aria-label="Copy script text">Copy</button></div><div id="v2"><div class="line"><span class="who">Caller</span><ol class="qs" style="margin:0;padding-left:20px"><li><span class="say">"Are you currently installing rooftop solar? Roughly how many jobs a month?"</span></li><li><span class="say">"Which panel and inverter brands are you using right now, and who do you source from?"</span></li><li><span class="say">"What's your biggest headache right now—stockouts, slow warranty claims, price undercutting, or finding new customers?"</span></li></ol></div></div>
+<blockquote class="tip">Listen fully to Question 3, then deliver <strong>only ONE response card</strong> in ③ that matches their pain point. Never rattle off every card.</blockquote></div>
+<div class="box"><div class="bh"><h3>③ Pain-Point Response Cards (Pick 1)</h3></div>
+<div class="tw"><table class="mid"><thead><tr><th scope="col">If They Say</th><th scope="col">You Respond</th></tr></thead><tbody><tr><td data-label="If They Say"><strong>Stockouts / long waits</strong></td><td data-label="You Respond"><span class="say">"We hold ready inventory at our <code>[Warehouse]</code> warehouse and deliver to <code>[area]</code> within <code>[Delivery Days]</code> days, with an MOQ of <code>[MOQ]</code>."</span></td></tr><tr><td data-label="If They Say"><strong>Slow claims / warranty burden</strong></td><td data-label="You Respond"><span class="say">"Our panels carry a <code>[Years]</code>-year warranty claimed directly through us—installers don't have to shoulder it alone."</span> · If they withdrew from the subsidy program over guarantee liability, follow up: <span class="say">"If a partner helped shoulder that warranty obligation, would you reconsider taking subsidy jobs?"</span></td></tr><tr><td data-label="If They Say"><strong>Price undercutting</strong></td><td data-label="You Respond"><span class="say">"We maintain a standard dealer price list and manage territory discipline so nearby dealers aren't undercutting each other."</span> <span class="tag warn">[Confirm Before Saying]</span></td></tr><tr><td data-label="If They Say"><strong>Hard to find new customers</strong></td><td data-label="You Respond"><span class="say">"Homeowners who inquire with our brand in <code>[area]</code> are routed to the nearest authorized dealer within 24 hours."</span> <span class="tag warn">[Confirm Before Saying]</span></td></tr><tr><td data-label="If They Say"><strong>Crew too busy to quote fast</strong></td><td data-label="You Respond"><span class="say">"We provide a system-sizing calculator and co-branded quotation templates with your shop's logo so you can close faster."</span> <span class="tag warn">[Confirm Before Saying]</span></td></tr><tr><td data-label="If They Say"><strong>No issues right now</strong></td><td data-label="You Respond"><span class="say">"That's great to hear. Let us be your backup supplier—so if your primary brand ever runs out of stock, you have an immediate option ready."</span></td></tr></tbody></table></div>
+</div>
+<div class="box"><div class="bh"><h3>④ Ask for the Next Step (Ask for 1 Thing Only)</h3></div><div class="cards">
+<div class="box" style="background:var(--surface-2)"><div class="bh"><h3>Grade A:</h3><button type="button" class="cp" data-copy="v3" aria-label="Copy script text">Copy</button></div><p id="v3"><span class="say">"Could we schedule 20 minutes—either at your shop or on a quick video call? Would <code>[Day]</code> or <code>[Day]</code> work better?"</span></p></div>
+<div class="box" style="background:var(--surface-2)"><div class="bh"><h3>Grade B:</h3><button type="button" class="cp" data-copy="v4" aria-label="Copy script text">Copy</button></div><p id="v4"><span class="say">"May I send our catalog and dealer terms via LINE, and follow up with a quick call on <code>[Day]</code> once you've had a chance to look?"</span></p></div>
+<div class="box" style="background:var(--surface-2)"><div class="bh"><h3>Grade C:</h3><button type="button" class="cp" data-copy="v5" aria-label="Copy script text">Copy</button></div><p id="v5">If they answered in ② that they don't do solar → <span class="say">"Thank you—if you ever start taking solar jobs, feel free to message us on <code>[LINE]</code>."</span> Then end the call.</p></div>
+</div></div>
+<div class="box"><div class="bh"><h3>⑤ Closing · 10 Seconds</h3><button type="button" class="cp" data-copy="v6" aria-label="Copy script text">Copy</button></div><div id="v6"><div class="line"><span class="who">Caller</span><p class="say">Thank you very much. I'll send the LINE message later today—it's <code>[Name]</code> from <code>[Brand]</code>.</p></div></div>
+<p>Then <strong>log the outcome in the sheet immediately</strong> (Section 7).</p>
+</div>
+</div>
+</section>
+<section class="sec" id="s3">
+<div class="sec-h"><h2>3. Installers vs. Retail Electrical Shops</h2></div>
+<div class="tw"><table class="mid"><thead><tr><th scope="col"></th><th scope="col">Installers / Solar EPCs</th><th scope="col">Hardware / Electrical Shops</th></tr></thead><tbody><tr><td data-label="">Opening Question ②.1</td><td data-label="Installers / Solar EPCs"><span class="say">"Roughly how many jobs do you install per month?"</span></td><td data-label="Hardware / Electrical Shops"><span class="say">"Do customers ask for solar panels often?"</span></td></tr><tr><td data-label="">What They Care About</td><td data-label="Installers / Solar EPCs">Fast delivery · Hassle-free warranty claims · New customer leads</td><td data-label="Hardware / Electrical Shops">Per-unit margin · Low stock commitment · Having installers to refer</td></tr><tr><td data-label="">Next Step</td><td data-label="Installers / Solar EPCs">Book meeting / send dealer commercial terms</td><td data-label="Hardware / Electrical Shops">Send catalog + ask if they have a partner installer</td></tr></tbody></table></div>
+</section>
+<section class="sec" id="s4">
+<div class="sec-h"><h2>4. Gatekeeper / Non-Owner Answers</h2></div>
+<div class="box"><div class="bh"><span class="tag">Script</span><button type="button" class="cp" data-copy="v7" aria-label="Copy script text">Copy</button></div><div id="v7"><div class="line"><span class="who">Caller</span><p class="say">"May I speak with the person in charge of solar panel procurement? I'm calling regarding authorized dealership opportunities."</p></div></div></div>
+<ul><li>If unavailable → <span class="say">"When are they usually in, and what is the owner's name?"</span> (Log name + best time)</li><li>If asked to leave a message → leave caller name + brand + <span class="say">"authorized dealer recruitment in <code>[area]</code>"</span> + ask for the shop's LINE ID</li><li>Never pitch full commercial terms to a gatekeeper—save them for the decision-maker.</li></ul>
+</section>
+<section class="sec" id="s5">
+<div class="sec-h"><h2>5. No Answer / Voicemail</h2></div>
+<p><strong>Voicemail Script (under 20 seconds)</strong></p>
+<div class="box"><div class="bh"><span class="tag">Script</span><button type="button" class="cp" data-copy="v8" aria-label="Copy script text">Copy</button></div><div id="v8"><div class="line"><span class="who">Caller</span><p class="say">Hello, this is <code>[Name]</code> from <code>[Brand]</code>, a solar panel importer. I'm calling about authorized dealer opportunities in <code>[area]</code>. I'll send details via LINE at <code>[LINE]</code>. Thank you.</p></div></div></div>
+<p><strong>Retry Policy:</strong> Maximum 3 attempts spaced 2 business days apart, rotating time slots (morning → afternoon → late afternoon). After 3 unanswered calls, log <code>NO_ANSWER_3</code> and stop.</p>
+</section>
+<section class="sec" id="s6">
+<div class="sec-h"><h2>6. Objection Handling (Top 10 Common Pushbacks)</h2></div>
+<div class="tw"><table class="wide"><thead><tr><th scope="col">#</th><th scope="col">They Say</th><th scope="col">You Respond</th></tr></thead><tbody><tr><td data-label="#">1</td><td data-label="They Say">"We already have a go-to brand."</td><td data-label="You Respond"><span class="say">"We're not asking you to drop your current supplier—just keep us as your second option whenever stock runs tight or prices move."</span></td></tr><tr><td data-label="#">2</td><td data-label="They Say">"Just send me the info first."</td><td data-label="You Respond"><span class="say">"Happy to—I'll send it on LINE now. Can I call you back for 5 minutes on <code>[Day]</code> once you've reviewed it?"</span> (Always lock a callback day)</td></tr><tr><td data-label="#">3</td><td data-label="They Say">"What's your price?"</td><td data-label="You Respond"><span class="say">"Dealer pricing depends on tier and volume—I'll send the rate card on LINE. Roughly how many panels do you order per batch?"</span> (Never quote verbally without the official rate card)</td></tr><tr><td data-label="#">4</td><td data-label="They Say">"Chinese panels are all the same."</td><td data-label="You Respond"><span class="say">"The panels themselves may look similar—what sets us apart is after-sales support, fast local delivery, direct claims with us, and TISI license <code>[License No.]</code>."</span></td></tr><tr><td data-label="#">5</td><td data-label="They Say">"No capital to hold stock."</td><td data-label="You Respond"><span class="say">"Our MOQ is <code>[MOQ]</code>, or you can order per project with delivery in <code>[Delivery Days]</code> days."</span></td></tr><tr><td data-label="#">6</td><td data-label="They Say">"Claims are a hassle; I don't want warranty liability."</td><td data-label="You Respond"><span class="say">"Panels carry a <code>[Years]</code>-year warranty claimed directly with us."</span> (Never promise to underwrite government-program guarantees unless the company has approved it)</td></tr><tr><td data-label="#">7</td><td data-label="They Say">"Never heard of your brand."</td><td data-label="You Respond"><span class="say">"We're newly launching in Thailand, which is why we're looking for proven installers like your shop. Let me send our TISI certificate and test reports first."</span></td></tr><tr><td data-label="#">8</td><td data-label="They Say">"Business is slow right now."</td><td data-label="You Respond"><span class="say">"Even better timing—let's get terms set up now so the moment jobs pick up, you can order right away."</span></td></tr><tr><td data-label="#">9</td><td data-label="They Say">"Too busy to talk."</td><td data-label="You Respond"><span class="say">"Understood—when would be a convenient 5-minute window?"</span> (Log the time; do not keep pitching)</td></tr><tr><td data-label="#">10</td><td data-label="They Say">"Not interested / don't call again."</td><td data-label="You Respond"><span class="say">"Understood, sorry to disturb you."</span> → Log <code>DNC</code> and <strong>never call again</strong>.</td></tr></tbody></table></div>
+</section>
+<section class="sec" id="s7">
+<div class="sec-h"><h2>7. Logging Outcomes in the Sheet <small>(Yellow columns S–W next to phone in the Dealers tab · call_result and pain are dropdowns · double-click date cells for calendar picker)</small></h2></div>
+<div class="tw"><table><thead><tr><th scope="col">Column</th><th scope="col">What to Enter</th></tr></thead><tbody><tr><td data-label="Column"><code>call_date</code></td><td data-label="What to Enter">Date of call</td></tr><tr><td data-label="Column"><code>call_result</code></td><td data-label="What to Enter"><code>MEETING</code> meeting booked · <code>SEND_INFO</code> requested info + callback date · <code>CALLBACK</code> call back later · <code>NOT_FIT</code> does not do solar · <code>NO_ANSWER_1/2/3</code> · <code>DNC</code> do not contact</td></tr><tr><td data-label="Column"><code>pain</code></td><td data-label="What to Enter">Pain point shared in ②.3 (stockout / warranty / price / leads / none)</td></tr><tr><td data-label="Column"><code>current_brand</code></td><td data-label="What to Enter">Current brand(s) used</td></tr><tr><td data-label="Column"><code>next_step_date</code></td><td data-label="What to Enter">Scheduled follow-up date</td></tr></tbody></table></div>
+<p><strong>Daily Target per Rep:</strong> 40 dials · ~12 conversations · 3–5 <code>MEETING</code> or <code>SEND_INFO</code> outcomes (initial benchmark—recalibrate after Week 1).</p>
+</section>
+<section class="sec" id="s8">
+<div class="sec-h"><h2>8. Same-Day Follow-Up LINE Message</h2></div>
+<div class="box"><div class="bh"><span class="tag">LINE Message</span><button type="button" class="cp" data-copy="t9" aria-label="Copy script text">Copy</button></div><pre class="script" id="t9">Hello Khun [Customer Name], this is [Name] from [Brand]—we spoke earlier at [Time].
+
+Here are the dealer details we discussed:
+1) Panel + Inverter Catalog: [Link]
+2) TISI License No.: [License No.]
+3) [Years]-year warranty · direct claims with our team
+4) MOQ [MOQ] · ships from [Warehouse] to [area] within [Delivery Days] days
+
+Based on what you shared regarding [pain], I'll follow up with a quick 5-minute call on [Day] at [Time].
+Feel free to let me know if another time works better.</pre></div>
+</section>
+<section class="sec" id="s9">
+<div class="sec-h"><h2>9. Mandatory Calling Rules</h2></div>
+<ul><li>Call only <strong>Monday–Saturday, 09:00–18:00</strong>.</li><li>Numbers in the sheet are business lines sourced from Google Maps storefronts. If you reach a personal line, ask: "Is it alright to contact you on this number regarding business?" If not, log <code>DNC</code>.</li><li>Anyone marked <code>DNC</code> must never be called or messaged on LINE again.</li><li>Never quote figures, prices, warranty terms, or services not confirmed in Section 0.</li><li>Never disparage competitors—focus solely on how we differentiate.</li></ul>
+</section>
+<div class="note">Every <code>[ ]</code> placeholder must be confirmed by the company before dialing · Full dealer directory is in the <a href="https://docs.google.com/spreadsheets/d/1-m5dvA6dCtY_Tz3vXRdnkHvPlgvylCq_NZ9Lgdv-G10/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Google Sheet</a> and the <a href="index.html#dealers">673 Target Dealers</a> tab on the main hub.</div>
+</main>
+<script>
+(function(){
+  function norm(s){return s.replace(/^\s*["“”]|["“”]\s*$/g,'').trim();}
+  function textFor(el){
+    if(el.tagName==='PRE') return el.textContent;
+    var says=el.querySelectorAll('.say');
+    if(says.length){var a=[];says.forEach(function(s){
+      if(s.parentElement.closest('.say')) return;
+      a.push(norm(s.textContent));});return a.join('\n');}
+    return norm(el.textContent);
+  }
+  function pick(el){
+    var sel=window.getSelection(), r=document.createRange();
+    r.selectNodeContents(el); sel.removeAllRanges(); sel.addRange(r);
+  }
+  var timers=new WeakMap();
+  function flash(btn,state,label){
+    var old=btn.dataset.label||(btn.dataset.label=btn.textContent);
+    btn.textContent=label; btn.dataset.state=state;
+    clearTimeout(timers.get(btn));
+    timers.set(btn,setTimeout(function(){btn.textContent=old;delete btn.dataset.state;},2400));
+  }
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('[data-copy]'); if(!btn) return;
+    var el=document.getElementById(btn.getAttribute('data-copy')); if(!el) return;
+    var txt=textFor(el);
+    var p; try{ p=navigator.clipboard.writeText(txt); }catch(err){ p=Promise.reject(err); }
+    p.then(function(){ flash(btn,'ok','Copied ✓'); },
+           function(){ pick(el); flash(btn,'sel','Text selected — press Copy'); });
+  });
+})();
+</script>
+<script src="../assets/lang-switch.js" defer></script>
+</body>
+</html>

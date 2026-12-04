@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>光伏经销商外呼话术脚本 · Solar Dealer Engine</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ev-base.css — 单页版式（AI Dealer Engine 关联公司标准样式） */
+:root{--bg:#F6F2EC;--surface:#FFFFFF;--surface-2:#EEE7DD;--ink:#1A1612;--muted:#5E5348;--line:#E0D6C8;--blue:#0F766E;--lime:#8F4500;--limebg:#FFEFD6;--asph:#1E1914;--warn:#B42318;--warnbg:#FDECEA;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1A1612;--surface:#1E1A15;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#FFB547;--limebg:#33230F;--asph:#0E0B08;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A1612;--surface:#1E1A15;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#FFB547;--limebg:#33230F;--asph:#0E0B08;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}
+*{box-sizing:border-box}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:16px;line-height:1.7}
+h1,h2,h3{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-weight:600;line-height:1.35;margin:0;text-wrap:balance}
+a{color:var(--blue);overflow-wrap:anywhere}
+.hero{position:relative;overflow:hidden;background:var(--asph);color:#fff}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,11,8,.92) 0%,rgba(14,11,8,.55) 60%,rgba(14,11,8,.2) 100%)}
+.road{position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#FFB547 0 48px,transparent 48px 84px);z-index:2;opacity:.9}
+.hin{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:56px max(16px, env(safe-area-inset-right,0px)) 64px max(16px, env(safe-area-inset-left,0px))}
+.kick{display:inline-flex;gap:8px;align-items:center;font-size:13px;letter-spacing:.04em;color:#FFB547;border:1px solid rgba(255,181,71,.5);border-radius:999px;padding:4px 12px}
+.hero h1{font-size:clamp(30px,6.4vw,58px);margin:18px 0 12px;max-width:18ch}
+.hero h1 em{font-style:normal;color:#FFB547}
+.hero p{max-width:56ch;color:#E8DFD2;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:28px;max-width:760px}
+.st{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px}
+.st b{display:block;font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-size:28px;font-weight:600;color:#fff;line-height:1.15}
+.st span{font-size:13px;color:#D6C9B6}
+.wrap{max-width:1180px;margin:0 auto;padding:36px max(16px, env(safe-area-inset-right,0px)) 56px max(16px, env(safe-area-inset-left,0px))}
+.wrap>*{min-width:0}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:36px 0 16px}
+.sec-h h2{font-size:clamp(22px,4vw,30px)}
+.sec-h p{margin:0;color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.card,.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card h3,.box h3{font-size:18px;margin-bottom:8px}
+.card h3{color:var(--blue)}
+.box ol,.box ul{margin:0;padding-left:20px;color:var(--muted)}
+.box li{margin:4px 0}
+.tag{display:inline-block;font-size:12px;color:var(--lime);background:var(--limebg);border-radius:999px;padding:3px 10px}
+.tag.warn{color:var(--warn);background:var(--warnbg)}
+.note{margin-top:28px;padding:14px 16px;border-left:4px solid var(--lime);background:var(--surface);border-radius:14px;font-size:14px;color:var(--muted)}
+.tw{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+thead th{font-size:13px;font-weight:600;color:var(--muted);background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.n{font-variant-numeric:tabular-nums}
+code{font-family:inherit;background:var(--surface-2);border-radius:6px;padding:0 6px}
+blockquote{margin:12px 0;padding:10px 14px;border-left:4px solid var(--blue);background:var(--surface);border-radius:10px;color:var(--muted)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* calls.html — 页面专属样式（仅使用 ev-base 变量） */
+.hero .lab{position:absolute;right:max(16px, env(safe-area-inset-right,0px));bottom:16px;z-index:3;font-size:12px;color:#E8DFD2;background:var(--asph);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.toc li{min-width:0}
+.toc a{display:inline-block;padding:6px 14px;min-height:36px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;font-size:14px;line-height:1.5;text-decoration:none}
+.toc a:hover{border-color:var(--blue);color:var(--blue)}
+.sec{scroll-margin-top:72px}
+.sec>p{margin:12px 0}
+.legend{display:grid;gap:10px;margin:0 0 4px}
+.legend blockquote{margin:0}
+.stack{display:grid;gap:14px;margin:14px 0}
+.stack>*{min-width:0}
+.bh{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.bh h3{margin:0;min-width:0}
+.box>p{margin:10px 0}
+.box p:last-child{margin-bottom:0}
+.line{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;margin:6px 0}
+.who{font-weight:700;font-size:14px;color:var(--blue);white-space:nowrap}
+.say{margin:0;overflow-wrap:anywhere}
+.box .say{color:var(--ink)}
+.box ol.qs,.box ul.qs{color:var(--ink)}
+.tip{border-left-color:var(--lime)}
+.cp{font:inherit;font-size:14px;line-height:1.4;cursor:pointer;background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 16px;min-height:40px}
+.cp:hover{border-color:var(--blue);color:var(--blue)}
+.cp[data-state="ok"]{color:var(--lime);background:var(--limebg);border-color:var(--lime)}
+.cp[data-state="sel"]{color:var(--warn);background:var(--warnbg);border-color:var(--warn)}
+.script{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-family:inherit;font-size:15px;line-height:1.7;background:var(--surface-2);color:var(--ink);border-radius:10px;padding:14px}
+.sec-h h2 small{display:block;margin-top:4px;font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-size:14px;font-weight:400;line-height:1.5;color:var(--muted)}
+td .say,td .tag{overflow-wrap:anywhere}
+.tw td:first-child{min-width:7.5em}
+@media (max-width:640px){
+.tw{border:0;background:transparent;overflow:visible;border-radius:0}
+.tw table,.tw tbody,.tw tr,.tw td{display:block;width:100%}
+.tw thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tw tr{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin:0 0 10px}
+.box .tw tr{background:var(--bg)}
+.tw td{border:0;border-bottom:1px dashed var(--line);padding:8px 0}
+.tw td:last-child{border-bottom:0}
+.tw td:first-child{min-width:0}
+.tw td[data-label="#"]{border-bottom:0;padding-bottom:0;font-weight:600;color:var(--blue)}
+.tw td[data-label="#"]::before{display:none}
+.tw td[data-label]:not([data-label=""]):not([data-label="#"])::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:2px}
+}
+</style>
+<!--NAV--><!--evnav--><style id="ev-nav">/* ev-nav.css — 分组导航菜单（全站通用） */
+#evnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:1000;background:#1A1612;border-bottom:2px solid #FFB547;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;max-width:100%}
+#evnav .ev-in{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;max-width:1180px;margin:0 auto;padding:6px max(16px, env(safe-area-inset-right,0px)) 6px max(16px, env(safe-area-inset-left,0px))}
+#evnav a{flex:none;display:flex;align-items:center;min-height:40px;color:#D8CDBE;text-decoration:none;font-size:14px;line-height:1.25;padding:8px 12px;border-radius:10px;white-space:nowrap;border:1px solid transparent;background:none}
+#evnav a.evb{font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-weight:600;color:#fff;padding-left:0;font-size:15px;gap:6px}
+#evnav a.evb b{color:#FFB547}
+#evnav .ev-gs{display:flex;flex-wrap:wrap;gap:6px}
+#evnav details{position:relative}
+#evnav summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #3A3128;color:#D8CDBE;font-size:14px;line-height:1.25;white-space:nowrap;user-select:none}
+#evnav summary::-webkit-details-marker{display:none}
+#evnav summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+#evnav details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+#evnav summary:hover,#evnav details[open]>summary{color:#fff;border-color:#FFB547}
+#evnav .cur>summary{background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600}
+#evnav a:focus-visible,#evnav summary:focus-visible{outline:3px solid #FFB547;outline-offset:2px}
+#evnav .ev-p{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;display:grid;gap:2px;padding:6px;background:#1E1A15;border:1px solid #FFB547;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.38);z-index:1001}
+#evnav .ev-g:last-child .ev-p{left:auto;right:0}
+#evnav .ev-p a{border-radius:8px;padding:10px 12px}
+#evnav .ev-p a:hover{background:#2E271F;color:#fff}
+#evnav .ev-p a[aria-current=page]{background:#FFB547;color:#1A1612;font-weight:600}
+#evnav .ev-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#evnav a.ev-tab{margin-left:auto;background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600;border-radius:999px;padding:8px 16px}
+#evnav a.ev-tab:hover{background:#FFC873;color:#1A1612}
+#evnav a.ev-tab[aria-current=page]{box-shadow:0 0 0 2px #1A1612,0 0 0 4px #FFB547}
+@media (max-width:640px){
+#evnav .ev-in{padding:6px 12px;gap:4px}
+#evnav .ev-gs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:4px;padding-bottom:4px}
+#evnav details{position:static;min-width:0}
+#evnav summary{justify-content:center;text-align:center;white-space:normal;border-radius:10px;font-size:12.5px;line-height:1.2;padding:6px 4px;min-height:44px;height:100%}
+#evnav summary::after{display:none}
+#evnav .ev-p,#evnav .ev-g:last-child .ev-p{top:auto;left:12px;right:12px;min-width:0;margin-top:6px}
+#evnav a.ev-tab{order:1;font-size:13px;min-height:40px;padding:6px 12px}
+#evnav .ev-gs{order:2}}
+body::before{background:#1A1612!important}
+</style>
+<style id="fg-logo">#evnav a.evb{gap:8px}#evnav a.evb img{display:block;height:auto;max-width:none}#evnav .evb-mk{width:24px}#evnav .evb-wm{width:96px}#evnav .evb-sub{font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-size:12px;font-weight:400;color:#9E9384;border-left:1px solid #3A322A;padding-left:8px}@media(max-width:520px){#evnav .evb-sub{display:none}}</style>
+<link rel="stylesheet" href="../assets/fg-brand.css">
+</head>
+<body>
+<nav id="evnav" aria-label="主导航"><div class="ev-in"><a class="evb" href="index.html#overview" aria-label="Flash Green · Solar Dealer Engine"><img class="evb-mk" src="../brand/flashgreen-mark-transparent.png" alt="" width="24" height="28"><img class="evb-wm" src="../brand/flashgreen-wordmark-light.png" alt="FLASH GREEN" width="96" height="20"><span class="evb-sub">Solar Dealer Engine</span></a><div class="ev-gs">
+<details class="ev-g"><summary>总览</summary><div class="ev-p">
+<a href="index.html#overview">首页</a>
+<a href="plan-2027.html">2027 市场争夺计划</a>
+<a href="ceo-checklist.html">CEO 审阅清单</a>
+<a href="deck.html">股东汇报演示文稿</a>
+<a href="plan.html">完整计划书（董事会版）</a>
+<a href="brief.html">一页营销简报</a>
+<a href="index.html#shareholder">股东视角 · AI 12 大模块</a>
+</div></details>
+<details class="ev-g"><summary>规划与市场</summary><div class="ev-p">
+<a href="market-survey.html">12月3日光伏市场调研</a>
+<a href="market-cost.html">进口成本分析（内部）</a>
+<a href="index.html#funnel">客户 + 经销商漏斗</a>
+<a href="index.html#calendar">13 个月营销日历</a>
+<a href="index.html#youtube">YouTube 达人矩阵</a>
+<a href="index.html#agency">泰国本土代理商</a>
+<a href="index.html#tiktok">TikTok 20 位 KOL</a>
+</div></details>
+<details class="ev-g"><summary>渠道网络</summary><div class="ev-p">
+<a href="index.html#dealers">673 家目标经销商</a>
+<a href="calls.html">经销商外呼话术</a>
+<a href="index.html#playbook">竞品分析与打法手册</a>
+</div></details>
+<details class="ev-g"><summary>商业与财务</summary><div class="ev-p">
+<a href="index.html#bizplan">商业计划 + 测算器</a>
+<a href="plan.html#financials">三情景财务预测</a>
+<a href="plan.html#risks">风险评估</a>
+<a href="plan.html#summary">审批申请</a>
+</div></details>
+</div><a class="ev-tab" href="data-request.html">向公司收集数据</a></div></nav>
+<script id="ev-navjs">(function(){var n=document.getElementById("evnav");if(!n)return;var ds=[].slice.call(n.querySelectorAll("details"));function shut(x){ds.forEach(function(d){if(d!==x)d.open=false})}ds.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)shut(d)})});document.addEventListener("click",function(e){if(!n.contains(e.target))shut(null)});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;ds.forEach(function(d){if(d.open){d.open=false;d.querySelector("summary").focus()}})});
+var page=location.pathname.split("/").pop()||"index.html";var isHub=false;
+function mark(){isHub=!!document.querySelector("section[data-view]");var h=location.hash.replace("#","");var key=isHub?("#"+(h||"overview")):(page.indexOf(".html")>0?page:"index.html");var cur=null;
+[].forEach.call(n.querySelectorAll(".ev-p a"),function(a){var href=a.getAttribute("href");var k=isHub?href:href.split("#")[0];var on=isHub?(href===key):(k===page&&(href.indexOf("#")<0));if(on){a.setAttribute("aria-current","page");cur=a}else a.removeAttribute("aria-current")});
+ds.forEach(function(d){d.classList.toggle("cur",!!cur&&d.contains(cur))});shut(null)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mark);else mark();window.addEventListener("hashchange",mark);n.addEventListener("click",function(e){if(e.target.closest(".ev-p a"))setTimeout(function(){shut(null)},0)})})();</script><!--/evnav-->
+<header class="hero">
+<img class="bgimg" src="../hero/solar-hero-agency-team-meeting-day-16x9.jpg" alt="">
+
+<div class="hin">
+<span class="kick">📞 销售团队专用 · 2026年11月30日版</span>
+<h1><em>光伏经销商</em>招商外呼话术脚本</h1>
+<p>配合 673 家目标客户名单使用（Google Sheet · Dealers 标签页） · 2026年11月30日版</p>
+<div class="stats">
+<div class="st"><b class="n">673</b><span>表中客户总数</span></div>
+<div class="st"><b class="n">106</b><span>A 级核心</span></div>
+<div class="st"><b class="n">235</b><span>B 级重点</span></div>
+<div class="st"><b class="n">332</b><span>C 级待筛</span></div>
+<div class="st"><b class="n">7</b><span>外呼前必答项</span></div>
+</div>
+</div>
+<div class="road" aria-hidden="true"></div>
+</header>
+<main class="wrap">
+<div class="legend"><blockquote>方括号 <code>[ ]</code> 内为开打前必须由公司确认填实的字段，严禁口头承诺未经核准的价格或商务条款。</blockquote><blockquote>标注 <span class="tag warn">[发言前须确认]</span> 代表尚在规划中、未正式上线的配套政策；若公司尚未落地，外呼时请直接跳过该句。</blockquote></div>
+<nav aria-label="本页目录"><ul class="toc"><li><a href="#s0">0. 外呼前须确认的 7 项公司信息</a></li><li><a href="#s1">1. 拨号前 30 秒速览表格</a></li><li><a href="#s2">2. 标准主话术（全级别通用骨架）</a></li><li><a href="#s3">3. “安装商”与“建材/电气门店”话术差异</a></li><li><a href="#s4">4. 接听人非老板本人</a></li><li><a href="#s5">5. 无人接听 / 语音留言</a></li><li><a href="#s6">6. 高频异议应对（10 大场景）</a></li><li><a href="#s7">7. 挂断后即时录入表格</a></li><li><a href="#s8">8. 挂断后当日发送 LINE 跟进模板</a></li><li><a href="#s9">9. 外呼合规纪律</a></li></ul></nav>
+<section class="sec" id="s0">
+<div class="sec-h"><h2>0. 外呼前须确认的 7 项公司信息</h2></div>
+<div class="tw"><table class="mid"><thead><tr><th scope="col">#</th><th scope="col">确认事项</th><th scope="col">话术占位符</th></tr></thead><tbody><tr><td data-label="#">1</td><td data-label="确认事项">品牌名 / 公司全称 / 外呼专员姓名</td><td data-label="话术占位符"><code>[品牌]</code> <code>[公司]</code> <code>[姓名]</code></td></tr><tr><td data-label="#">2</td><td data-label="确认事项">光伏组件是否已获泰国工业标准 TISI 认证（最关键前提，若尚未获证，严禁启动外呼）</td><td data-label="话术占位符"><code>[TISI 证书号 …]</code></td></tr><tr><td data-label="#">3</td><td data-label="确认事项">组件与逆变器质保年限及售后理赔主体</td><td data-label="话术占位符"><code>[年限]</code></td></tr><tr><td data-label="#">4</td><td data-label="确认事项">最小起订量（MOQ）、现货仓库位置与配送时效</td><td data-label="话术占位符"><code>[起订量]</code> <code>[仓库]</code> <code>[配送天数]</code></td></tr><tr><td data-label="#">5</td><td data-label="确认事项">经销商拿货价与分级政策（如有）</td><td data-label="话术占位符"><code>[经销级别]</code></td></tr><tr><td data-label="#">6</td><td data-label="确认事项">是否已正式启动向经销商派发终端线索（Lead）</td><td data-label="话术占位符">是 / 尚未</td></tr><tr><td data-label="#">7</td><td data-label="确认事项">产品目录发送渠道（LINE OA / 邮箱）及链接</td><td data-label="话术占位符"><code>[LINE]</code></td></tr></tbody></table></div>
+</section>
+<section class="sec" id="s1">
+<div class="sec-h"><h2>1. 拨号前 30 秒速览表格</h2></div>
+<p>重点查看 5 列：<strong>grade · business_type · area · review_count/rating · website_or_fb</strong><br>按下表匹配话术策略（家数统计自 673 家真实名单）：</p>
+<div class="tw"><table class="wide"><thead><tr><th scope="col">等级</th><th scope="col">表中类型（<code>business_type</code>）</th><th scope="col">采用策略</th><th scope="col">本通电话目标</th></tr></thead><tbody><tr><td data-label="等级">A 级（70+ 分）· 106 家</td><td data-label="表中类型（business_type）">installer 58 · solar company 38 · shop 10</td><td data-label="采用策略"><strong>A 版 · 战略伙伴式沟通</strong></td><td data-label="本通电话目标">邀约 20 分钟深度面谈或上门拜访</td></tr><tr><td data-label="等级">B 级（50–69 分）· 235 家</td><td data-label="表中类型（business_type）">installer 69 · solar company 66 · shop 73 · other 27</td><td data-label="采用策略"><strong>B 版 · 突出现货供应与质保</strong></td><td data-label="本通电话目标">获取 LINE 发送目录 + 约好回访时间</td></tr><tr><td data-label="等级">C 级（&lt;50 分）· 332 家</td><td data-label="表中类型（business_type）">shop 132 · solar company 80 · installer 73 · other 47</td><td data-label="采用策略"><strong>C 版 · 先快速筛选资质</strong></td><td data-label="本通电话目标">确认是否匹配目标画像，控制在 2 分钟内</td></tr><tr><td data-label="等级">C 级且 <code>penalty_national</code> 为负</td><td data-label="表中类型（business_type）">全国性连锁品牌</td><td data-label="采用策略"><strong>暂不按普通经销商邀约</strong></td><td data-label="本通电话目标">仅打听采购部负责人并记录归档</td></tr></tbody></table></div>
+<p>拨打顺序：从 A 级高分向低分推进，按区域（<code>area</code>）成片外呼，便于统一沟通同区域的物流配送时效。</p>
+<p>拨号前先浏览对方官网或 Facebook 主页最新 1 张完工案例图，用作破冰开场（例如：“看到贵司上个月在……做的屋顶项目很专业”）。</p>
+</section>
+<section class="sec" id="s2">
+<div class="sec-h"><h2>2. 标准主话术（全级别通用骨架）</h2></div>
+<div class="stack">
+<div class="box"><div class="bh"><h3>① 开场破冰 · 15 秒</h3><button type="button" class="cp" data-copy="v1" aria-label="复制话术文本">复制</button></div><div id="v1"><div class="line"><span class="who">外呼员</span><p class="say">您好，我是<code>[公司]</code>的<code>[姓名]</code>，我们主营<code>[品牌]</code>光伏组件进口与分销。</p></div><div class="line"><span class="who">外呼员</span><p class="say">在 Google Maps 上看到贵店联系方式，方便占用您 2 分钟沟通一下吗？</p></div></div>
+<ul><li>对方答“可以” → 进入 ②</li><li>对方答“现在不方便” → “好的，请问今天下午还是明天上午哪个时段方便给您回电？” → 记录时间并礼貌挂断</li><li>接听人不是老板 → 跳转第 4 节（前台/员工转接话术）</li></ul>
+</div>
+<div class="box"><div class="bh"><h3>② 先问后推 · 3 个核心提问</h3><button type="button" class="cp" data-copy="v2" aria-label="复制话术文本">复制</button></div><div id="v2"><div class="line"><span class="who">外呼员</span><ol class="qs" style="margin:0;padding-left:20px"><li><span class="say">“请问贵店目前有承接屋顶光伏安装业务吗？大概每个月能做几套？”</span></li><li><span class="say">“现在常用哪个品牌的组件和逆变器？一般从哪里拿货？”</span></li><li><span class="say">“目前经营中最头疼的是哪一块？断货等料、售后理赔慢、同行低价内卷，还是获客难？”</span></li></ol></div></div>
+<blockquote class="tip">务必完整听完第 3 题的回答，然后在 ③ 中<strong>只选 1 张最对症的话术卡</strong>回应，切忌把所有卖点一股脑全倒出来。</blockquote></div>
+<div class="box"><div class="bh"><h3>③ 痛点应对卡（每次仅选 1 张）</h3></div>
+<div class="tw"><table class="mid"><thead><tr><th scope="col">对方反馈的痛点</th><th scope="col">推荐回应话术</th></tr></thead><tbody><tr><td data-label="对方反馈的痛点"><strong>断货 / 交期太长</strong></td><td data-label="推荐回应话术"><span class="say">“我们在<code>[仓库]</code>备有常备现货，发往<code>[area]</code>仅需<code>[配送天数]</code>天，起订量只需<code>[起订量]</code>。”</span></td></tr><tr><td data-label="对方反馈的痛点"><strong>理赔慢 / 担心质保兜底</strong></td><td data-label="推荐回应话术"><span class="say">“我们的组件提供<code>[年限]</code>年质保，售后直接找我们理赔，不需要安装商自己垫付扛责。”</span> · 若对方因履约担保压力退出政府补贴项目，可顺势追问：<span class="say">“如果有品牌方协助分担这块担保压力，您愿意重新接补贴单吗？”</span></td></tr><tr><td data-label="对方反馈的痛点"><strong>同行恶意杀价</strong></td><td data-label="推荐回应话术"><span class="say">“我们执行统一的经销商指导价体系，并严控同区域渠道商之间恶意低价竞争。”</span> <span class="tag warn">[发言前须确认]</span></td></tr><tr><td data-label="对方反馈的痛点"><strong>新客源不好找</strong></td><td data-label="推荐回应话术"><span class="say">“品牌官方渠道在<code>[area]</code>获取的业主咨询，我们会在 24 小时内派单给距离最近的授权经销商。”</span> <span class="tag warn">[发言前须确认]</span></td></tr><tr><td data-label="对方反馈的痛点"><strong>施工队报价响应慢</strong></td><td data-label="推荐回应话术"><span class="say">“我们提供系统容量测算工具和带贵店 Logo 的一键报价单，帮您更快签单。”</span> <span class="tag warn">[发言前须确认]</span></td></tr><tr><td data-label="对方反馈的痛点"><strong>目前没什么痛点</strong></td><td data-label="推荐回应话术"><span class="say">“那非常棒！那我们先把资料留给您做个备选渠道，哪天原供应商缺货，随时能无缝补上。”</span></td></tr></tbody></table></div>
+</div>
+<div class="box"><div class="bh"><h3>④ 锁定下一步（每次只提 1 个请求）</h3></div><div class="cards">
+<div class="box" style="background:var(--surface-2)"><div class="bh"><h3>A 级客户：</h3><button type="button" class="cp" data-copy="v3" aria-label="复制话术文本">复制</button></div><p id="v3"><span class="say">“想约您 20 分钟详细聊聊，我可以去贵店拜访或线上视频，请问<code>[日期]</code>或<code>[日期]</code>哪天方便？”</span></p></div>
+<div class="box" style="background:var(--surface-2)"><div class="bh"><h3>B 级客户：</h3><button type="button" class="cp" data-copy="v4" aria-label="复制话术文本">复制</button></div><p id="v4"><span class="say">“我先把产品目录和经销商政策发到您 LINE 上，您抽空看一下，我<code>[日期]</code>再给您回个电话确认。”</span></p></div>
+<div class="box" style="background:var(--surface-2)"><div class="bh"><h3>C 级客户：</h3><button type="button" class="cp" data-copy="v5" aria-label="复制话术文本">复制</button></div><p id="v5">若第 ② 步确认不做光伏 → <span class="say">“好的感谢！以后如果考虑拓展光伏业务，随时联系我们的 LINE：<code>[LINE]</code>。”</span>随后礼貌挂断。</p></div>
+</div></div>
+<div class="box"><div class="bh"><h3>⑤ 礼貌收尾 · 10 秒</h3><button type="button" class="cp" data-copy="v6" aria-label="复制话术文本">复制</button></div><div id="v6"><div class="line"><span class="who">外呼员</span><p class="say">非常感谢您的时间！今天内我会把资料发到您 LINE 上，我是<code>[品牌]</code>的<code>[姓名]</code>，祝您生意兴隆。</p></div></div>
+<p>挂断后<strong>立即将结果录入表格</strong>（见第 7 节）。</p>
+</div>
+</div>
+</section>
+<section class="sec" id="s3">
+<div class="sec-h"><h2>3. “安装商”与“建材/电气门店”话术差异</h2></div>
+<div class="tw"><table class="mid"><thead><tr><th scope="col"></th><th scope="col">光伏安装商 / 工程公司</th><th scope="col">建材店 / 电气批发零售门店</th></tr></thead><tbody><tr><td data-label="">第 ② 步首问</td><td data-label="光伏安装商 / 工程公司"><span class="say">“大概每个月能装几套系统？”</span></td><td data-label="建材店 / 电气批发零售门店"><span class="say">“平时来店里问光伏组件的客户多吗？”</span></td></tr><tr><td data-label="">核心关注点</td><td data-label="光伏安装商 / 工程公司">配送快 · 理赔省心 · 品牌导流客源</td><td data-label="建材店 / 电气批发零售门店">单件毛利 · 低库存占用 · 配套安装师傅推荐</td></tr><tr><td data-label="">下一步动作</td><td data-label="光伏安装商 / 工程公司">约面谈 / 发经销商合作条款</td><td data-label="建材店 / 电气批发零售门店">发产品目录 + 询问门店是否有长期合作安装师傅</td></tr></tbody></table></div>
+</section>
+<section class="sec" id="s4">
+<div class="sec-h"><h2>4. 接听人非老板本人</h2></div>
+<div class="box"><div class="bh"><span class="tag">话术</span><button type="button" class="cp" data-copy="v7" aria-label="复制话术文本">复制</button></div><div id="v7"><div class="line"><span class="who">外呼员</span><p class="say">“您好，麻烦帮我转接一下负责采购光伏组件的负责人，我们想沟通授权经销合作事宜。”</p></div></div></div>
+<ul><li>老板不在 → <span class="say">“请问老板一般什么时间在店里？方便告知怎么称呼吗？”</span>（记录姓名 + 最佳拨打时段）</li><li>对方要求留言转达 → 只留：外呼员姓名 + 品牌名 + <span class="say">“关于<code>[area]</code>区域招募授权经销商”</span> + 索要门店官方 LINE</li><li>切勿向非决策人全盘透漏价格和返利条款，须留待与决策人直接沟通。</li></ul>
+</section>
+<section class="sec" id="s5">
+<div class="sec-h"><h2>5. 无人接听 / 语音留言</h2></div>
+<p><strong>语音留言模板（控制在 20 秒以内）</strong></p>
+<div class="box"><div class="bh"><span class="tag">话术</span><button type="button" class="cp" data-copy="v8" aria-label="复制话术文本">复制</button></div><div id="v8"><div class="line"><span class="who">外呼员</span><p class="say">您好，我是光伏组件进口商<code>[品牌]</code>的<code>[姓名]</code>，致电想与贵店洽谈<code>[area]</code>区域经销商合作。相关资料我会发送至 LINE <code>[LINE]</code>，期待您的回复，谢谢！</p></div></div></div>
+<p><strong>重拨规则：</strong>最多拨打 3 次，每次间隔 2 个工作日并错开时段（上午 → 下午 → 傍晚）。满 3 次仍无人接听，则标记为 <code>NO_ANSWER_3</code> 并停止外呼。</p>
+</section>
+<section class="sec" id="s6">
+<div class="sec-h"><h2>6. 高频异议应对（10 大场景）</h2></div>
+<div class="tw"><table class="wide"><thead><tr><th scope="col">#</th><th scope="col">客户异议</th><th scope="col">推荐回应</th></tr></thead><tbody><tr><td data-label="#">1</td><td data-label="客户异议">“我们已经有固定合作品牌了”</td><td data-label="推荐回应"><span class="say">“完全不是让您换掉老供应商，我们希望做您的第二备选渠道，万一原厂断货或调价时，您可以立刻顶上。”</span></td></tr><tr><td data-label="#">2</td><td data-label="客户异议">“先发资料过来看看吧”</td><td data-label="推荐回应"><span class="say">“没问题，马上发您 LINE！我<code>[日期]</code>再给您回个 5 分钟电话，方便到时您已经大致看过。”</span>（务必锁定回访日期）</td></tr><tr><td data-label="#">3</td><td data-label="客户异议">“你们什么价格？”</td><td data-label="推荐回应"><span class="say">“经销价按合作等级和单次采购量阶梯核算，我把完整报价表发您 LINE。请问贵店平时单次大概订多少块组件？”</span>（无正式价目表前严禁口头乱报价）</td></tr><tr><td data-label="#">4</td><td data-label="客户异议">“中国组件不都差不多吗”</td><td data-label="推荐回应"><span class="say">“组件本身参数确实接近，但真正拉开差距的是本地售后、现货交付速度、直连理赔，以及齐全的 TISI 认证（证号：<code>[证书号]</code>）。”</span></td></tr><tr><td data-label="#">5</td><td data-label="客户异议">“没资金压库存”</td><td data-label="推荐回应"><span class="say">“我们起订量只要<code>[起订量]</code>，也支持按单提货，<code>[配送天数]</code>天内就能送到现场。”</span></td></tr><tr><td data-label="#">6</td><td data-label="客户异议">“理赔太麻烦，不想背质保锅”</td><td data-label="推荐回应"><span class="say">“组件提供<code>[年限]</code>年质保，售后直接对接我们处理。”</span>（若公司尚未正式批准替门店兜底政府补贴担保，严禁口头承诺）</td></tr><tr><td data-label="#">7</td><td data-label="客户异议">“没听说过你们品牌”</td><td data-label="推荐回应"><span class="say">“我们确实是泰国市场的新锐品牌，正因如此才特别看重像贵店这样有扎实案例的实力伙伴。我先把 TISI 证书和测试报告发您审阅。”</span></td></tr><tr><td data-label="#">8</td><td data-label="客户异议">“最近单子很少”</td><td data-label="推荐回应"><span class="say">“那正好趁现在不忙先把渠道条款谈妥，等后面旺季订单起来就能第一时间提货。”</span></td></tr><tr><td data-label="#">9</td><td data-label="客户异议">“现在没空聊”</td><td data-label="推荐回应"><span class="say">“不打扰您，请问哪个时段方便抽 5 分钟聊一下？”</span>（记下时间即可，不要强行推销）</td></tr><tr><td data-label="#">10</td><td data-label="客户异议">“没兴趣 / 别再打了”</td><td data-label="推荐回应"><span class="say">“好的，抱歉打扰您了！”</span> → 立即标记 <code>DNC</code>，<strong>严禁再次联系</strong>。</td></tr></tbody></table></div>
+</section>
+<section class="sec" id="s7">
+<div class="sec-h"><h2>7. 挂断后即时录入表格 <small>（Dealers 标签页中 phone 右侧黄色列 S–W · call_result 与 pain 为下拉菜单 · 日期栏双击可呼出日历选择）</small></h2></div>
+<div class="tw"><table><thead><tr><th scope="col">列名</th><th scope="col">填写规范</th></tr></thead><tbody><tr><td data-label="列名"><code>call_date</code></td><td data-label="填写规范">外呼日期</td></tr><tr><td data-label="列名"><code>call_result</code></td><td data-label="填写规范"><code>MEETING</code> 已约面谈 · <code>SEND_INFO</code> 已发资料并定回访日 · <code>CALLBACK</code> 约定重拨 · <code>NOT_FIT</code> 非光伏业务 · <code>NO_ANSWER_1/2/3</code> 无人接听次数 · <code>DNC</code> 拒绝联系</td></tr><tr><td data-label="列名"><code>pain</code></td><td data-label="填写规范">记录第 ② 步第 3 题反馈的痛点（断货 / 理赔 / 价格 / 获客 / 无）</td></tr><tr><td data-label="列名"><code>current_brand</code></td><td data-label="填写规范">当前使用的组件/逆变器品牌</td></tr><tr><td data-label="列名"><code>next_step_date</code></td><td data-label="填写规范">下一步跟进日期</td></tr></tbody></table></div>
+<p><strong>单人日均目标：</strong>拨打 40 通 · 有效接通沟通约 12 通 · 达成 <code>MEETING</code> 或 <code>SEND_INFO</code> 3–5 家（此为初始基准，首周复盘后动态校准）。</p>
+</section>
+<section class="sec" id="s8">
+<div class="sec-h"><h2>8. 挂断后当日发送 LINE 跟进模板</h2></div>
+<div class="box"><div class="bh"><span class="tag">LINE 消息模板</span><button type="button" class="cp" data-copy="t9" aria-label="复制话术文本">复制</button></div><pre class="script" id="t9">您好，[客户姓名]先生/女士，我是刚刚 [时间] 与您通话的 [品牌] 渠道专员 [姓名]。
+
+现按通话约定发送经销商合作资料供您查阅：
+1) 光伏组件 + 逆变器产品目录：[链接]
+2) 泰国工业标准 TISI 认证号：[证书号]
+3) 质保政策：[年限] 年质保 · 品牌方直连售后理赔
+4) 供货条件：起订量 [起订量] · [仓库] 现货发往 [area]，[配送天数] 天内送达
+
+针对您刚刚提到的 [pain] 问题，我计划在 [日期] [时间] 给您回电沟通约 5 分钟，
+若其他时间更方便，随时回复告知即可，谢谢！</pre></div>
+</section>
+<section class="sec" id="s9">
+<div class="sec-h"><h2>9. 外呼合规纪律</h2></div>
+<ul><li>外呼时段严格限定为 <strong>周一至周六 09:00–18:00</strong>。</li><li>表格中电话均采集自 Google Maps 公开商家页面；若接通后发现为私人号码，须先礼貌询问“请问方便通过这个号码沟通业务合作吗？”，若对方拒绝则立即标记 <code>DNC</code>。</li><li>凡明确表示拒绝联系（<code>DNC</code>）的号码，严禁再次拨打或发送 LINE 消息。</li><li>严禁口头承诺任何未在第 0 节确认表中的价格、质保年限或增值服务。</li><li>严禁诋毁任何竞争对手，只聚焦阐述我方自身优势与差异化价值。</li></ul>
+</section>
+<div class="note">所有 <code>[ ]</code> 占位字段必须在启动外呼前由公司核准确认 · 完整经销商名录存放在 <a href="https://docs.google.com/spreadsheets/d/1-m5dvA6dCtY_Tz3vXRdnkHvPlgvylCq_NZ9Lgdv-G10/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Google Sheet</a> 及主站 <a href="index.html#dealers">673 家目标经销商</a> 标签页。</div>
+</main>
+<script>
+(function(){
+  function norm(s){return s.replace(/^\s*["“”]|["“”]\s*$/g,'').trim();}
+  function textFor(el){
+    if(el.tagName==='PRE') return el.textContent;
+    var says=el.querySelectorAll('.say');
+    if(says.length){var a=[];says.forEach(function(s){
+      if(s.parentElement.closest('.say')) return;
+      a.push(norm(s.textContent));});return a.join('\n');}
+    return norm(el.textContent);
+  }
+  function pick(el){
+    var sel=window.getSelection(), r=document.createRange();
+    r.selectNodeContents(el); sel.removeAllRanges(); sel.addRange(r);
+  }
+  var timers=new WeakMap();
+  function flash(btn,state,label){
+    var old=btn.dataset.label||(btn.dataset.label=btn.textContent);
+    btn.textContent=label; btn.dataset.state=state;
+    clearTimeout(timers.get(btn));
+    timers.set(btn,setTimeout(function(){btn.textContent=old;delete btn.dataset.state;},2400));
+  }
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('[data-copy]'); if(!btn) return;
+    var el=document.getElementById(btn.getAttribute('data-copy')); if(!el) return;
+    var txt=textFor(el);
+    var p; try{ p=navigator.clipboard.writeText(txt); }catch(err){ p=Promise.reject(err); }
+    p.then(function(){ flash(btn,'ok','已复制 ✓'); },
+           function(){ pick(el); flash(btn,'sel','已选中文本，请手动复制'); });
+  });
+})();
+</script>
+<script src="../assets/lang-switch.js" defer></script>
+</body>
+</html>

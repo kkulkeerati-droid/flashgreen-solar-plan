@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CEO 审阅清单 · Solar Dealer Engine</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
+<style>/* ev-base.css — 单页版式（AI Dealer Engine 关联公司标准样式） */
+:root{--bg:#F6F2EC;--surface:#FFFFFF;--surface-2:#EEE7DD;--ink:#1A1612;--muted:#5E5348;--line:#E0D6C8;--blue:#0F766E;--lime:#8F4500;--limebg:#FFEFD6;--asph:#1E1914;--warn:#B42318;--warnbg:#FDECEA;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1A1612;--surface:#1E1A15;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#FFB547;--limebg:#33230F;--asph:#0E0B08;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A1612;--surface:#1E1A15;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#FFB547;--limebg:#33230F;--asph:#0E0B08;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}
+*{box-sizing:border-box}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:16px;line-height:1.7}
+h1,h2,h3{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-weight:600;line-height:1.35;margin:0;text-wrap:balance}
+a{color:var(--blue);overflow-wrap:anywhere}
+.hero{position:relative;overflow:hidden;background:var(--asph);color:#fff}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,11,8,.92) 0%,rgba(14,11,8,.55) 60%,rgba(14,11,8,.2) 100%)}
+.road{position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#FFB547 0 48px,transparent 48px 84px);z-index:2;opacity:.9}
+.hin{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:56px max(16px, env(safe-area-inset-right,0px)) 64px max(16px, env(safe-area-inset-left,0px))}
+.kick{display:inline-flex;gap:8px;align-items:center;font-size:13px;letter-spacing:.04em;color:#FFB547;border:1px solid rgba(255,181,71,.5);border-radius:999px;padding:4px 12px}
+.hero h1{font-size:clamp(30px,6.4vw,58px);margin:18px 0 12px;max-width:18ch}
+.hero h1 em{font-style:normal;color:#FFB547}
+.hero p{max-width:56ch;color:#E8DFD2;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:28px;max-width:760px}
+.st{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px}
+.st b{display:block;font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-size:28px;font-weight:600;color:#fff;line-height:1.15}
+.st span{font-size:13px;color:#D6C9B6}
+.wrap{max-width:1180px;margin:0 auto;padding:36px max(16px, env(safe-area-inset-right,0px)) 56px max(16px, env(safe-area-inset-left,0px))}
+.wrap>*{min-width:0}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:36px 0 16px}
+.sec-h h2{font-size:clamp(22px,4vw,30px)}
+.sec-h p{margin:0;color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.card,.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card h3,.box h3{font-size:18px;margin-bottom:8px}
+.card h3{color:var(--blue)}
+.box ol,.box ul{margin:0;padding-left:20px;color:var(--muted)}
+.box li{margin:4px 0}
+.tag{display:inline-block;font-size:12px;color:var(--lime);background:var(--limebg);border-radius:999px;padding:3px 10px}
+.tag.warn{color:var(--warn);background:var(--warnbg)}
+.note{margin-top:28px;padding:14px 16px;border-left:4px solid var(--lime);background:var(--surface);border-radius:14px;font-size:14px;color:var(--muted)}
+.tw{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+thead th{font-size:13px;font-weight:600;color:var(--muted);background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.n{font-variant-numeric:tabular-nums}
+code{font-family:inherit;background:var(--surface-2);border-radius:6px;padding:0 6px}
+blockquote{margin:12px 0;padding:10px 14px;border-left:4px solid var(--blue);background:var(--surface);border-radius:10px;color:var(--muted)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+.hero .ai-tag{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:14px;z-index:3;font-size:11.5px;color:#E8DFD2;background:rgba(14,11,8,.6);border-radius:999px;padding:2px 10px}
+@media (max-width:640px){.tw table,.tw thead,.tw tbody,.tw tr,.tw th,.tw td{display:block}.tw thead{display:none}.tw tr{border-bottom:1px solid var(--line);padding:8px 0}.tw tr:last-child{border-bottom:0}.tw td{border:0;padding:4px 14px}.tw td::before{content:attr(data-h);display:block;font-size:12px;color:var(--muted)}}
+ul,ol{padding-left:22px}li{margin:4px 0}
+</style>
+<style>.hero .bgimg{opacity:.5}.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}.card ul{margin:8px 0 10px;color:var(--muted)}</style>
+<!--NAV--><!--evnav--><style id="ev-nav">/* ev-nav.css — 分组导航菜单（全站通用） */
+#evnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:1000;background:#1A1612;border-bottom:2px solid #FFB547;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;max-width:100%}
+#evnav .ev-in{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;max-width:1180px;margin:0 auto;padding:6px max(16px, env(safe-area-inset-right,0px)) 6px max(16px, env(safe-area-inset-left,0px))}
+#evnav a{flex:none;display:flex;align-items:center;min-height:40px;color:#D8CDBE;text-decoration:none;font-size:14px;line-height:1.25;padding:8px 12px;border-radius:10px;white-space:nowrap;border:1px solid transparent;background:none}
+#evnav a.evb{font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-weight:600;color:#fff;padding-left:0;font-size:15px;gap:6px}
+#evnav a.evb b{color:#FFB547}
+#evnav .ev-gs{display:flex;flex-wrap:wrap;gap:6px}
+#evnav details{position:relative}
+#evnav summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #3A3128;color:#D8CDBE;font-size:14px;line-height:1.25;white-space:nowrap;user-select:none}
+#evnav summary::-webkit-details-marker{display:none}
+#evnav summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+#evnav details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+#evnav summary:hover,#evnav details[open]>summary{color:#fff;border-color:#FFB547}
+#evnav .cur>summary{background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600}
+#evnav a:focus-visible,#evnav summary:focus-visible{outline:3px solid #FFB547;outline-offset:2px}
+#evnav .ev-p{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;display:grid;gap:2px;padding:6px;background:#1E1A15;border:1px solid #FFB547;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.38);z-index:1001}
+#evnav .ev-g:last-child .ev-p{left:auto;right:0}
+#evnav .ev-p a{border-radius:8px;padding:10px 12px}
+#evnav .ev-p a:hover{background:#2E271F;color:#fff}
+#evnav .ev-p a[aria-current=page]{background:#FFB547;color:#1A1612;font-weight:600}
+#evnav .ev-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#evnav a.ev-tab{margin-left:auto;background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600;border-radius:999px;padding:8px 16px}
+#evnav a.ev-tab:hover{background:#FFC873;color:#1A1612}
+#evnav a.ev-tab[aria-current=page]{box-shadow:0 0 0 2px #1A1612,0 0 0 4px #FFB547}
+@media (max-width:640px){
+#evnav .ev-in{padding:6px 12px;gap:4px}
+#evnav .ev-gs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:4px;padding-bottom:4px}
+#evnav details{position:static;min-width:0}
+#evnav summary{justify-content:center;text-align:center;white-space:normal;border-radius:10px;font-size:12.5px;line-height:1.2;padding:6px 4px;min-height:44px;height:100%}
+#evnav summary::after{display:none}
+#evnav .ev-p,#evnav .ev-g:last-child .ev-p{top:auto;left:12px;right:12px;min-width:0;margin-top:6px}
+#evnav a.ev-tab{order:1;font-size:13px;min-height:40px;padding:6px 12px}
+#evnav .ev-gs{order:2}}
+body::before{background:#1A1612!important}
+</style>
+<style id="fg-logo">#evnav a.evb{gap:8px}#evnav a.evb img{display:block;height:auto;max-width:none}#evnav .evb-mk{width:24px}#evnav .evb-wm{width:96px}#evnav .evb-sub{font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-size:12px;font-weight:400;color:#9E9384;border-left:1px solid #3A322A;padding-left:8px}@media(max-width:520px){#evnav .evb-sub{display:none}}</style>
+<style id="ck-css">
+.ck-grp{display:grid;gap:10px;margin:0 0 8px;padding:0;list-style:none}
+.ck-grp li{background:var(--surface);border:1px solid var(--line);border-radius:14px;min-width:0}
+.ck-grp label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;padding:14px 16px;cursor:pointer;line-height:1.55}
+.ck-grp input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;accent-color:var(--blue)}
+.ck-grp li:has(input:checked){background:var(--limebg)}
+.ck-grp li:has(input:checked) .ck-t{text-decoration:line-through;opacity:.7}
+.ck-t b{font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-weight:600}
+.ck-t small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.ck-t a{font-weight:600}
+.ck-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+.ck-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.ck-btn.pri{background:#FFB547;color:#1A1612;border-color:#FFB547}
+.ck-prog{font-size:14px;color:var(--muted)}
+.ck-time{display:inline-block;font-size:12.5px;color:var(--lime);background:var(--limebg);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+</style>
+<link rel="stylesheet" href="../assets/fg-brand.css">
+</head>
+<body>
+<nav id="evnav" aria-label="主导航"><div class="ev-in"><a class="evb" href="index.html#overview" aria-label="Flash Green · Solar Dealer Engine"><img class="evb-mk" src="../brand/flashgreen-mark-transparent.png" alt="" width="24" height="28"><img class="evb-wm" src="../brand/flashgreen-wordmark-light.png" alt="FLASH GREEN" width="96" height="20"><span class="evb-sub">Solar Dealer Engine</span></a><div class="ev-gs">
+<details class="ev-g"><summary>总览</summary><div class="ev-p">
+<a href="index.html#overview">首页</a>
+<a href="plan-2027.html">2027 市场争夺计划</a>
+<a href="ceo-checklist.html">CEO 审阅清单</a>
+<a href="deck.html">股东汇报演示文稿</a>
+<a href="plan.html">完整计划书（董事会版）</a>
+<a href="brief.html">一页营销简报</a>
+<a href="index.html#shareholder">股东视角 · AI 12 大模块</a>
+</div></details>
+<details class="ev-g"><summary>规划与市场</summary><div class="ev-p">
+<a href="market-survey.html">12月3日光伏市场调研</a>
+<a href="market-cost.html">进口成本分析（内部）</a>
+<a href="index.html#funnel">客户 + 经销商漏斗</a>
+<a href="index.html#calendar">13 个月营销日历</a>
+<a href="index.html#youtube">YouTube 达人矩阵</a>
+<a href="index.html#agency">泰国本土代理商</a>
+<a href="index.html#tiktok">TikTok 20 位 KOL</a>
+</div></details>
+<details class="ev-g"><summary>渠道网络</summary><div class="ev-p">
+<a href="index.html#dealers">673 家目标经销商</a>
+<a href="calls.html">经销商外呼话术</a>
+<a href="index.html#playbook">竞品分析与打法手册</a>
+</div></details>
+<details class="ev-g"><summary>商业与财务</summary><div class="ev-p">
+<a href="index.html#bizplan">商业计划 + 测算器</a>
+<a href="plan.html#financials">三情景财务预测</a>
+<a href="plan.html#risks">风险评估</a>
+<a href="plan.html#summary">审批申请</a>
+</div></details>
+</div><a class="ev-tab" href="data-request.html">向公司收集数据</a></div></nav>
+<script id="ev-navjs">(function(){var n=document.getElementById("evnav");if(!n)return;var ds=[].slice.call(n.querySelectorAll("details"));function shut(x){ds.forEach(function(d){if(d!==x)d.open=false})}ds.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)shut(d)})});document.addEventListener("click",function(e){if(!n.contains(e.target))shut(null)});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;ds.forEach(function(d){if(d.open){d.open=false;d.querySelector("summary").focus()}})});
+var page=location.pathname.split("/").pop()||"index.html";var isHub=false;
+function mark(){isHub=!!document.querySelector("section[data-view]");var h=location.hash.replace("#","");var key=isHub?("#"+(h||"overview")):(page.indexOf(".html")>0?page:"index.html");var cur=null;
+[].forEach.call(n.querySelectorAll(".ev-p a"),function(a){var href=a.getAttribute("href");var k=isHub?href:href.split("#")[0];var on=isHub?(href===key):(k===page&&(href.indexOf("#")<0));if(on){a.setAttribute("aria-current","page");cur=a}else a.removeAttribute("aria-current")});
+ds.forEach(function(d){d.classList.toggle("cur",!!cur&&d.contains(cur))});shut(null)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mark);else mark();window.addEventListener("hashchange",mark);n.addEventListener("click",function(e){if(e.target.closest(".ev-p a"))setTimeout(function(){shut(null)},0)})})();</script><!--/evnav-->
+<header class="hero">
+<img class="bgimg" src="../hero/solar-card-14-plan-2027-day-16x9.jpg" alt="">
+<div class="hin">
+<span class="kick">CEO 专属 · 2027 年市场争夺计划</span>
+<h1>审阅清单：先看核心要点，同步查收团队已有成果</h1>
+<p>支持逐项勾选，按可用时间高效阅读：5 分钟速览 4 大重点，15 分钟延伸阅读 7 项细节。所有关键数据均明确标注“假设值”或“单一信源”。</p>
+</div>
+<div class="road"></div>
+</header>
+<main class="wrap">
+<div class="ck-bar"><a class="ck-btn pri" href="plan-2027.html">打开 2027 市场争夺计划 →</a><a class="ck-btn" href="plan-2027-deck.html">打开 18 页董事会演示文稿 →</a><a class="ck-btn" href="data-request.html">向公司收集数据 →</a><a class="ck-btn" href="https://drive.google.com/uc?export=download&id=1GiEmoN0HBFMLvisnygCodG86SCdlp68H" target="_blank" rel="noopener">下载 18 页董事会演示文稿 PDF（Google Drive）↗</a><span class="ck-prog" id="ck-prog" aria-live="polite"></span></div>
+<div class="sec-h"><h2>若只有 5 分钟 <span class="ck-time">速览 4 项</span></h2></div>
+<ul class="ck-grp">
+<li><label><input type="checkbox" data-k="a1"><span class="ck-t"><b>2027 年市场格局的关键变化</b><small>2027年9月30日前须完成并网验收 · 余电上网电价 2.20 泰铢/度 · 5 kW 系统价格上限 140,000 泰铢</small> <a href="plan-2027-deck.html#s2">第 2 页 →</a></span></label></li>
+<li><label><input type="checkbox" data-k="a2"><span class="ck-t"><b>2027年1月31日报名截止前的黄金 30 天</b><small>12月15日前签妥分期金融协议 · 在 2–9 月安装高峰前完成备货下单</small> <a href="plan-2027-deck.html#s3">第 3 页 →</a></span></label></li>
+<li><label><input type="checkbox" data-k="a3"><span class="ck-t"><b>三年北极星指标与阶梯目标</b><small>2027 年目标为基准情景而非上限；附条件对照表，列明实现 374 套盈亏平衡或拿下首期市场 1% 份额所需的前提条件</small> <a href="plan-2027-deck.html#s14">第 14 页 →</a></span></label></li>
+<li><label><input type="checkbox" data-k="a4"><span class="ck-t"><b>提请决策的 7 项核心议题</b><small>可在本页底部逐项回复意见</small> <a href="plan-2027-deck.html#s17">第 17 页 →</a></span></label></li>
+</ul>
+<div class="sec-h"><h2>若有 15 分钟，延伸阅读 <span class="ck-time">额外 7 项</span></h2></div>
+<ul class="ck-grp">
+<li><label><input type="checkbox" data-k="b1"><span class="ck-t"><b>选定必赢主战场</b><small>谁能掌握受客户信赖的渠道商网络与便捷的分期金融方案，谁就能赢得市场</small> <a href="plan-2027-deck.html#s5">第 5 页 →</a></span></label></li>
+<li><label><input type="checkbox" data-k="b2"><span class="ck-t"><b>抢占市场须补齐的 12 项能力</b><small>对标专业能源代理商与海外光伏品牌的安装商赋能体系</small> <a href="plan-2027-deck.html#s6">第 6 页 →</a></span></label></li>
+<li><label><input type="checkbox" data-k="b3"><span class="ck-t"><b>自下而上的销量测算模型</b><small>邀约 341 家门店 → 签约 32 家 → 实际动销 25 家 → 落地 168 套系统；全部参数均为假设值并已坦诚标注</small> <a href="plan-2027-deck.html#s13">第 13 页 →</a></span></label></li>
+<li><label><input type="checkbox" data-k="b4"><span class="ck-t"><b>营销预算比例拆分</b><small>具体泰铢金额待公司回传核定数据后填入</small> <a href="plan-2027-deck.html#s11">第 11 页 →</a></span></label></li>
+<li><label><input type="checkbox" data-k="b5"><span class="ck-t"><b>竞争护城河：竞品难以复制的 5 大壁垒</b><small>附各项壁垒被模仿的预计周期（属规划团队研判，尚未经市场实战验证）</small> <a href="plan-2027-deck.html#s16">第 16 页 →</a></span></label></li>
+<li><label><input type="checkbox" data-k="b6"><span class="ck-t"><b>竞品抢先入场的应急预案</b><small>明确触发情形、预警信号及我方应对动作</small> <a href="plan-2027-deck.html#s16">第 16 页 →</a></span></label></li>
+<li><label><input type="checkbox" data-k="b7"><span class="ck-t"><b>2027年1月31日后的 3 种情景预案</b><small>应对市场走势不及预期时的策略切换</small> <a href="plan-2027-deck.html#s9">第 9 页 →</a></span></label></li>
+</ul>
+<div class="sec-h"><h2>团队已完成的前置交付物（超预期落地）</h2></div>
+<ul class="ck-grp">
+<li><label><input type="checkbox" data-k="c1"><span class="ck-t"><b>673 家真实目标门店名录与分布地图</b><small>非虚构估算；其中 295 家位于曼谷及周边大都会区，因此需重点拓展外府渠道</small> <a href="index.html#dealers">立即查看 →</a></span></label></li>
+<li><label><input type="checkbox" data-k="c2"><span class="ck-t"><b>即用型经销商外呼话术脚本</b> <a href="calls.html">立即查看 →</a></span></label></li>
+<li><label><input type="checkbox" data-k="c3"><span class="ck-t"><b>户用光伏营销推广简报</b> <a href="brief.html">立即查看 →</a></span></label></li>
+<li><label><input type="checkbox" data-k="c4"><span class="ck-t"><b>适配本项目的泰国代理商精选名单</b> <a href="index.html#agency">立即查看 →</a></span></label></li>
+<li><label><input type="checkbox" data-k="c5"><span class="ck-t"><b>20 位 TikTok KOL 名单与 YouTube 达人规划</b> <a href="index.html#tiktok">TikTok KOL →</a> <a href="index.html#youtube">YouTube →</a></span></label></li>
+<li><label><input type="checkbox" data-k="c6"><span class="ck-t"><b>董事会完整计划书与 18 页汇报演示文稿</b><small>提供 PDF 版本，便于会前下载审阅</small> <a href="plan.html">完整计划书 →</a> <a href="https://drive.google.com/uc?export=download&id=1GiEmoN0HBFMLvisnygCodG86SCdlp68H" target="_blank" rel="noopener">PDF ↗</a></span></label></li>
+<li><label><input type="checkbox" data-k="c7"><span class="ck-t"><b>全量数据可信度分级标注</b><small>明确区分“单一信源”与“假设值”，杜绝过度包装与失真表述</small></span></label></li>
+</ul>
+<div class="sec-h"><h2>阅读前须知</h2></div>
+<div class="box"><ul><li>模型中的核心数字（168 套系统 · 峰值现金流缺口 874,923 泰铢 · 盈亏平衡点 374 套）均基于假设推演的基准情景，尚非公司财务实绩。</li><li>仍待公司提供的 4 项关键数据：营销预算（泰铢） · 单套系统成本 · 实际售价 · 现有库存量。</li><li>模型中的净收益可能偏高约 11%，原因在于部分线下活动费用（4 场区域路演 · 3 场行业展会展位 · 30 户实拍业主视频）尚未计入成本。</li><li>“挑战目标”与“愿景目标”均属条件推演而非业绩承诺；护城河评估为规划团队观点，尚未经市场实测验证。</li></ul></div>
+<div class="sec-h"><h2>提请 CEO 回复的关键问题</h2></div>
+<ul class="ck-grp">
+<li><label><input type="checkbox" data-k="d1"><span class="ck-t"><b>针对 7 项核心决策议题，您同意其中几项？哪些需要调整？</b> <a href="plan-2027.html">查看第 9 节 →</a></span></label></li>
+<li><label><input type="checkbox" data-k="d2"><span class="ck-t"><b>公司 4 项核心数据预计何时可提供，以便重跑财务模型？</b><small>营销预算（泰铢） · 单套系统成本 · 实际售价 · 现有库存量</small> <a href="data-request.html">前往数据收集页填写 →</a></span></label></li>
+</ul>
+<p class="note">本页勾选进度仅保存在您本地浏览器中，不会向外传输。市场数据均来自可核验公开信源，标注 ⚠️ 的条目代表单一信源或尚未查获原始官方文件。</p>
+</main>
+<script>(function(){
+var K="ceo-ck-v1",boxes=[].slice.call(document.querySelectorAll('input[data-k]')),st={};
+try{st=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){st={}}
+function show(){var n=boxes.filter(function(b){return b.checked}).length;var p=document.getElementById("ck-prog");if(p)p.textContent="已勾选 "+n+" / "+boxes.length+" 项"}
+boxes.forEach(function(b){b.checked=!!st[b.getAttribute("data-k")];b.addEventListener("change",function(){st[b.getAttribute("data-k")]=b.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}show()})});
+show();})();</script>
+<script src="../assets/lang-switch.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!doctype html><html lang="th">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>สคริปต์โทรดีลเลอร์โซลาร์</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ev-base.css — หน้าตาหน้าเดี่ยวแบบ AI Dealer Engine (บริษัทในเครือ) */
+:root{--bg:#F6F2EC;--surface:#FFFFFF;--surface-2:#EEE7DD;--ink:#1A1612;--muted:#5E5348;--line:#E0D6C8;--blue:#0F766E;--lime:#8F4500;--limebg:#FFEFD6;--asph:#1E1914;--warn:#B42318;--warnbg:#FDECEA;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1A1612;--surface:#1E1A15;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#FFB547;--limebg:#33230F;--asph:#0E0B08;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A1612;--surface:#1E1A15;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#FFB547;--limebg:#33230F;--asph:#0E0B08;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}
+*{box-sizing:border-box}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;font-size:16px;line-height:1.65}
+h1,h2,h3{font-family:Mitr,"IBM Plex Sans Thai Looped",sans-serif;font-weight:500;line-height:1.3;margin:0;text-wrap:balance}
+a{color:var(--blue);overflow-wrap:anywhere}
+.hero{position:relative;overflow:hidden;background:var(--asph);color:#fff}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,11,8,.92) 0%,rgba(14,11,8,.55) 60%,rgba(14,11,8,.2) 100%)}
+.road{position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#FFB547 0 48px,transparent 48px 84px);z-index:2;opacity:.9}
+.hin{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:56px max(16px, env(safe-area-inset-right,0px)) 64px max(16px, env(safe-area-inset-left,0px))}
+.kick{display:inline-flex;gap:8px;align-items:center;font-size:13px;letter-spacing:.04em;color:#FFB547;border:1px solid rgba(255,181,71,.5);border-radius:999px;padding:4px 12px}
+.hero h1{font-size:clamp(30px,6.4vw,58px);margin:18px 0 12px;max-width:18ch}
+.hero h1 em{font-style:normal;color:#FFB547}
+.hero p{max-width:56ch;color:#E8DFD2;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:28px;max-width:760px}
+.st{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px}
+.st b{display:block;font-family:Mitr,sans-serif;font-size:28px;font-weight:500;color:#fff;line-height:1.1}
+.st span{font-size:13px;color:#D6C9B6}
+.wrap{max-width:1180px;margin:0 auto;padding:36px max(16px, env(safe-area-inset-right,0px)) 56px max(16px, env(safe-area-inset-left,0px))}
+.wrap>*{min-width:0}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:36px 0 16px}
+.sec-h h2{font-size:clamp(22px,4vw,30px)}
+.sec-h p{margin:0;color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.card,.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card h3,.box h3{font-size:18px;margin-bottom:8px}
+.card h3{color:var(--blue)}
+.box ol,.box ul{margin:0;padding-left:20px;color:var(--muted)}
+.box li{margin:4px 0}
+.tag{display:inline-block;font-size:12px;color:var(--lime);background:var(--limebg);border-radius:999px;padding:3px 10px}
+.tag.warn{color:var(--warn);background:var(--warnbg)}
+.note{margin-top:28px;padding:14px 16px;border-left:4px solid var(--lime);background:var(--surface);border-radius:14px;font-size:14px;color:var(--muted)}
+.tw{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+thead th{font-size:13px;font-weight:600;color:var(--muted);background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.n{font-variant-numeric:tabular-nums}
+code{font-family:inherit;background:var(--surface-2);border-radius:6px;padding:0 6px}
+blockquote{margin:12px 0;padding:10px 14px;border-left:4px solid var(--blue);background:var(--surface);border-radius:10px;color:var(--muted)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* calls.html — กฎเสริม (ใช้ token ของ ev-base เท่านั้น) */
+.hero .lab{position:absolute;right:max(16px, env(safe-area-inset-right,0px));bottom:16px;z-index:3;font-size:12px;color:#E8DFD2;background:var(--asph);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.toc li{min-width:0}
+.toc a{display:inline-block;padding:6px 14px;min-height:36px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;font-size:14px;line-height:1.5;text-decoration:none}
+.toc a:hover{border-color:var(--blue);color:var(--blue)}
+.sec{scroll-margin-top:72px}
+.sec>p{margin:12px 0}
+.legend{display:grid;gap:10px;margin:0 0 4px}
+.legend blockquote{margin:0}
+.stack{display:grid;gap:14px;margin:14px 0}
+.stack>*{min-width:0}
+.bh{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.bh h3{margin:0;min-width:0}
+.box>p{margin:10px 0}
+.box p:last-child{margin-bottom:0}
+.line{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;margin:6px 0}
+.who{font-weight:700;font-size:14px;color:var(--blue);white-space:nowrap}
+.say{margin:0;overflow-wrap:anywhere}
+.box .say{color:var(--ink)}
+.box ol.qs,.box ul.qs{color:var(--ink)}
+.tip{border-left-color:var(--lime)}
+.cp{font:inherit;font-size:14px;line-height:1.4;cursor:pointer;background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 16px;min-height:40px}
+.cp:hover{border-color:var(--blue);color:var(--blue)}
+.cp[data-state="ok"]{color:var(--lime);background:var(--limebg);border-color:var(--lime)}
+.cp[data-state="sel"]{color:var(--warn);background:var(--warnbg);border-color:var(--warn)}
+.script{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-family:inherit;font-size:15px;line-height:1.7;background:var(--surface-2);color:var(--ink);border-radius:10px;padding:14px}
+.sec-h h2 small{display:block;margin-top:4px;font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;font-size:14px;font-weight:400;line-height:1.5;color:var(--muted)}
+td .say,td .tag{overflow-wrap:anywhere}
+.tw td:first-child{min-width:7.5em}
+@media (max-width:640px){
+.tw{border:0;background:transparent;overflow:visible;border-radius:0}
+.tw table,.tw tbody,.tw tr,.tw td{display:block;width:100%}
+.tw thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tw tr{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 14px;margin:0 0 10px}
+.box .tw tr{background:var(--bg)}
+.tw td{border:0;border-bottom:1px dashed var(--line);padding:8px 0}
+.tw td:last-child{border-bottom:0}
+.tw td:first-child{min-width:0}
+.tw td[data-label="#"]{border-bottom:0;padding-bottom:0;font-weight:600;color:var(--blue)}
+.tw td[data-label="#"]::before{display:none}
+.tw td[data-label]:not([data-label=""]):not([data-label="#"])::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:2px}
+}
+</style>
+<!--NAV--><!--evnav--><style id="ev-nav">/* ev-nav.css — เมนูกลุ่มแบบเดียวกับ AI Dealer Engine (บริษัทในเครือ) · ใช้ทุกหน้าใน artifact */
+#evnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:1000;background:#1A1612;border-bottom:2px solid #FFB547;font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;max-width:100%}
+#evnav .ev-in{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;max-width:1180px;margin:0 auto;padding:6px max(16px, env(safe-area-inset-right,0px)) 6px max(16px, env(safe-area-inset-left,0px))}
+#evnav a{flex:none;display:flex;align-items:center;min-height:40px;color:#D8CDBE;text-decoration:none;font-size:14px;line-height:1.25;padding:8px 12px;border-radius:10px;white-space:nowrap;border:1px solid transparent;background:none}
+#evnav a.evb{font-family:Mitr,sans-serif;font-weight:500;color:#fff;padding-left:0;font-size:15px;gap:6px}
+#evnav a.evb b{color:#FFB547}
+#evnav .ev-gs{display:flex;flex-wrap:wrap;gap:6px}
+#evnav details{position:relative}
+#evnav summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #3A3128;color:#D8CDBE;font-size:14px;line-height:1.25;white-space:nowrap;user-select:none}
+#evnav summary::-webkit-details-marker{display:none}
+#evnav summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+#evnav details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+#evnav summary:hover,#evnav details[open]>summary{color:#fff;border-color:#FFB547}
+#evnav .cur>summary{background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600}
+#evnav a:focus-visible,#evnav summary:focus-visible{outline:3px solid #FFB547;outline-offset:2px}
+#evnav .ev-p{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;display:grid;gap:2px;padding:6px;background:#1E1A15;border:1px solid #FFB547;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.38);z-index:1001}
+#evnav .ev-g:last-child .ev-p{left:auto;right:0}
+#evnav .ev-p a{border-radius:8px;padding:10px 12px}
+#evnav .ev-p a:hover{background:#2E271F;color:#fff}
+#evnav .ev-p a[aria-current=page]{background:#FFB547;color:#1A1612;font-weight:600}
+#evnav .ev-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#evnav a.ev-tab{margin-left:auto;background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600;border-radius:999px;padding:8px 16px}
+#evnav a.ev-tab:hover{background:#FFC873;color:#1A1612}
+#evnav a.ev-tab[aria-current=page]{box-shadow:0 0 0 2px #1A1612,0 0 0 4px #FFB547}
+@media (max-width:640px){
+#evnav .ev-in{padding:6px 12px;gap:4px}
+#evnav .ev-gs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:4px;padding-bottom:4px}
+#evnav details{position:static;min-width:0}
+#evnav summary{justify-content:center;text-align:center;white-space:normal;border-radius:10px;font-size:12.5px;line-height:1.2;padding:6px 4px;min-height:44px;height:100%}
+#evnav summary::after{display:none}
+#evnav .ev-p,#evnav .ev-g:last-child .ev-p{top:auto;left:12px;right:12px;min-width:0;margin-top:6px}
+#evnav a.ev-tab{order:1;font-size:13px;min-height:40px;padding:6px 12px}
+#evnav .ev-gs{order:2}}
+body::before{background:#1A1612!important}
+</style>
+<style id="fg-logo">#evnav a.evb{gap:8px}#evnav a.evb img{display:block;height:auto;max-width:none}#evnav .evb-mk{width:24px}#evnav .evb-wm{width:96px}#evnav .evb-sub{font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;font-size:12px;font-weight:400;color:#9E9384;border-left:1px solid #3A322A;padding-left:8px}@media(max-width:520px){#evnav .evb-sub{display:none}}</style><link rel="stylesheet" href="assets/fg-brand.css">
+<nav id="evnav" aria-label="เมนูหลัก"><div class="ev-in"><a class="evb" href="index.html#overview" aria-label="Flash Green · Solar Dealer Engine"><img class="evb-mk" src="brand/flashgreen-mark-transparent.png" alt="" width="24" height="28"><img class="evb-wm" src="brand/flashgreen-wordmark-light.png" alt="FLASH GREEN" width="96" height="20"><span class="evb-sub">Solar Dealer Engine</span></a><div class="ev-gs">
+<details class="ev-g"><summary>ภาพรวม</summary><div class="ev-p">
+<a href="index.html#overview">หน้าแรก</a>
+<a href="plan-2027.html">แผนชิงตลาด 2027</a>
+<a href="ceo-checklist.html">เช็กลิสต์สำหรับ CEO</a>
+<a href="deck.html">สไลด์เสนอผู้ถือหุ้น</a>
+<a href="plan.html">แผนเต็ม (Board Pack)</a>
+<a href="brief.html">บรีฟ 1 หน้า</a>
+<a href="index.html#shareholder">ผู้ถือหุ้น · AI 12 โมดูล</a>
+</div></details>
+<details class="ev-g"><summary>แผนและตลาด</summary><div class="ev-p">
+<a href="market-survey.html">สำรวจตลาด Solar 3 ธ.ค.</a>
+<a href="market-cost.html">ต้นทุนนำเข้า (ภายใน)</a>
+<a href="index.html#funnel">Funnel ลูกค้า + dealer</a>
+<a href="index.html#calendar">แผนการตลาด 13 เดือน</a>
+<a href="index.html#youtube">อินฟลู YouTube</a>
+<a href="index.html#agency">Agency ไทย</a>
+<a href="index.html#tiktok">KOL TikTok 20</a>
+</div></details>
+<details class="ev-g"><summary>เครือข่ายร้าน</summary><div class="ev-p">
+<a href="index.html#dealers">Dealer เป้าหมาย 673</a>
+<a href="calls.html">สคริปต์โทรดีลเลอร์</a>
+<a href="index.html#playbook">คู่แข่ง & Playbook</a>
+</div></details>
+<details class="ev-g"><summary>ธุรกิจและการเงิน</summary><div class="ev-p">
+<a href="index.html#bizplan">แผนธุรกิจ + เครื่องคิดเลข</a>
+<a href="plan.html#financials">ประมาณการเงิน 3 กรณี</a>
+<a href="plan.html#risks">ความเสี่ยง</a>
+<a href="plan.html#summary">ขออนุมัติ</a>
+</div></details>
+</div><a class="ev-tab" href="data-request.html">ขอข้อมูลจากบริษัท</a></div></nav>
+<script id="ev-navjs">(function(){var n=document.getElementById("evnav");if(!n)return;var ds=[].slice.call(n.querySelectorAll("details"));function shut(x){ds.forEach(function(d){if(d!==x)d.open=false})}ds.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)shut(d)})});document.addEventListener("click",function(e){if(!n.contains(e.target))shut(null)});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;ds.forEach(function(d){if(d.open){d.open=false;d.querySelector("summary").focus()}})});
+var page=location.pathname.split("/").pop()||"index.html";var isHub=false;
+function mark(){isHub=!!document.querySelector("section[data-view]");var h=location.hash.replace("#","");var key=isHub?("#"+(h||"overview")):(page.indexOf(".html")>0?page:"index.html");var cur=null;
+[].forEach.call(n.querySelectorAll(".ev-p a"),function(a){var href=a.getAttribute("href");var k=isHub?href:href.split("#")[0];var on=isHub?(href===key):(k===page&&(href.indexOf("#")<0));if(on){a.setAttribute("aria-current","page");cur=a}else a.removeAttribute("aria-current")});
+ds.forEach(function(d){d.classList.toggle("cur",!!cur&&d.contains(cur))});shut(null)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mark);else mark();window.addEventListener("hashchange",mark);n.addEventListener("click",function(e){if(e.target.closest(".ev-p a"))setTimeout(function(){shut(null)},0)})})();</script><!--/evnav--><header class="hero">
+<img class="bgimg" src="hero/solar-hero-agency-team-meeting-day-16x9.jpg" alt="">
+
+<div class="hin">
+<span class="kick">📞 สำหรับทีมขาย · ฉบับ 30 พ.ย. 2569</span>
+<h1>สคริปต์โทรชวนเป็น<em>ดีลเลอร์โซลาร์</em></h1>
+<p>ใช้คู่กับรายชื่อ 673 ราย (Google Sheet แท็บ Dealers) · ฉบับ 30 พ.ย. 2569</p>
+<div class="stats">
+<div class="st"><b class="n">673</b><span>ราย ในชีต</span></div>
+<div class="st"><b class="n">106</b><span>เกรด A</span></div>
+<div class="st"><b class="n">235</b><span>เกรด B</span></div>
+<div class="st"><b class="n">332</b><span>เกรด C</span></div>
+<div class="st"><b class="n">7</b><span>ข้อ ที่ต้องตอบก่อนโทร</span></div>
+</div>
+</div>
+<div class="road" aria-hidden="true"></div>
+</header>
+<main class="wrap">
+<div class="legend"><blockquote>ช่อง <code>[ ]</code> คือของที่บริษัทต้องเติมก่อนเริ่มโทร ห้ามพูดตัวเลขหรือเงื่อนไขที่ยังไม่ได้ยืนยัน</blockquote><blockquote>ป้าย <span class="tag warn">[ยืนยันก่อนพูด]</span> = เป็นแผนที่ยังไม่เปิดใช้จริง ถ้าบริษัทยังไม่มี ให้ข้ามประโยคนั้น</blockquote></div>
+<nav aria-label="สารบัญในหน้า"><ul class="toc"><li><a href="#s0">0. ก่อนเริ่มโทร ต้องมีคำตอบ 7 ข้อจากบริษัท</a></li><li><a href="#s1">1. ดูแถวในชีตก่อนกดโทร (30 วินาที)</a></li><li><a href="#s2">2. สคริปต์หลัก (ทุกเกรดใช้โครงเดียวกัน)</a></li><li><a href="#s3">3. ต่างกันตรงไหนระหว่าง &quot;ช่างติดตั้ง&quot; กับ &quot;ร้านขายของ&quot;</a></li><li><a href="#s4">4. คนรับสายไม่ใช่เจ้าของ</a></li><li><a href="#s5">5. ไม่มีคนรับ / ฝากข้อความ</a></li><li><a href="#s6">6. ตอบข้อโต้แย้ง (10 ข้อที่เจอบ่อย)</a></li><li><a href="#s7">7. จดผลลงชีต</a></li><li><a href="#s8">8. ข้อความ LINE หลังวางสาย (ส่งภายในวันเดียวกัน)</a></li><li><a href="#s9">9. กติกาที่ต้องทำตาม</a></li></ul></nav>
+<section class="sec" id="s0">
+<div class="sec-h"><h2>0. ก่อนเริ่มโทร ต้องมีคำตอบ 7 ข้อจากบริษัท</h2></div>
+<div class="tw"><table class="mid"><thead><tr><th scope="col">#</th><th scope="col">เรื่อง</th><th scope="col">ค่าที่ใช้ในสคริปต์</th></tr></thead><tbody><tr><td data-label="#">1</td><td data-label="เรื่อง">ชื่อแบรนด์ / ชื่อบริษัท / ชื่อผู้โทร</td><td data-label="ค่าที่ใช้ในสคริปต์"><code>[แบรนด์]</code> <code>[บริษัท]</code> <code>[ชื่อ]</code></td></tr><tr><td data-label="#">2</td><td data-label="เรื่อง">แผงมีใบอนุญาต มอก. แล้วหรือยัง (ข้อนี้สำคัญที่สุด ถ้ายังไม่มี ห้ามเริ่มโทร)</td><td data-label="ค่าที่ใช้ในสคริปต์"><code>[มอก. เลขที่ …]</code></td></tr><tr><td data-label="#">3</td><td data-label="เรื่อง">รับประกันแผง / อินเวอร์เตอร์กี่ปี ใครเป็นคนรับเคลม</td><td data-label="ค่าที่ใช้ในสคริปต์"><code>[ปี]</code></td></tr><tr><td data-label="#">4</td><td data-label="เรื่อง">สั่งขั้นต่ำเท่าไหร่ มีสต็อกที่ไหน ส่งกี่วัน</td><td data-label="ค่าที่ใช้ในสคริปต์"><code>[ขั้นต่ำ]</code> <code>[คลัง]</code> <code>[วันส่ง]</code></td></tr><tr><td data-label="#">5</td><td data-label="เรื่อง">ราคาดีลเลอร์ / ระดับดีลเลอร์ (ถ้ามี)</td><td data-label="ค่าที่ใช้ในสคริปต์"><code>[ระดับ]</code></td></tr><tr><td data-label="#">6</td><td data-label="เรื่อง">มีส่งต่อลูกค้า (lead) ให้ดีลเลอร์จริงหรือยัง</td><td data-label="ค่าที่ใช้ในสคริปต์">ใช่ / ยัง</td></tr><tr><td data-label="#">7</td><td data-label="เรื่อง">ช่องทางส่งแคตตาล็อก (LINE OA / อีเมล) + ลิงก์</td><td data-label="ค่าที่ใช้ในสคริปต์"><code>[LINE]</code></td></tr></tbody></table></div>
+</section>
+<section class="sec" id="s1">
+<div class="sec-h"><h2>1. ดูแถวในชีตก่อนกดโทร (30 วินาที)</h2></div>
+<p>ดูแค่ 5 คอลัมน์: <strong>grade · business_type · area · review_count/rating · website_or_fb</strong><br>แล้วเลือกเวอร์ชันสคริปต์ตามตารางนี้ (จำนวนรายนับจากชีตจริง 673 ราย)</p>
+<div class="tw"><table class="wide"><thead><tr><th scope="col">เกรด</th><th scope="col">ประเภทในชีต (<code>business_type</code>)</th><th scope="col">เวอร์ชันที่ใช้</th><th scope="col">เป้าของสาย</th></tr></thead><tbody><tr><td data-label="เกรด">A (70+) · 106 ราย</td><td data-label="ประเภทในชีต (business_type)">installer 58 · solar company 38 · shop 10</td><td data-label="เวอร์ชันที่ใช้"><strong>A · คุยแบบพาร์ทเนอร์</strong></td><td data-label="เป้าของสาย">นัดคุย 20 นาที หรือเข้าไปพบ</td></tr><tr><td data-label="เกรด">B (50–69) · 235 ราย</td><td data-label="ประเภทในชีต (business_type)">installer 69 · solar company 66 · shop 73 · other 27</td><td data-label="เวอร์ชันที่ใช้"><strong>B · ชูเรื่องสต็อกกับการรับประกัน</strong></td><td data-label="เป้าของสาย">ขอส่งแคตตาล็อก + นัดโทรกลับ</td></tr><tr><td data-label="เกรด">C (&lt;50) · 332 ราย</td><td data-label="ประเภทในชีต (business_type)">shop 132 · solar company 80 · installer 73 · other 47</td><td data-label="เวอร์ชันที่ใช้"><strong>C · ถามคัดกรองก่อน</strong></td><td data-label="เป้าของสาย">รู้ว่าใช่กลุ่มเราไหม ใช้เวลาไม่เกิน 2 นาที</td></tr><tr><td data-label="เกรด">C ที่ <code>penalty_national</code> ติดลบ</td><td data-label="ประเภทในชีต (business_type)">แบรนด์ระดับประเทศ</td><td data-label="เวอร์ชันที่ใช้"><strong>ไม่ต้องชวนเป็นดีลเลอร์</strong></td><td data-label="เป้าของสาย">ถามแค่ว่าใครดูแลฝ่ายจัดซื้อ แล้วจดไว้</td></tr></tbody></table></div>
+<p>ลำดับโทร: เริ่มจากเกรด A เรียงคะแนนมากไปน้อย ทีละพื้นที่ (<code>area</code>) เพื่อให้คุยเรื่องส่งของในพื้นที่เดียวกันได้ต่อเนื่อง</p>
+<p>เปิดเว็บ/เพจของร้านดูรูปงานล่าสุด 1 รูป ใช้เปิดบทสนทนาได้ ("เห็นงานหลังคาที่ … เมื่อเดือนที่แล้ว")</p>
+</section>
+<section class="sec" id="s2">
+<div class="sec-h"><h2>2. สคริปต์หลัก (ทุกเกรดใช้โครงเดียวกัน)</h2></div>
+<div class="stack">
+<div class="box"><div class="bh"><h3>① เปิดสาย · 15 วินาที</h3><button type="button" class="cp" data-copy="v1" aria-label="คัดลอกข้อความสคริปต์">คัดลอก</button></div><div id="v1"><div class="line"><span class="who">ผู้โทร</span><p class="say">สวัสดีครับ ผม <code>[ชื่อ]</code> จาก <code>[บริษัท]</code> นำเข้าแผงโซลาร์แบรนด์ <code>[แบรนด์]</code> ครับ</p></div><div class="line"><span class="who">ผู้โทร</span><p class="say">ได้เบอร์จากหน้าร้านใน Google Maps ครับ ขอเวลา 2 นาทีได้ไหมครับ</p></div></div>
+<ul><li>ถ้าตอบ "ได้" → ไป ②</li><li>ถ้า "ไม่ว่าง" → "ได้ครับ ช่วงไหนสะดวกให้โทรกลับครับ บ่ายนี้หรือพรุ่งนี้เช้า" → จดเวลา วางสาย</li><li>ถ้าคนรับไม่ใช่เจ้าของ → ไปหัวข้อ 4 (คุยกับคนรับสายแทน)</li></ul>
+</div>
+<div class="box"><div class="bh"><h3>② ถามก่อนเสนอ · 3 คำถาม</h3><button type="button" class="cp" data-copy="v2" aria-label="คัดลอกข้อความสคริปต์">คัดลอก</button></div><div id="v2"><div class="line"><span class="who">ผู้โทร</span><ol class="qs" style="margin:0;padding-left:20px"><li><span class="say">"ตอนนี้ร้านรับติดตั้งโซลาร์บนหลังคาอยู่ใช่ไหมครับ เดือนนึงประมาณกี่งาน"</span></li><li><span class="say">"ใช้แผงกับอินเวอร์เตอร์ยี่ห้อไหนอยู่ครับ ซื้อผ่านใคร"</span></li><li><span class="say">"ตอนนี้เรื่องไหนปวดหัวที่สุดครับ ของขาด · เคลมช้า · ราคาโดนตัด · หรือหาลูกค้าใหม่"</span></li></ol></div></div>
+<blockquote class="tip">ฟังคำตอบข้อ 3 ให้จบ แล้วเลือกพูดแค่ <strong>การ์ดเดียว</strong> ใน ③ ที่ตรงกับเรื่องที่เขาบอก ห้ามพูดทุกข้อ</blockquote></div>
+<div class="box"><div class="bh"><h3>③ การ์ดตอบตามปัญหา (เลือก 1 ใบ)</h3></div>
+<div class="tw"><table class="mid"><thead><tr><th scope="col">เขาบอกว่า</th><th scope="col">พูดว่า</th></tr></thead><tbody><tr><td data-label="เขาบอกว่า"><strong>ของขาด / รอนาน</strong></td><td data-label="พูดว่า"><span class="say">"เรามีของที่คลัง <code>[คลัง]</code> ส่งถึง <code>[area]</code> ภายใน <code>[วันส่ง]</code> วันครับ สั่งขั้นต่ำ <code>[ขั้นต่ำ]</code>"</span></td></tr><tr><td data-label="เขาบอกว่า"><strong>เคลมช้า / กลัวรับประกัน</strong></td><td data-label="พูดว่า"><span class="say">"แผงรับประกัน <code>[ปี]</code> ปี ส่งเคลมกับเราได้เลย ช่างไม่ต้องแบกเอง"</span> · ถ้าเขาถอนตัวจากโครงการอุดหนุนเพราะภาระค้ำประกัน ให้ถามต่อว่า <span class="say">"ถ้ามีคนช่วยรับภาระประกันตรงนั้น จะกลับไปรับงานโครงการไหมครับ"</span></td></tr><tr><td data-label="เขาบอกว่า"><strong>ราคาโดนตัด</strong></td><td data-label="พูดว่า"><span class="say">"เรามีราคากลางให้ดีลเลอร์ และดูแลไม่ให้ดีลเลอร์ในพื้นที่เดียวกันตัดราคากันเองครับ"</span> <span class="tag warn">[ยืนยันก่อนพูด]</span></td></tr><tr><td data-label="เขาบอกว่า"><strong>หาลูกค้าใหม่ยาก</strong></td><td data-label="พูดว่า"><span class="say">"ลูกค้าที่ทักแบรนด์เข้ามาในพื้นที่ <code>[area]</code> เราจะส่งต่อให้ดีลเลอร์ใกล้ที่สุดภายใน 24 ชั่วโมงครับ"</span> <span class="tag warn">[ยืนยันก่อนพูด]</span></td></tr><tr><td data-label="เขาบอกว่า"><strong>ทีมช่างตอบลูกค้าไม่ทัน</strong></td><td data-label="พูดว่า"><span class="say">"เรามีเครื่องคิดขนาดระบบกับใบเสนอราคาใส่โลโก้ร้านให้ ช่วยปิดงานเร็วขึ้นครับ"</span> <span class="tag warn">[ยืนยันก่อนพูด]</span></td></tr><tr><td data-label="เขาบอกว่า"><strong>ไม่มีปัญหาอะไร</strong></td><td data-label="พูดว่า"><span class="say">"ดีเลยครับ งั้นขอเป็นตัวเลือกสำรองไว้ วันไหนของเจ้าเดิมขาด จะได้มีที่สั่งทันที"</span></td></tr></tbody></table></div>
+</div>
+<div class="box"><div class="bh"><h3>④ ขอขั้นถัดไป (ขอแค่ 1 อย่าง)</h3></div><div class="cards">
+<div class="box" style="background:var(--surface-2)"><div class="bh"><h3>เกรด A:</h3><button type="button" class="cp" data-copy="v3" aria-label="คัดลอกข้อความสคริปต์">คัดลอก</button></div><p id="v3"><span class="say">"ขอนัดคุย 20 นาที ผมเข้าไปที่ร้าน หรือคุยวิดีโอก็ได้ครับ <code>[วัน]</code> หรือ <code>[วัน]</code> สะดวกวันไหนครับ"</span></p></div>
+<div class="box" style="background:var(--surface-2)"><div class="bh"><h3>เกรด B:</h3><button type="button" class="cp" data-copy="v4" aria-label="คัดลอกข้อความสคริปต์">คัดลอก</button></div><p id="v4"><span class="say">"ขอส่งแคตตาล็อกกับเงื่อนไขดีลเลอร์ทาง LINE นะครับ แล้วผมโทรกลับวัน <code>[วัน]</code> ให้ดูก่อน"</span></p></div>
+<div class="box" style="background:var(--surface-2)"><div class="bh"><h3>เกรด C:</h3><button type="button" class="cp" data-copy="v5" aria-label="คัดลอกข้อความสคริปต์">คัดลอก</button></div><p id="v5">ถ้าข้อ ② ตอบว่าไม่ได้ทำโซลาร์ → <span class="say">"ขอบคุณครับ ถ้าวันหน้าเริ่มรับงานโซลาร์ ทักมาที่ <code>[LINE]</code> ได้เลยครับ"</span> แล้ววางสาย</p></div>
+</div></div>
+<div class="box"><div class="bh"><h3>⑤ ปิดสาย · 10 วินาที</h3><button type="button" class="cp" data-copy="v6" aria-label="คัดลอกข้อความสคริปต์">คัดลอก</button></div><div id="v6"><div class="line"><span class="who">ผู้โทร</span><p class="say">ขอบคุณมากครับ ผมจะส่ง LINE ไปภายในวันนี้ ชื่อ <code>[ชื่อ]</code> จาก <code>[แบรนด์]</code> นะครับ</p></div></div>
+<p>แล้ว <strong>จดผลลงชีตทันที</strong> (หัวข้อ 7)</p>
+</div>
+</div>
+</section>
+<section class="sec" id="s3">
+<div class="sec-h"><h2>3. ต่างกันตรงไหนระหว่าง "ช่างติดตั้ง" กับ "ร้านขายของ"</h2></div>
+<div class="tw"><table class="mid"><thead><tr><th scope="col"></th><th scope="col">ช่างติดตั้ง / บริษัทโซลาร์</th><th scope="col">ร้านวัสดุ / ร้านไฟฟ้า</th></tr></thead><tbody><tr><td data-label="">คำถามข้อ ② ข้อ 1</td><td data-label="ช่างติดตั้ง / บริษัทโซลาร์"><span class="say">"เดือนนึงติดกี่งาน"</span></td><td data-label="ร้านวัสดุ / ร้านไฟฟ้า"><span class="say">"มีลูกค้าถามหาแผงโซลาร์บ่อยไหมครับ"</span></td></tr><tr><td data-label="">เรื่องที่เขาสนใจ</td><td data-label="ช่างติดตั้ง / บริษัทโซลาร์">ของถึงไว · เคลมง่าย · ลูกค้าใหม่</td><td data-label="ร้านวัสดุ / ร้านไฟฟ้า">กำไรต่อชิ้น · ไม่ต้องถือสต็อกเยอะ · มีช่างแนะนำให้ลูกค้า</td></tr><tr><td data-label="">ขั้นถัดไป</td><td data-label="ช่างติดตั้ง / บริษัทโซลาร์">นัดคุย / ส่งเงื่อนไขดีลเลอร์</td><td data-label="ร้านวัสดุ / ร้านไฟฟ้า">ส่งแคตตาล็อก + ถามว่ามีช่างประจำร้านไหม</td></tr></tbody></table></div>
+</section>
+<section class="sec" id="s4">
+<div class="sec-h"><h2>4. คนรับสายไม่ใช่เจ้าของ</h2></div>
+<div class="box"><div class="bh"><span class="tag">สคริปต์</span><button type="button" class="cp" data-copy="v7" aria-label="คัดลอกข้อความสคริปต์">คัดลอก</button></div><div id="v7"><div class="line"><span class="who">ผู้โทร</span><p class="say">"ผมขอคุยกับคนที่ดูแลเรื่องสั่งแผงโซลาร์ได้ไหมครับ เรื่องเป็นตัวแทนจำหน่ายครับ"</p></div></div></div>
+<ul><li>ไม่อยู่ → <span class="say">"ปกติเข้าร้านช่วงไหนครับ แล้วคุณเจ้าของชื่ออะไรครับ"</span> (จดชื่อ + เวลา)</li><li>ขอให้ฝากเรื่อง → ฝากชื่อผู้โทร + แบรนด์ + <span class="say">"เรื่องเปิดรับดีลเลอร์ในพื้นที่ <code>[area]</code>"</span> + ขอ LINE ร้าน</li><li>ห้ามเล่าเงื่อนไขทั้งหมดให้คนรับสาย ให้เก็บไว้คุยกับคนตัดสินใจ</li></ul>
+</section>
+<section class="sec" id="s5">
+<div class="sec-h"><h2>5. ไม่มีคนรับ / ฝากข้อความ</h2></div>
+<p><strong>ฝากข้อความเสียง (ไม่เกิน 20 วินาที)</strong></p>
+<div class="box"><div class="bh"><span class="tag">สคริปต์</span><button type="button" class="cp" data-copy="v8" aria-label="คัดลอกข้อความสคริปต์">คัดลอก</button></div><div id="v8"><div class="line"><span class="who">ผู้โทร</span><p class="say">สวัสดีครับ <code>[ชื่อ]</code> จาก <code>[แบรนด์]</code> ผู้นำเข้าแผงโซลาร์ครับ โทรมาเรื่องเปิดรับดีลเลอร์ในพื้นที่ <code>[area]</code> ครับ จะส่งรายละเอียดทาง LINE <code>[LINE]</code> ไว้นะครับ ขอบคุณครับ</p></div></div></div>
+<p><strong>กติกาโทรซ้ำ:</strong> โทรได้ 3 ครั้ง เว้น 2 วันทำการ เปลี่ยนช่วงเวลา (เช้า → บ่าย → เย็น) ครบ 3 ครั้งไม่มีคนรับ = ลงผล <code>NO_ANSWER_3</code> แล้วหยุด</p>
+</section>
+<section class="sec" id="s6">
+<div class="sec-h"><h2>6. ตอบข้อโต้แย้ง (10 ข้อที่เจอบ่อย)</h2></div>
+<div class="tw"><table class="wide"><thead><tr><th scope="col">#</th><th scope="col">เขาพูดว่า</th><th scope="col">ตอบว่า</th></tr></thead><tbody><tr><td data-label="#">1</td><td data-label="เขาพูดว่า">"มีแบรนด์ประจำอยู่แล้ว"</td><td data-label="ตอบว่า"><span class="say">"ไม่ได้ให้เลิกเจ้าเดิมครับ ขอเป็นเจ้าที่สอง วันไหนของขาดหรือราคาขยับจะได้มีทางเลือก"</span></td></tr><tr><td data-label="#">2</td><td data-label="เขาพูดว่า">"ส่งข้อมูลมาก่อน"</td><td data-label="ตอบว่า"><span class="say">"ได้ครับ ส่งทาง LINE นะครับ ขอโทรกลับวัน <code>[วัน]</code> สัก 5 นาที ให้ทันดูก่อน"</span> (ต้องได้วันนัด)</td></tr><tr><td data-label="#">3</td><td data-label="เขาพูดว่า">"ราคาเท่าไหร่"</td><td data-label="ตอบว่า"><span class="say">"ราคาดีลเลอร์ขึ้นกับระดับและจำนวนที่สั่งครับ ผมส่งตารางให้ทาง LINE ครับ ปกติสั่งรอบละประมาณกี่แผงครับ"</span> (ห้ามบอกราคาปากเปล่าถ้ายังไม่มีตาราง)</td></tr><tr><td data-label="#">4</td><td data-label="เขาพูดว่า">"แผงจีนก็เหมือนกันหมด"</td><td data-label="ตอบว่า"><span class="say">"เรื่องแผงอาจใกล้กันครับ ที่ต่างคือหลังการขาย ของถึงไว เคลมกับเราได้ตรง มี มอก. <code>[เลขที่]</code> ครับ"</span></td></tr><tr><td data-label="#">5</td><td data-label="เขาพูดว่า">"ไม่มีทุนถือสต็อก"</td><td data-label="ตอบว่า"><span class="say">"สั่งขั้นต่ำ <code>[ขั้นต่ำ]</code> ครับ หรือสั่งตามงานก็ได้ ส่งถึงใน <code>[วันส่ง]</code> วัน"</span></td></tr><tr><td data-label="#">6</td><td data-label="เขาพูดว่า">"เคลมยาก ไม่อยากแบกประกัน"</td><td data-label="ตอบว่า"><span class="say">"แผงรับประกัน <code>[ปี]</code> ปี ส่งเคลมกับเราตรงครับ"</span> (ห้ามพูดว่าเราค้ำประกันโครงการแทน ถ้าบริษัทยังไม่ได้ตกลงเรื่องนี้)</td></tr><tr><td data-label="#">7</td><td data-label="เขาพูดว่า">"ไม่รู้จักแบรนด์"</td><td data-label="ตอบว่า"><span class="say">"แบรนด์ใหม่ในไทยครับ เลยอยากได้ดีลเลอร์ที่มีผลงานจริงอย่างร้านคุณ ขอส่งใบ มอก. กับผลทดสอบให้ดูก่อนครับ"</span></td></tr><tr><td data-label="#">8</td><td data-label="เขาพูดว่า">"ช่วงนี้งานน้อย"</td><td data-label="ตอบว่า"><span class="say">"งั้นจังหวะดีเลยครับ คุยเงื่อนไขไว้ก่อน พองานเข้าจะได้สั่งได้ทันที"</span></td></tr><tr><td data-label="#">9</td><td data-label="เขาพูดว่า">"ไม่ว่างคุย"</td><td data-label="ตอบว่า"><span class="say">"ไม่รบกวนครับ ช่วงไหนสะดวก 5 นาทีครับ"</span> (จดเวลา ไม่ต้องเล่าต่อ)</td></tr><tr><td data-label="#">10</td><td data-label="เขาพูดว่า">"ไม่สนใจ / อย่าโทรมาอีก"</td><td data-label="ตอบว่า"><span class="say">"ได้ครับ ขอโทษที่รบกวนครับ"</span> → ลงผล <code>DNC</code> <strong>ห้ามโทรซ้ำ</strong></td></tr></tbody></table></div>
+</section>
+<section class="sec" id="s7">
+<div class="sec-h"><h2>7. จดผลลงชีต <small>(คอลัมน์ S–W สีเหลือง ถัดจาก phone ในแท็บ Dealers · call_result กับ pain เป็นดรอปดาวน์ · วันที่ดับเบิลคลิกเลือกจากปฏิทินได้)</small></h2></div>
+<div class="tw"><table><thead><tr><th scope="col">คอลัมน์</th><th scope="col">ใส่อะไร</th></tr></thead><tbody><tr><td data-label="คอลัมน์"><code>call_date</code></td><td data-label="ใส่อะไร">วันที่โทร</td></tr><tr><td data-label="คอลัมน์"><code>call_result</code></td><td data-label="ใส่อะไร"><code>MEETING</code> นัดคุยได้ · <code>SEND_INFO</code> ขอข้อมูล+มีวันโทรกลับ · <code>CALLBACK</code> ให้โทรใหม่ · <code>NOT_FIT</code> ไม่ได้ทำโซลาร์ · <code>NO_ANSWER_1/2/3</code> · <code>DNC</code> ไม่ให้ติดต่อ</td></tr><tr><td data-label="คอลัมน์"><code>pain</code></td><td data-label="ใส่อะไร">ปัญหาที่เขาบอกในข้อ ② ข้อ 3 (ของขาด / เคลม / ราคา / ลูกค้า / ไม่มี)</td></tr><tr><td data-label="คอลัมน์"><code>current_brand</code></td><td data-label="ใส่อะไร">ยี่ห้อที่ใช้อยู่</td></tr><tr><td data-label="คอลัมน์"><code>next_step_date</code></td><td data-label="ใส่อะไร">วันที่ต้องทำขั้นถัดไป</td></tr></tbody></table></div>
+<p><strong>เป้าต่อวันต่อคน:</strong> โทร 40 สาย · คุยได้ประมาณ 12 · ได้ <code>MEETING</code> หรือ <code>SEND_INFO</code> 3–5 ราย (ตัวเลขตั้งต้น ปรับหลังโทรครบสัปดาห์แรก)</p>
+</section>
+<section class="sec" id="s8">
+<div class="sec-h"><h2>8. ข้อความ LINE หลังวางสาย (ส่งภายในวันเดียวกัน)</h2></div>
+<div class="box"><div class="bh"><span class="tag">ข้อความ LINE</span><button type="button" class="cp" data-copy="t9" aria-label="คัดลอกข้อความสคริปต์">คัดลอก</button></div><pre class="script" id="t9">สวัสดีครับคุณ [ชื่อลูกค้า] ผม [ชื่อ] จาก [แบรนด์] ที่โทรคุยเมื่อ [เวลา] ครับ
+
+ส่งรายละเอียดดีลเลอร์ตามที่คุยไว้ครับ
+1) แคตตาล็อกแผง + อินเวอร์เตอร์: [ลิงก์]
+2) ใบ มอก. เลขที่ [เลขที่]
+3) รับประกัน [ปี] ปี · ส่งเคลมกับเราตรง
+4) สั่งขั้นต่ำ [ขั้นต่ำ] · ส่งจากคลัง [คลัง] ถึง [area] ภายใน [วันส่ง] วัน
+
+ตามที่คุณ [ชื่อลูกค้า] บอกเรื่อง [pain] ผมขอโทรกลับวัน [วัน] เวลา [เวลา] ประมาณ 5 นาทีนะครับ
+สะดวกเวลาอื่นบอกได้เลยครับ</pre></div>
+</section>
+<section class="sec" id="s9">
+<div class="sec-h"><h2>9. กติกาที่ต้องทำตาม</h2></div>
+<ul><li>โทรเฉพาะ <strong>จันทร์–เสาร์ 09:00–18:00</strong></li><li>เบอร์ในชีตเป็นเบอร์ธุรกิจจากหน้าร้านใน Google Maps เท่านั้น ถ้าเจอว่าเป็นเบอร์ส่วนตัว ให้ถามว่า "สะดวกให้ติดต่อเรื่องงานที่เบอร์นี้ไหมครับ" ถ้าไม่สะดวกให้ลง <code>DNC</code></li><li>คนที่บอกไม่ให้ติดต่อ (<code>DNC</code>) ห้ามโทร ห้ามส่ง LINE ซ้ำ</li><li>ห้ามพูดตัวเลข ราคา ระยะรับประกัน หรือบริการที่ยังไม่อยู่ในตารางข้อ 0</li><li>ห้ามพูดถึงคู่แข่งในทางเสีย พูดแค่ว่าเราต่างตรงไหน</li></ul>
+</section>
+<div class="note">ค่าในช่อง <code>[ ]</code> ทุกช่องต้องมาจากบริษัทก่อนเริ่มโทร · รายชื่อดีลเลอร์อยู่ใน <a href="https://docs.google.com/spreadsheets/d/1-m5dvA6dCtY_Tz3vXRdnkHvPlgvylCq_NZ9Lgdv-G10/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Google Sheet</a> และในแท็บ <a href="index.html#dealers">Dealer 673</a> ของหน้าหลัก</div>
+</main>
+<script>
+(function(){
+  function norm(s){return s.replace(/^\s*["“”]|["“”]\s*$/g,'').trim();}
+  function textFor(el){
+    if(el.tagName==='PRE') return el.textContent;
+    var says=el.querySelectorAll('.say');
+    if(says.length){var a=[];says.forEach(function(s){
+      if(s.parentElement.closest('.say')) return;
+      a.push(norm(s.textContent));});return a.join('\n');}
+    return norm(el.textContent);
+  }
+  function pick(el){
+    var sel=window.getSelection(), r=document.createRange();
+    r.selectNodeContents(el); sel.removeAllRanges(); sel.addRange(r);
+  }
+  var timers=new WeakMap();
+  function flash(btn,state,label){
+    var old=btn.dataset.label||(btn.dataset.label=btn.textContent);
+    btn.textContent=label; btn.dataset.state=state;
+    clearTimeout(timers.get(btn));
+    timers.set(btn,setTimeout(function(){btn.textContent=old;delete btn.dataset.state;},2400));
+  }
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest('[data-copy]'); if(!btn) return;
+    var el=document.getElementById(btn.getAttribute('data-copy')); if(!el) return;
+    var txt=textFor(el);
+    var p; try{ p=navigator.clipboard.writeText(txt); }catch(err){ p=Promise.reject(err); }
+    p.then(function(){ flash(btn,'ok','คัดลอกแล้ว ✓'); },
+           function(){ pick(el); flash(btn,'sel','เลือกข้อความให้แล้ว กดคัดลอกเอง'); });
+  });
+})();
+</script>
+<script src="assets/lang-switch.js" defer></script>

@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027年市场争夺计划 · Solar Dealer Engine</title><meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&display=swap">
+<style>/* ev-base.css — 单页视觉样式，沿用 AI Dealer Engine（集团旗下公司） */
+:root{--bg:#F6F2EC;--surface:#FFFFFF;--surface-2:#EEE7DD;--ink:#1A1612;--muted:#5E5348;--line:#E0D6C8;--blue:#0F766E;--lime:#8F4500;--limebg:#FFEFD6;--asph:#1E1914;--warn:#B42318;--warnbg:#FDECEA;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1A1612;--surface:#1E1A15;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#FFB547;--limebg:#33230F;--asph:#0E0B08;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A1612;--surface:#1E1A15;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#FFB547;--limebg:#33230F;--asph:#0E0B08;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}
+*{box-sizing:border-box}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei","IBM Plex Sans Thai Looped",system-ui,sans-serif;font-size:16px;line-height:1.65}
+h1,h2,h3{font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",Mitr,sans-serif;font-weight:500;line-height:1.3;margin:0;text-wrap:balance}
+a{color:var(--blue);overflow-wrap:anywhere}
+.hero{position:relative;overflow:hidden;background:var(--asph);color:#fff}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,11,8,.92) 0%,rgba(14,11,8,.55) 60%,rgba(14,11,8,.2) 100%)}
+.road{position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#FFB547 0 48px,transparent 48px 84px);z-index:2;opacity:.9}
+.hin{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:56px max(16px, env(safe-area-inset-right,0px)) 64px max(16px, env(safe-area-inset-left,0px))}
+.kick{display:inline-flex;gap:8px;align-items:center;font-size:13px;letter-spacing:.04em;color:#FFB547;border:1px solid rgba(255,181,71,.5);border-radius:999px;padding:4px 12px}
+.hero h1{font-size:clamp(30px,6.4vw,58px);margin:18px 0 12px;max-width:18ch}
+.hero h1 em{font-style:normal;color:#FFB547}
+.hero p{max-width:56ch;color:#E8DFD2;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:28px;max-width:760px}
+.st{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px}
+.st b{display:block;font-family:"PingFang SC","Noto Sans SC",Mitr,sans-serif;font-size:28px;font-weight:500;color:#fff;line-height:1.1}
+.st span{font-size:13px;color:#D6C9B6}
+.wrap{max-width:1180px;margin:0 auto;padding:36px max(16px, env(safe-area-inset-right,0px)) 56px max(16px, env(safe-area-inset-left,0px))}
+.wrap>*{min-width:0}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:36px 0 16px}
+.sec-h h2{font-size:clamp(22px,4vw,30px)}
+.sec-h p{margin:0;color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.card,.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card h3,.box h3{font-size:18px;margin-bottom:8px}
+.card h3{color:var(--blue)}
+.box ol,.box ul{margin:0;padding-left:20px;color:var(--muted)}
+.box li{margin:4px 0}
+.tag{display:inline-block;font-size:12px;color:var(--lime);background:var(--limebg);border-radius:999px;padding:3px 10px}
+.tag.warn{color:var(--warn);background:var(--warnbg)}
+.note{margin-top:28px;padding:14px 16px;border-left:4px solid var(--lime);background:var(--surface);border-radius:14px;font-size:14px;color:var(--muted)}
+.tw{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+thead th{font-size:13px;font-weight:600;color:var(--muted);background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.n{font-variant-numeric:tabular-nums}
+code{font-family:inherit;background:var(--surface-2);border-radius:6px;padding:0 6px}
+blockquote{margin:12px 0;padding:10px 14px;border-left:4px solid var(--blue);background:var(--surface);border-radius:10px;color:var(--muted)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+.hero .ai-tag{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:14px;z-index:3;font-size:11.5px;color:#E8DFD2;background:rgba(14,11,8,.6);border-radius:999px;padding:2px 10px}
+@media (max-width:640px){.tw table,.tw thead,.tw tbody,.tw tr,.tw th,.tw td{display:block}.tw thead{display:none}.tw tr{border-bottom:1px solid var(--line);padding:8px 0}.tw tr:last-child{border-bottom:0}.tw td{border:0;padding:4px 14px}.tw td::before{content:attr(data-h);display:block;font-size:12px;color:var(--muted)}}
+ul,ol{padding-left:22px}li{margin:4px 0}
+</style>
+<style>.hero .bgimg{opacity:.5}.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}.card ul{margin:8px 0 10px;color:var(--muted)}</style>
+<link rel="stylesheet" href="../assets/fg-brand.css">
+</head>
+<body>
+<!--NAV--><!--evnav--><style id="ev-nav">/* ev-nav.css — 分组导航菜单，与 AI Dealer Engine（集团旗下公司）保持一致 · 全站通用 */
+#evnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:1000;background:#1A1612;border-bottom:2px solid #FFB547;font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;max-width:100%}
+#evnav .ev-in{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;max-width:1180px;margin:0 auto;padding:6px max(16px, env(safe-area-inset-right,0px)) 6px max(16px, env(safe-area-inset-left,0px))}
+#evnav a{flex:none;display:flex;align-items:center;min-height:40px;color:#D8CDBE;text-decoration:none;font-size:14px;line-height:1.25;padding:8px 12px;border-radius:10px;white-space:nowrap;border:1px solid transparent;background:none}
+#evnav a.evb{font-family:"PingFang SC","Noto Sans SC",Mitr,sans-serif;font-weight:500;color:#fff;padding-left:0;font-size:15px;gap:6px}
+#evnav a.evb b{color:#FFB547}
+#evnav .ev-gs{display:flex;flex-wrap:wrap;gap:6px}
+#evnav details{position:relative}
+#evnav summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #3A3128;color:#D8CDBE;font-size:14px;line-height:1.25;white-space:nowrap;user-select:none}
+#evnav summary::-webkit-details-marker{display:none}
+#evnav summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+#evnav details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+#evnav summary:hover,#evnav details[open]>summary{color:#fff;border-color:#FFB547}
+#evnav .cur>summary{background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600}
+#evnav a:focus-visible,#evnav summary:focus-visible{outline:3px solid #FFB547;outline-offset:2px}
+#evnav .ev-p{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;display:grid;gap:2px;padding:6px;background:#1E1A15;border:1px solid #FFB547;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.38);z-index:1001}
+#evnav .ev-g:last-child .ev-p{left:auto;right:0}
+#evnav .ev-p a{border-radius:8px;padding:10px 12px}
+#evnav .ev-p a:hover{background:#2E271F;color:#fff}
+#evnav .ev-p a[aria-current=page]{background:#FFB547;color:#1A1612;font-weight:600}
+#evnav .ev-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#evnav a.ev-tab{margin-left:auto;background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600;border-radius:999px;padding:8px 16px}
+#evnav a.ev-tab:hover{background:#FFC873;color:#1A1612}
+#evnav a.ev-tab[aria-current=page]{box-shadow:0 0 0 2px #1A1612,0 0 0 4px #FFB547}
+@media (max-width:640px){
+#evnav .ev-in{padding:6px 12px;gap:4px}
+#evnav .ev-gs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:4px;padding-bottom:4px}
+#evnav details{position:static;min-width:0}
+#evnav summary{justify-content:center;text-align:center;white-space:normal;border-radius:10px;font-size:12.5px;line-height:1.2;padding:6px 4px;min-height:44px;height:100%}
+#evnav summary::after{display:none}
+#evnav .ev-p,#evnav .ev-g:last-child .ev-p{top:auto;left:12px;right:12px;min-width:0;margin-top:6px}
+#evnav a.ev-tab{order:1;font-size:13px;min-height:40px;padding:6px 12px}
+#evnav .ev-gs{order:2}}
+body::before{background:#1A1612!important}
+</style>
+<style id="fg-logo">#evnav a.evb{gap:8px}#evnav a.evb img{display:block;height:auto;max-width:none}#evnav .evb-mk{width:24px}#evnav .evb-wm{width:96px}#evnav .evb-sub{font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;font-size:12px;font-weight:400;color:#9E9384;border-left:1px solid #3A322A;padding-left:8px}@media(max-width:520px){#evnav .evb-sub{display:none}}</style><nav id="evnav" aria-label="主导航"><div class="ev-in"><a class="evb" href="index.html#overview" aria-label="Flash Green · Solar Dealer Engine"><img class="evb-mk" src="../brand/flashgreen-mark-transparent.png" alt="" width="24" height="28"><img class="evb-wm" src="../brand/flashgreen-wordmark-light.png" alt="FLASH GREEN" width="96" height="20"><span class="evb-sub">Solar Dealer Engine</span></a><div class="ev-gs">
+<details class="ev-g"><summary>总览</summary><div class="ev-p">
+<a href="index.html#overview">首页</a>
+<a href="plan-2027.html">2027年市场争夺计划</a>
+<a href="ceo-checklist.html">CEO 行动清单</a>
+<a href="deck.html">股东路演演示文稿</a>
+<a href="plan.html">完整计划书（董事会版）</a>
+<a href="brief.html">一页纸执行摘要</a>
+<a href="index.html#shareholder">股东专区 · 12 大 AI 模块</a>
+</div></details>
+<details class="ev-g"><summary>规划与市场</summary><div class="ev-p">
+<a href="market-survey.html">12月3日光伏市场调研</a>
+<a href="market-cost.html">进口成本测算（内部）</a>
+<a href="index.html#funnel">客户与经销商转化漏斗</a>
+<a href="index.html#calendar">13 个月营销日历</a>
+<a href="index.html#youtube">YouTube 行业达人</a>
+<a href="index.html#agency">泰国本土代理机构</a>
+<a href="index.html#tiktok">20 位 TikTok KOL</a>
+</div></details>
+<details class="ev-g"><summary>经销商网络</summary><div class="ev-p">
+<a href="index.html#dealers">673 家目标经销商</a>
+<a href="calls.html">经销商外呼话术脚本</a>
+<a href="index.html#playbook">竞争对手与实战手册</a>
+</div></details>
+<details class="ev-g"><summary>商业与财务</summary><div class="ev-p">
+<a href="index.html#bizplan">商业计划与测算器</a>
+<a href="plan.html#financials">三情景财务预测</a>
+<a href="plan.html#risks">风险与应对</a>
+<a href="plan.html#summary">董事会审批事项</a>
+</div></details>
+</div><a class="ev-tab" href="data-request.html">向公司征集数据</a></div></nav>
+<script id="ev-navjs">(function(){var n=document.getElementById("evnav");if(!n)return;var ds=[].slice.call(n.querySelectorAll("details"));function shut(x){ds.forEach(function(d){if(d!==x)d.open=false})}ds.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)shut(d)})});document.addEventListener("click",function(e){if(!n.contains(e.target))shut(null)});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;ds.forEach(function(d){if(d.open){d.open=false;d.querySelector("summary").focus()}})});
+var page=location.pathname.split("/").pop()||"index.html";var isHub=false;
+function mark(){isHub=!!document.querySelector("section[data-view]");var h=location.hash.replace("#","");var key=isHub?("#"+(h||"overview")):(page.indexOf(".html")>0?page:"index.html");var cur=null;
+[].forEach.call(n.querySelectorAll(".ev-p a"),function(a){var href=a.getAttribute("href");var k=isHub?href:href.split("#")[0];var on=isHub?(href===key):(k===page&&(href.indexOf("#")<0));if(on){a.setAttribute("aria-current","page");cur=a}else a.removeAttribute("aria-current")});
+ds.forEach(function(d){d.classList.toggle("cur",!!cur&&d.contains(cur))});shut(null)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mark);else mark();window.addEventListener("hashchange",mark);n.addEventListener("click",function(e){if(e.target.closest(".ev-p a"))setTimeout(function(){shut(null)},0)})})();</script><!--/evnav-->
+<header class="hero">
+<img class="bgimg" src="../hero/solar-card-14-plan-2027-day-16x9.jpg" alt="">
+<div class="hin">
+<span class="kick">市场争夺计划 · 2027年</span>
+<h1>2027年赢下光伏市场，靠的是<em>信任</em>，而非低价</h1>
+<p>采用能源营销机构通用的五维诊断框架审视自身：谁能掌控客户信赖的经销商网络，并打通分期付款通道，谁就能胜出。</p>
+<div class="stats">
+<div class="st"><b>10 GW</b><span>《PDP 2026》草案屋顶光伏装机目标</span></div>
+<div class="st"><b>1月31日</b><span>5万泰铢补贴资格报名截止（2027年）</span></div>
+<div class="st"><b>20,282</b><span>原计划实际装机户数（2026年5月），目标90,000户</span></div>
+<div class="st"><b>156</b><span>泰国消保委（OCPB）受理的光伏投诉案件</span></div>
+<div class="st"><b>+9–15%</b><span>开泰研究中心预计的组件进口价格涨幅</span></div>
+</div>
+</div>
+<div class="road"></div>
+</header>
+
+<main class="wrap">
+
+<p style="margin:0 0 18px"><a href="plan-2027-deck.html" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;background:#FFB547;color:#1A1612;font-weight:600;text-decoration:none">打开 18 页董事会演示文稿 →</a><a href="ceo-checklist.html" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;font-weight:600;text-decoration:none;margin:0 8px 8px 0;background:var(--surface);color:var(--ink);border:1px solid var(--line)">CEO 行动清单 →</a><a href="data-request.html" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;font-weight:600;text-decoration:none;margin:0 8px 8px 0;background:var(--surface);color:var(--ink);border:1px solid var(--line)">向公司征集数据 →</a><a href="https://drive.google.com/uc?export=download&id=1GiEmoN0HBFMLvisnygCodG86SCdlp68H" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;font-weight:600;text-decoration:none;margin:0 8px 8px 0;background:var(--surface);color:var(--ink);border:1px solid var(--line)">下载 PDF 演示文稿（Google Drive）↗</a></p>
+<div class="note" style="margin-top:0"><b>核心一句话结论：</b>2027年市场将在政府政策拉动下迎来增长，但消费者既担心被不良商家欺骗，又顾虑一次性大额支出。最终胜出的品牌必须一站式提供<b>“认证经销商 + 分期付款方案 + 真实回报实证”</b>，且必须在2027年1月31日补贴报名截止前启动布局。</div>
+
+<p class="note"><b>本页为计划基准页：</b>若其他页面的日期或数据与本页存在差异，一律以本页为准 · 最近更新：2026年12月1日</p>
+<div class="sec-h"><h2>0 · 首月冲刺（前 30 天）：2026年12月报名截止前</h2><p>距离5万泰铢补贴窗口关闭仅剩约 9 周（自12月1日起计），以下工作必须在元旦前启动</p></div>
+<div class="tw"><table><thead><tr><th>时间窗口</th><th>核心任务</th><th>责任人</th><th>验收标准</th></tr></thead><tbody>
+<tr><td data-h="时间窗口">12月1–5日</td><td data-h="核心任务">确认光伏组件的泰国工业标准 TIS 61730 许可证，以及逆变器型号是否已列入地方电力局（PEA）/大都会电力局（MEA）准入名录</td><td data-h="责任人">产品部</td><td data-h="验收标准">取得可公开核验的许可证编号及名录页面</td></tr>
+<tr><td data-h="时间窗口">12月1–10日</td><td data-h="核心任务">核查 A 级经销商中已有多少家完成 PEA/MEA 合格施工商备案</td><td data-h="责任人">渠道销售负责人</td><td data-h="验收标准">完成全部 106 家门店的状态核查表（见第 0.1 节）</td></tr>
+<tr><td data-h="时间窗口">12月1–15日</td><td data-h="核心任务">洽谈 2–3 家分期金融合作伙伴，并与其中 1 家签署初步合作协议</td><td data-h="责任人">CEO + 财务部</td><td data-h="验收标准">12月15日前完成签约 · 目标1月起客户可实际办理分期</td></tr>
+<tr><td data-h="时间窗口">12月5–20日</td><td data-h="核心任务">为2–9月安装高峰期提前下达备货订单</td><td data-h="责任人">运营部</td><td data-h="验收标准">采购数量与交付日期均已书面确认</td></tr>
+<tr><td data-h="时间窗口">12月10–31日</td><td data-h="核心任务">从 A 级经销商中认证首批 20 家试点门店（不贪求单月完成全部 106 家）· 审核清单须包含可开具2026年10月27日及以后日期的全额税务发票或电子税务发票（e-Tax Invoice）</td><td data-h="责任人">渠道销售负责人</td><td data-h="验收标准">20 家试点门店通过清单审核并完成电力局备案</td></tr>
+<tr><td data-h="时间窗口">12月15–31日</td><td data-h="核心任务">上线“补贴仍可申请”营销活动，采用表单 + LINE OA（按12月营销日历配备电费账单拍照测算工具），通过 LINE 人工向试点门店派发线索，并附带符合《个人数据保护法》（PDPA）的授权同意文本</td><td data-h="责任人">市场部</td><td data-h="验收标准">客户线索在 24 小时内送达门店</td></tr>
+<tr><td data-h="时间窗口">12月内</td><td data-h="核心任务">预订2027年行业展会展位（见第 5.1 节），并在 PEA 辖区外府加速拓展新经销商（现有 673 家名单中有 295 家集中在曼谷及周边）</td><td data-h="责任人">市场部 + 渠道销售负责人</td><td data-h="验收标准">取得展位确认函 · 新增外府经销商拓展名单</td></tr>
+<tr><td data-h="时间窗口">12月内</td><td data-h="核心任务">法务部审核“建议零售价”表述、PDPA 数据授权文本及工程质保责任边界</td><td data-h="责任人">财务部 + 法务部</td><td data-h="验收标准">出具正式书面法务意见</td></tr>
+</tbody></table></div>
+<p class="note">完整版“查找附近经销商”页面将于2月上线，届时补贴报名已截止，因此12月至1月期间先用轻量表单承接 · 责任人目前按岗位暂列，待公司提供正式组织架构后对应到人。</p>
+
+<div class="sec-h"><h2>0.1 · 我方经销商与设备是否已具备补贴资格</h2><p>任何一项未通过核验，均不得将5万泰铢补贴政策用于该门店或设备的宣传与销售</p></div>
+<div class="tw"><table><thead><tr><th>核验项目</th><th>须列入的官方名录</th><th>当前状态</th><th>确认日期</th></tr></thead><tbody>
+<tr><td data-h="核验项目">光伏组件</td><td data-h="须列入的官方名录">TIS 61730 许可证（泰国工业标准协会 TISI）</td><td data-h="当前状态">待公司确认</td><td data-h="确认日期">—</td></tr>
+<tr><td data-h="核验项目">逆变器</td><td data-h="须列入的官方名录">PEA / MEA 准入设备名录</td><td data-h="当前状态">待公司确认</td><td data-h="确认日期">—</td></tr>
+<tr><td data-h="核验项目">储能电池</td><td data-h="须列入的官方名录">PEA / MEA 准入设备名录</td><td data-h="当前状态">待公司确认</td><td data-h="确认日期">—</td></tr>
+<tr><td data-h="核验项目">106 家 A 级经销商</td><td data-h="须列入的官方名录">合格施工商名录（peoplesolar.pea.co.th · peoplesolar.mea.or.th）</td><td data-h="当前状态">尚未核查</td><td data-h="确认日期">—</td></tr>
+<tr><td data-h="核验项目">235 家 B 级经销商</td><td data-h="须列入的官方名录">同一合格施工商名录</td><td data-h="当前状态">尚未核查</td><td data-h="确认日期">—</td></tr>
+</tbody></table></div>
+<p class="note">政策条件：选择未备案施工商安装 = 无法获得5万泰铢补贴 · 补贴款在电力局完成并网后拨付 · 每块电表装机容量为 5–10 kW · 不可与20万泰铢个税抵扣政策叠加使用（<a href="https://www.sanook.com/money/960219/">Sanook</a> · <a href="https://www.thansettakij.com/economy/energy/671963">《经济基础报》</a> 🟡 须与 PEA/MEA 官方公告再次核对）· 尚未通过资格核验的门店或设备，改以个税抵扣或分期付款方案切入销售。</p>
+
+<div class="sec-h"><h2>1 · 2027年市场格局发生了哪些变化</h2><p>数据截至2026年11月30日</p></div>
+<div class="tw"><table>
+<thead><tr><th>市场变化</th><th>关键数据</th><th>对我方的战略含义</th><th>信息来源</th></tr></thead>
+<tbody>
+<tr><td data-h="市场变化">政府大规模开放屋顶光伏政策</td><td data-h="关键数据" class="n">《PDP 2026》草案：屋顶光伏目标 10 GW · 户用净计费（Net Billing）500 MW · 首期覆盖 500,000 户</td><td data-h="对我方的战略含义">市场扩容已成定局，谁拥有具备交付能力的经销商网络，谁就能抢占份额</td><td data-h="信息来源"><a href="https://www.pv-magazine.com/2026/09/10/thailand-paves-the-way-for-10-gw-of-rooftop-solar/">pv-magazine 2026年9月10日</a></td></tr>
+<tr><td data-h="市场变化">5万泰铢补贴报名率仍偏低</td><td data-h="关键数据" class="n">已报名 76,244 户（尚未装机）≈ 100万个名额目标的 7.6% · 截至2026年11月25日 · 2027年1月31日截止</td><td data-h="对我方的战略含义">已报名用户仍需寻找已备案施工商方可申领补贴，我方门店须在12月做好承接准备</td><td data-h="信息来源">MGR 经 headtopics 转载（2026年11月25日）⚠️</td></tr>
+<tr><td data-h="市场变化">需求高度集中于外府地区</td><td data-h="关键数据" class="n">PEA 辖区 55,513 户（73%）· MEA 辖区 20,731 户（27%）</td><td data-h="对我方的战略含义">外府经销商网络的重要性远高于曼谷地区的线上广告投放</td><td data-h="信息来源">MGR 经 headtopics 转载 ⚠️</td></tr>
+<tr><td data-h="市场变化">大量意向客户未通过政策资格审查</td><td data-h="关键数据" class="n">PEA 辖区 80,361 名申请者中有 26,509 人未通过审查</td><td data-h="对我方的战略含义">若数据属实，约三分之一意向客户必须通过商业分期方案转化</td><td data-h="信息来源">⚠️ 单一来源：MGR 经 headtopics 转载（此前引用的 Policy Watch 页面并无此项数据）</td></tr>
+<tr><td data-h="市场变化">报名量不等于实际装机量</td><td data-h="关键数据">实际装机 20,282 户 ≈ 2028年前 90,000 户目标的 23%（能源部原定计划，早于5万泰铢补贴出台）</td><td data-h="对我方的战略含义">真正胜出的是能快速签单并完成并网交付的门店，而非单纯收集线索的团队</td><td data-h="信息来源"><a href="https://policywatch.thaipbs.or.th/article/economy-256">Policy Watch 2026年5月27日</a> 🟡</td></tr>
+<tr><td data-h="市场变化">必须由备案施工商承建</td><td data-h="关键数据">未备案门店施工 = 失去5万泰铢补贴 · 补贴于并网后发放 · 装机容量 5–10 kW</td><td data-h="对我方的战略含义">完成电力局备案是纳入我方认证经销商体系的第一道门槛（见第 0.1 节）</td><td data-h="信息来源"><a href="https://www.sanook.com/money/960219/">Sanook</a> · <a href="https://www.thansettakij.com/economy/energy/671963">《经济基础报》</a> 🟡</td></tr>
+<tr><td data-h="市场变化">国有银行推出低息光伏贷款</td><td data-h="关键数据" class="n">年利率 2.5% 固定 7 年 · 总授信额度 75,000 百万泰铢 · 政府储蓄银行（GSB）受理至2027年7月31日</td><td data-h="对我方的战略含义">经销商必须熟练协助客户办理贷款申请；谁能代办全套材料，谁就更容易成交</td><td data-h="信息来源"><a href="https://www.nationthailand.com/thailand/general/40071771">Nation 2026年10月2日</a> · <a href="https://www.pptvhd36.com/news/Wealth/286014">PPTV</a></td></tr>
+<tr><td data-h="市场变化">行业信任度处于低位</td><td data-h="关键数据" class="n">泰国消保委（OCPB）受理光伏投诉 156 起，涉案损失总额逾 4,000 万泰铢</td><td data-h="对我方的战略含义">“官方认证门店 + 品牌施工质保”远比“低价组件”更具成交说服力</td><td data-h="信息来源"><a href="https://www.dailynews.co.th/news/5877116/">《每日新闻》</a></td></tr>
+<tr><td data-h="市场变化">补贴项目存在刚性时间节点</td><td data-h="关键数据" class="n">报名截止 2027年1月31日 · 并网申请截止 2027年8月31日 · 并网验收完成截止 2027年9月30日</td><td data-h="对我方的战略含义">2–9月施工高度集中，门店必须备足施工人力与库存，否则客户将丧失补贴资格</td><td data-h="信息来源"><a href="https://policywatch.thaipbs.or.th/article/economy-310">Policy Watch</a> 🟢</td></tr>
+<tr><td data-h="市场变化">余电上网售电通道开启</td><td data-h="关键数据" class="n">2.20 泰铢/度 · 每块电表不超过 5 kW · 购电协议 20 年 · 总上限 500 MW · 允许配储</td><td data-h="对我方的战略含义">2.20 泰铢/度的上网电价低于居民购电价，日间用电少的家庭回本较慢，应主推配储方案 · 待核对能源监管委员会（ERC）正式公告后再写入测算器 · 10 kW 套餐仅前 5 kW 可售电</td><td data-h="信息来源"><a href="https://policywatch.thaipbs.or.th/article/economy-310">Policy Watch 2026年10月28日</a> 🟢 · <a href="https://www.pattayamail.com/news/thailand-launches-new-500mw-household-solar-buyback-scheme-at-2-20-baht-555">Pattaya Mail</a> 🟡</td></tr>
+<tr><td data-h="市场变化">补贴适用系统设有价格上限</td><td data-h="关键数据" class="n">5 kW 系统总价不超过 140,000 泰铢（折合 ≈ 28,000 泰铢/kWp · 内部折算）</td><td data-h="对我方的战略含义">享受补贴的建议零售价套餐必须控制在上限以内，否则客户无法获批补贴</td><td data-h="信息来源"><a href="https://policywatch.thaipbs.or.th/article/economy-310">Policy Watch 2026年10月28日</a> 🟢</td></tr>
+<tr><td data-h="市场变化">报名后的关键履约节点</td><td data-h="关键数据" class="n">现场勘察截止 2027年6月30日 · 并网申请截止 2027年8月31日 · 验收并网完成截止 2027年9月30日</td><td data-h="对我方的战略含义">门店自2月起即须安排充足勘察排期 · 税务发票日期须不早于2026年10月27日 · Sanook（2026年10月28日）报道一致指出9月30日为必须完成并网的最终期限</td><td data-h="信息来源"><a href="https://policywatch.thaipbs.or.th/article/economy-310">Policy Watch 2026年10月28日</a> 🟢</td></tr>
+<tr><td data-h="市场变化">未享补贴人群可适用个税抵扣</td><td data-h="关键数据" class="n">最高可抵扣 200,000 泰铢 · 有效期至 2028年12月31日 · 不可与政府现金补贴叠加</td><td data-h="对我方的战略含义">针对未通过补贴审查的高收入群体形成核心卖点，但门店必须具备开具 e-Tax Invoice 的能力</td><td data-h="信息来源"><a href="https://www.thansettakij.com/economy/energy/653653">《经济基础报》</a> 🟢</td></tr>
+<tr><td data-h="市场变化">光伏组件须具备 TIS 认证及进口许可</td><td data-h="关键数据" class="n">部级法规将光伏组件列为管制商品，执行 TIS 61730 第 2 部分标准（2026年10月28日签署 · 按完整计划书自2026年10月30日起施行）</td><td data-h="对我方的战略含义">2027年批次进口前必须核实全部证照，并将“合规正品保障”转化为核心卖点</td><td data-h="信息来源"><a href="https://www.thairath.co.th/news/politic/2968811">《泰国日报》</a> 🟡 尚未见《政府公报》原文</td></tr>
+<tr><td data-h="市场变化">中国组件大量涌入泰国市场</td><td data-h="关键数据" class="n">2026年1–7月进口量同比增长 88.7% · 其中 99.3% 来自中国</td><td data-h="对我方的战略含义">市场供给过剩，单纯卖组件必陷价格血战，必须转型“系统套餐 + 全流程服务”</td><td data-h="信息来源"><a href="https://www.nationthailand.com/business/economy/40071287">Nation 2026年9月21日</a> 🟢</td></tr>
+<tr><td data-h="市场变化">进口采购成本趋于上升</td><td data-h="关键数据" class="n">中国自2026年4月1日起取消光伏组件出口增值税退税 · 开泰研究中心预计进口价上涨 9–15%</td><td data-h="对我方的战略含义">严禁发动价格战，转而以服务体系与金融分期建立竞争壁垒</td><td data-h="信息来源">Nation 2026年4月2日（转引自竞品调研，尚未查阅原文）🟡</td></tr>
+<tr><td data-h="市场变化">头部竞品已将分期金融作为核心武器</td><td data-h="关键数据" class="n">HomePro 推出 60 期 0 息分期 · 华为 × CardX 通过认证门店提供分期 · BlueRing 月付低至 699 泰铢起</td><td data-h="对我方的战略含义">若我方缺乏分期方案，经销商在客户开口问第一个问题时就会出局</td><td data-h="信息来源"><a href="https://www.homepro.co.th/p/1256886">HomePro</a> · <a href="https://solar.huawei.com/th/promotions/fusionsolar-cardx-2026/">Huawei × CardX</a></td></tr>
+</tbody></table></div>
+
+<div class="sec-h"><h2>2 · 以能源营销机构五维框架审视自身</h2><p>专业能源营销机构在每个项目中反复验证的诊断标准</p></div>
+<div class="tw"><table>
+<thead><tr><th>维度</th><th>机构核心拷问</th><th>我方现有基础</th><th>当前短板（2027年必须补齐）</th></tr></thead>
+<tbody>
+<tr><td data-h="维度"><b>1. 品牌定位</b></td><td data-h="机构核心拷问">客户能否用一句话记住我们？</td><td data-h="我方现有基础">12 家竞品对标表 · CEO Bow 女士个人品牌页</td><td data-h="当前短板（2027年必须补齐）">提炼全渠道统一的单一核心承诺，例如“选认证门店装光伏，交付即享品牌质保”</td></tr>
+<tr><td data-h="维度"><b>2. 经销商赋能</b></td><td data-h="机构核心拷问">门店卖我们的产品是否比卖竞品更轻松？</td><td data-h="我方现有基础">673 家目标经销商名录 · 3 级外呼话术 · 投资回报期测算器</td><td data-h="当前短板（2027年必须补齐）">普通/银牌/金牌三级体系 · 认证授牌 · 建议零售价套餐 · 成套销售工具包（手册、短视频、AI 报价单）</td></tr>
+<tr><td data-h="维度"><b>3. 需求拉动</b></td><td data-h="机构核心拷问">客户是否会主动找上我们的门店？</td><td data-h="我方现有基础">13 个月营销日历 · 20 位 KOL · YouTube 行业达人</td><td data-h="当前短板（2027年必须补齐）">上线“查找附近经销商”页面并按区域精准派单 · 建立全链路渠道归因追踪系统</td></tr>
+<tr><td data-h="维度"><b>4. 实证与信任</b></td><td data-h="机构核心拷问">客户能否确信不会被坑骗？</td><td data-h="我方现有基础">风险登记册 · TIS 认证合规清单</td><td data-h="当前短板（2027年必须补齐）">30 户安装前后真实电费账单对比 · 屋顶健康检查清单 · 品牌方兜底施工质保 · 总部直达投诉通道</td></tr>
+<tr><td data-h="维度"><b>5. 售后与复购</b></td><td data-h="机构核心拷问">老客户是否愿意主动转介绍？</td><td data-h="我方现有基础">转化漏斗中已规划转介绍环节</td><td data-h="当前短板（2027年必须补齐）">售后专属 LINE OA · 年度光伏板清洗服务 · 老带新推荐激励 · 面向存量客户增购储能电池</td></tr>
+</tbody></table></div>
+
+<div class="sec-h"><h2>3 · 选择必胜的四大战场</h2><p>不全面出击，聚焦我们最具优势的 4 个细分战场（战略假设，须以第一季度实际销量验证）</p></div>
+<div class="cards">
+<div class="card"><h3>战场 A · 外府 PEA 辖区</h3><p>73% 的补贴报名用户集中于此（⚠️ 单一来源）。我们可从 673 家名录中按县级行政区精选门店，将总部营销线索按就近原则轮流派发给认证经销商（2027年暂不授予县级独家权，业绩达标门店于2028年获得县级独家授权）· 须加速外府拓店，因现有 673 家名录中有 295 家位于曼谷及周边。</p><span class="tag">核心主战场</span></div>
+<div class="card"><h3>战场 B · 未通过补贴资格人群</h3><p>针对无力一次性付款或未通过政府补贴审查的客户（具体客群规模待核实），通过认证经销商提供商业分期方案，使月供金额接近每月节省的电费。</p><span class="tag">以本地门店直面竞争 HomePro/CardX</span></div>
+<div class="card"><h3>战场 C · 储能刚需家庭</h3><p>核心诉求不是单纯回本，而是“停电无忧”的安全感；将 5 kW + 储能电池套餐作为下半年主推产品。</p><span class="tag">高客单价高毛利</span></div>
+<div class="card"><h3>战场 D · 小型商铺及中小微企业（SME）屋顶</h3><p>日间用电负荷高，投资回报期显著短于普通住宅，且社区商户间口碑传播极强；交由 A 级经销商作为第二增长曲线推进。</p><span class="tag">第二季度试点</span></div>
+</div>
+
+<div class="sec-h"><h2>3.5 · 三年北极星目标与阶梯里程碑</h2><p>财务模型中的2027年目标为基准情景，而非增长天花板；下表阐明若要迈向更高台阶所需满足的前提条件（系条件推演，非业绩承诺）</p></div>
+<div class="box"><p><b>北极星愿景：</b>成为每个县域消费者触手可及、值得信赖且支持分期付款的本地光伏门店——客户不再因低价妥协，而是因真实案例与灵活金融方案选择我们。</p></div>
+<div class="cards">
+<div class="card"><h3>2027年 · 验证渠道网络跑通</h3><p>25 家实际出单门店 · 装机 168 套（基准情景）· 首批分期金融合作伙伴落地运行 · 第 90 天阶段关卡为 7 家实际出单门店。</p><span class="tag">模型测算数据</span></div>
+<div class="card"><h3>2028年 · 锁定区域壁垒</h3><p>向绩优门店开放县级独家授权 · 20万泰铢个税抵扣将于2028年12月31日到期，须把握末班车窗口冲量 · 通过 LINE OA 向存量客户交叉销售储能电池。</p><span class="tag">按季度推进</span></div>
+<div class="card"><h3>2029年 · 脱离政策补贴实现自造血</h3><p>个税抵扣退坡后，营收须依托存量客户运营、储能增购、年度运维清洗及口碑转介绍驱动；具体指标暂不预设，待2027年实战数据沉淀后制定。</p><span class="tag">战略构想，尚未验证</span></div>
+</div>
+<div class="tw"><table>
+<thead><tr><th>目标层级</th><th>实际出单门店数</th><th>年装机量（套）</th><th>占首期 500,000 户比例</th><th>必须满足的前提条件</th></tr></thead>
+<tbody>
+<tr><td data-h="目标层级">基准情景（财务模型）</td><td data-h="实际出单门店数" class="n">25 家</td><td data-h="年装机量（套）" class="n">168</td><td data-h="占首期 500,000 户比例" class="n">0.034%</td><td data-h="必须满足的前提条件">按计划顺利通过第 90 天阶段关卡</td></tr>
+<tr><td data-h="目标层级">挑战目标：实现盈亏平衡</td><td data-h="实际出单门店数" class="n">56 家（按 6.7 套/店）或 25 家（按 15 套/店）</td><td data-h="年装机量（套）" class="n">374（2.2 倍）</td><td data-h="占首期 500,000 户比例" class="n">0.075%</td><td data-h="必须满足的前提条件">若走 56 家路径，须邀约约 760 家门店，已超出当前 673 家总名单，因此必须拓展新渠道，或借助分期方案与总部派单将单店产能提升至更高水平</td></tr>
+<tr><td data-h="目标层级">愿景参照（非考核目标）</td><td data-h="实际出单门店数" class="n">约 333 家（按 15 套/店）</td><td data-h="年装机量（套）" class="n">5,000</td><td data-h="占首期 500,000 户比例" class="n">1%</td><td data-h="必须满足的前提条件">须在全国认证约 430 家门店（含 673 家名录之外），且单店年交付能力达 15 套；须先获得公司真实的成本、定价与库存数据予以验证</td></tr>
+</tbody></table></div>
+<p class="note">测算口径：单店年均 6.7 套源自财务模型（168 ÷ 25）；15 套/店系敏感性测算假设，用于评估提效空间。签约门店实际出单率按 78% 计，漏斗转化率参照邀约 341 家、签约 32 家测算。</p>
+
+<div class="sec-h"><h2>3.6 · 护城河：竞品难以复制的核心壁垒</h2><p>规划团队初步判断，尚未经过市场实战检验，用于确定资源投入的优先次序</p></div>
+<div class="tw"><table>
+<thead><tr><th>核心资产</th><th>为何难以复制</th><th>竞品模仿速度</th></tr></thead>
+<tbody>
+<tr><td data-h="核心资产">可核验的门店履约档案（逐单上传实拍图 + 门店评分）</td><td data-h="为何难以复制">需历经多个季度真实交付沉淀，无法靠砸钱速成</td><td data-h="竞品模仿速度">慢</td></tr>
+<tr><td data-h="核心资产">县级独家授权机制（2028年起施行）</td><td data-h="为何难以复制">优质门店与我方深度绑定，竞品难以撬动持续获得我方派单的合作伙伴</td><td data-h="竞品模仿速度">推行后极慢</td></tr>
+<tr><td data-h="核心资产">总部线索按就近轮流派单机制（先 LINE 人工，后自动化）</td><td data-h="为何难以复制">门店无需自行获客即可源源不断接单，留存黏性极强</td><td data-h="竞品模仿速度">中等</td></tr>
+<tr><td data-h="核心资产">认证门店专属分期通道（12月15日前完成签约）</td><td data-h="为何难以复制">通过我方门店办理分期的客户将成为后续储能与运维增购的私域资产</td><td data-h="竞品模仿速度">资本雄厚的竞品可快速跟进，故须抢先签约占位</td></tr>
+<tr><td data-h="核心资产">LINE OA 存量客户私域池（售后、清洗、老带新）</td><td data-h="为何难以复制">基于逐户长期服务建立的信任关系，无法批量买断</td><td data-h="竞品模仿速度">慢</td></tr>
+</tbody></table></div>
+
+<div class="sec-h"><h2>4 · 抢占市场必须补齐的 12 项关键举措</h2><p>按对销售业绩的拉动效应排序</p></div>
+<div class="tw"><table>
+<thead><tr><th>#</th><th>新增举措</th><th>对标标杆</th><th>启动时间</th><th>衡量指标</th></tr></thead>
+<tbody>
+<tr><td data-h="#">1</td><td data-h="新增举措"><b>认证经销商计划</b>：在线考核 + 提交 3 个实景完工案例，通过即授予认证铭牌与专属主页</td><td data-h="对标标杆">Huawei、Enphase、Tesla Certified Installer</td><td data-h="启动时间">12月（首批 20 家试点）</td><td data-h="衡量指标">通过认证的门店数量</td></tr>
+<tr><td data-h="#">2</td><td data-h="新增举措"><b>签约 1 家分期金融合作伙伴</b>，与我方认证门店体系深度绑定</td><td data-h="对标标杆">Huawei × CardX、HomePro</td><td data-h="启动时间">12月签约 · 1月上线</td><td data-h="衡量指标">分期成交订单占比（%）</td></tr>
+<tr><td data-h="#">3</td><td data-h="新增举措"><b>推出 3 款建议零售价套餐</b>（5 kW · 5 kW + 储能 · 10 kW + 储能），允许门店自主定价，严禁强制控价（遵循《2017年贸易竞争法》，须经法务审核）· 享补贴套餐须控制在 5 kW 不超 140,000 泰铢</td><td data-h="对标标杆">ONNEX、HomePro</td><td data-h="启动时间">1月</td><td data-h="衡量指标">单店套餐销量</td></tr>
+<tr><td data-h="#">4</td><td data-h="新增举措"><b>上线“查找附近经销商”页面</b>：输入电费账单即可生成推荐容量、投资回报期、分期方案及本县认证门店</td><td data-h="对标标杆">PEA Solar Hero、EnergySage</td><td data-h="启动时间">2月</td><td data-h="衡量指标">月度有效客户线索数</td></tr>
+<tr><td data-h="#">5</td><td data-h="新增举措"><b>AI 智能报价单工具</b>：赋能门店在 10 分钟内向客户发出专业报价</td><td data-h="对标标杆">Enphase Solargraf、OpenSolar</td><td data-h="启动时间">2月</td><td data-h="衡量指标">客户咨询至发出报价的响应时长</td></tr>
+<tr><td data-h="#">6</td><td data-h="新增举措"><b>打造 30 户实证案例库</b>：展示安装前后真实电费账单，配以业主本人出镜访谈短视频</td><td data-h="对标标杆">Sunrun、泰国高播放量光伏爆款视频</td><td data-h="启动时间">1–3月</td><td data-h="衡量指标">成片案例数 · 线索成交转化率</td></tr>
+<tr><td data-h="#">7</td><td data-h="新增举措"><b>30 天安装工内容创作大赛</b>：设 3 大赛道，以光伏设备作为奖品</td><td data-h="对标标杆">Huawei Creators Cup</td><td data-h="启动时间">3月</td><td data-h="衡量指标">参赛视频数 · 播放量 · 咨询线索数</td></tr>
+<tr><td data-h="#">8</td><td data-h="新增举措"><b>泰国四大区域巡回路演</b>：每场邀约 30–50 家门店，并邀请国有银行代表现场宣讲低息贷款</td><td data-h="对标标杆">Sungrow、GoodWe</td><td data-h="启动时间">2–5月</td><td data-h="衡量指标">会后 30 天内下单提货的门店数</td></tr>
+<tr><td data-h="#">9</td><td data-h="新增举措"><b>品牌方施工质保背书</b> + 总部直达投诉通道，承诺 24 小时内响应</td><td data-h="对标标杆">Enphase、Tesla</td><td data-h="启动时间">3月</td><td data-h="衡量指标">投诉件数 · 客诉闭环处理时长</td></tr>
+<tr><td data-h="#">10</td><td data-h="新增举措"><b>10 项屋顶健康检查清单</b>：安装前逐项拍照留档，彻底打消客户对屋顶漏水的顾虑</td><td data-h="对标标杆">ONNEX Roof Health Check</td><td data-h="启动时间">2月</td><td data-h="衡量指标">照片留档完整的完工项目占比</td></tr>
+<tr><td data-h="#">11</td><td data-h="新增举措"><b>售后专属 LINE OA</b>：定期提醒清洗光伏板、推送老带新激励、定向转化储能电池增购</td><td data-h="对标标杆">Octopus Energy、Sunrun 转介绍计划</td><td data-h="启动时间">4月</td><td data-h="衡量指标">口碑转介绍成交占比（%）</td></tr>
+<tr><td data-h="#">12</td><td data-h="新增举措"><b>总部统一归因与监测系统</b>：精准追踪每条客户线索的来源渠道及最终成交门店</td><td data-h="对标标杆">国际头部品牌标配的合作伙伴管理系统（PRM）</td><td data-h="启动时间">1月</td><td data-h="衡量指标">可全程追踪至成交闭环的线索占比（%）</td></tr>
+</tbody></table></div>
+
+<div class="sec-h"><h2>4.5 · 国际头部品牌如何赋能与运营安装商</h2><p>调研自各品牌官网及公开学术研究 · 2026年11月30日</p></div>
+<div class="note" style="margin-top:0"><b>国际巨头共通打法：</b>按 kW 积分返利 + 门店分级体系 + 培训考试授证 + 官方地图优先展示 + 总部向门店派单 · 各品牌均未对外披露联合营销补贴比例或总部派单占比。</div>
+<div class="tw"><table><thead><tr><th>核心打法</th><th>标杆案例与实证</th><th>我方低成本落地路径</th><th>信息来源</th></tr></thead><tbody>
+<tr><td data-h="核心打法">门店分级 + 积分倍增系数</td><td data-h="标杆案例与实证">Huawei 设 1.0/1.1/1.2 倍积分系数 · Sigenergy 最高层级达 2.5 倍，仅授予区域前 5% 门店</td><td data-h="我方低成本落地路径">设立普通/银牌/金牌三级体系，按省内销量排名评定（区别于外呼筛选用的 A/B/C 级），积分直接抵扣下次进货款</td><td data-h="信息来源"><a href="https://solar.huawei.com/my/community-reward-rule">Huawei</a> · <a href="https://www.sigenergy.com/dk/service/installer_program">Sigenergy</a> 🟢</td></tr>
+<tr><td data-h="核心打法">零门槛按 kW 累计积分</td><td data-h="标杆案例与实证">LONGi（澳大利亚）· Sungrow Power Club（2026年1月全新升级）</td><td data-h="我方低成本落地路径">1 积分 = 1 泰铢，手机表单 1 分钟极速注册，每月通过 LINE OA 核对装机量</td><td data-h="信息来源"><a href="https://tools.prnewswire.com/en-us/live/20813/release/20260116EN65051">Sungrow</a> 🟢</td></tr>
+<tr><td data-h="核心打法">指定型号限时激励奖金</td><td data-h="标杆案例与实证">Growatt 澳大利亚每台储能电池奖励 60 美元，要求 7 天内将电站数据接入云端</td><td data-h="我方低成本落地路径">针对主推储能或逆变器型号发放小额专项奖金，以系统实际在线联网作为兑付凭据</td><td data-h="信息来源"><a href="https://www.pv-magazine-australia.com/press-releases/growatt-launches-shinetools-smart-pv-plant-building-and-configuration-platform-in-australia">pv magazine</a> 🟡</td></tr>
+<tr><td data-h="核心打法">官方地图按等级优先排序</td><td data-h="标杆案例与实证">Enphase：高等级安装商置顶展示，且品牌方自行承担现场抽检费用</td><td data-h="我方低成本落地路径">“认证经销商”页面按等级排序 + 发放门店授权铭牌 · 要求高等级门店逐单提交完工实拍图</td><td data-h="信息来源"><a href="https://enphase.com/enphase-installer-network-terms">Enphase</a> 🟢</td></tr>
+<tr><td data-h="核心打法">品牌方向门店输送客户线索</td><td data-h="标杆案例与实证">Tesla 在 14 个国家拥有 2,000+ 认证安装商（历史数据 ⚠️）· Octopus 向安装商支付 75 英镑推荐费</td><td data-h="我方低成本落地路径">官网与社媒咨询线索按就近轮流原则派发给高等级门店，总部严守不与门店抢单原则</td><td data-h="信息来源"><a href="https://octopus.energy/octopus-trusted-partners/">Octopus</a> 🟢 · <a href="https://electrek.co/?p=381420">Electrek</a> 🟡</td></tr>
+<tr><td data-h="核心打法">培训考核认证体系</td><td data-h="标杆案例与实证">Huawei 与泰国技能发展厅合作，在巴吞他尼府设立实训中心</td><td data-h="我方低成本落地路径">每月开展一次线上培训，20 道考题得分达 80% 即颁发门店认证证书 · 探索联合职业技术学院共同背书</td><td data-h="信息来源"><a href="https://thereporter.asia/eng/?p=346">The Reporter</a> 🟡</td></tr>
+<tr><td data-h="核心打法">PEA/MEA 备案合规文件包</td><td data-h="标杆案例与实证">泰国政府在启动 500,000 户屋顶计划前全面开放安装商与设备注册备案</td><td data-h="我方低成本落地路径">向门店一键配发 IEC/TIS 认证书、≥20 年质保书及标准施工清单（核验进度见第 0.1 节）</td><td data-h="信息来源"><a href="https://www.pv-magazine.com/2026/08/05/thailand-registers-solar-installers-equipment-ahead-of-rooftop-pv-expansion/">pv magazine</a> 🟡</td></tr>
+<tr><td data-h="核心打法">老带新推荐奖励（完工后兑付）</td><td data-h="标杆案例与实证">Sunrun 每成功推荐一人奖励 1,000 美元（每季度动态调整政策）</td><td data-h="我方低成本落地路径">被推荐亲友完工后，老客户获赠免费清洗或维保抵扣券，费用由总部与门店各承担 50%</td><td data-h="信息来源"><a href="https://www.sunrun.com/tos-summer-2025-1000-direct-customer-referral">Sunrun</a> 🟢</td></tr>
+<tr><td data-h="核心打法">社区团购模式（Solarize）</td><td data-h="标杆案例与实证">美国康涅狄格州 Solarize 项目：开展团购活动的城镇装机量增长 85%，远高于未开展城镇的 49%</td><td data-h="我方低成本落地路径">遴选单个社区或商圈，指定 1 家门店承接，按成团户数实行 8–12 周阶梯降价，邀请社区负责人担任推广大使</td><td data-h="信息来源"><a href="https://cleanenergyforum.yale.edu/2019/04/10/lessons-learned-from-solarize-campaigns-in-connecticut">Yale</a> 🟢</td></tr>
+<tr><td data-h="核心打法">聚焦省电费而非环保口号</td><td data-h="标杆案例与实证">Solarize 研究显示：主打“每户省钱”的城镇装机量比主打环保理念的城镇高出近 50%</td><td data-h="我方低成本落地路径">所有门店物料统一以“您家每月能省多少电费”作为开篇核心卖点，并在官方主页做双版本 A/B 测试</td><td data-h="信息来源"><a href="https://cleanenergyforum.yale.edu/2019/04/10/lessons-learned-from-solarize-campaigns-in-connecticut">Yale</a> 🟢</td></tr>
+</tbody></table></div>
+
+<div class="sec-h"><h2>4.6 · 国际市场关键对标数据</h2><p>仅作行业参照基准，并非我方考核目标</p></div>
+<div class="tw"><table><thead><tr><th>核心指标</th><th>对标数值</th><th>信息来源</th></tr></thead><tbody>
+<tr><td data-h="核心指标">美国户用光伏单瓦获客成本（2025年）</td><td data-h="对标数值" class="n">0.60 美元/瓦 · 预计 2026年攀升至 0.84 美元/瓦（+40%）</td><td data-h="信息来源"><a href="https://woodmac.com/news/opinion/us-residential-solar-customer-acquisition-costs-set-to-spike-40-in-2026-before-gradual-decline/">Wood Mackenzie</a> 🟡</td></tr>
+<tr><td data-h="核心指标">分渠道获客成本对比（2021年）</td><td data-h="对标数值" class="n">依托口碑/社媒/本地活动的区域门店为 0.25–0.45 美元/瓦 · 商超驻点与地推扫楼 &gt; 0.50 美元/瓦（按 1 美元 = 34 泰铢折算，0.25–0.45 美元 ≈ 8.5–15 泰铢/瓦 · 内部折算）</td><td data-h="信息来源"><a href="https://www.woodmac.com/es/news/opinion/us-residential-solar-why-is-customer-acquisition-still-so-costly">Wood Mackenzie</a> 🟡</td></tr>
+<tr><td data-h="核心指标">社区团购线索 → 签约转化率</td><td data-h="对标数值" class="n">766 → 137（≈18%）· 559 → 77（≈14%）</td><td data-h="信息来源"><a href="https://cleanenergyforum.yale.edu/2019/04/10/lessons-learned-from-solarize-campaigns-in-connecticut">Yale</a> 🟢</td></tr>
+<tr><td data-h="核心指标">已装机业主的转介绍比例</td><td data-h="对标数值" class="n">80%（样本量 1,662 户），人均推荐中位数为 3 人</td><td data-h="信息来源">NREL 经 Aurora 转载 🟡 ⚠️</td></tr>
+<tr><td data-h="核心指标">愿意推荐 vs 实际推荐</td><td data-h="对标数值" class="n">83% vs 29%，核心差距在于“无人主动开口邀约”→ 必须在客户收到首张降费账单后立即发起邀约</td><td data-h="信息来源">Texas Tech 经 Aurora 转载 🟡 ⚠️</td></tr>
+<tr><td data-h="核心指标">泰国光伏累计装机容量</td><td data-h="对标数值" class="n">3,388 MW（2024年底）→ 6,842 MW（2025年底）</td><td data-h="信息来源">IRENA 经 pv magazine 转载 🟡</td></tr>
+</tbody></table></div>
+<p class="note">尚缺的公开行业数据：品牌方给予门店的联合营销补贴比例（%）、0 息分期对成交率的实际拉动幅度、经销商年度流失率、泰国各品牌市占率；SolarEdge、Jinko 与 Trina 官网渠道政策页暂无法访问；某软件商博客中的分渠道获客成本数据因作者自称未经核验，未予采信。</p>
+
+<div class="sec-h"><h2>4.7 · 经销商合作条件竞品对标</h2><p>经销商选择合作品牌，看重的是单套利润、账期支持、供货速度与售后换新效率，而非单纯的品牌标识</p></div>
+<div class="tw"><table><thead><tr><th>对标维度</th><th>Huawei</th><th>Sungrow / LONGi / Growatt</th><th>我方方案（待公司确认）</th></tr></thead><tbody>
+<tr><td data-h="对标维度">单套利润空间</td><td data-h="Huawei">未公开</td><td data-h="Sungrow / LONGi / Growatt">未公开</td><td data-h="我方方案（待公司确认）">待公司核定 · 至少须与当地主流竞品持平</td></tr>
+<tr><td data-h="对标维度">积分 / 返利政策</td><td data-h="Huawei">按门店等级享 1.0/1.1/1.2 倍积分系数（见第 4.5 节）</td><td data-h="Sungrow / LONGi / Growatt">均设有门店积分或专项奖金计划（见第 4.5 节）</td><td data-h="我方方案（待公司确认）">普通/银牌/金牌三级体系，积分抵扣下次进货款</td></tr>
+<tr><td data-h="对标维度">门店专属分期通道</td><td data-h="Huawei">Huawei × CardX 认证门店专属分期</td><td data-h="Sungrow / LONGi / Growatt">官网暂未见相关公开方案</td><td data-h="我方方案（待公司确认）">2026年12月15日前签约 1 家分期合作伙伴</td></tr>
+<tr><td data-h="对标维度">授信账期</td><td data-h="Huawei">未公开</td><td data-h="Sungrow / LONGi / Growatt">未公开</td><td data-h="我方方案（待公司确认）">待公司核定</td></tr>
+<tr><td data-h="对标维度">物流到货周期</td><td data-h="Huawei">未公开</td><td data-h="Sungrow / LONGi / Growatt">未公开</td><td data-h="我方方案（待公司确认）">待公司核定 · 建议承诺不超过 7 天（假设）</td></tr>
+<tr><td data-h="对标维度">故障机售后换新</td><td data-h="Huawei">未公开</td><td data-h="Sungrow / LONGi / Growatt">未公开</td><td data-h="我方方案（待公司确认）">待公司核定 · 建议承诺 72 小时内换新（假设）</td></tr>
+</tbody></table></div>
+<p class="note">表中“未公开”项指品牌官网未披露，须在渠道外呼邀约阶段直接向代理上述品牌的门店摸底（已同步增补至外呼话术脚本）。</p>
+
+<div class="sec-h"><h2>5 · 2027年分季度作战路线图</h2><p>与原定 13 个月营销日历无缝衔接</p></div>
+<div class="cards">
+<div class="card"><h3>第一季度 · 抢抓补贴窗口期</h3><ul><li>1月：首批 20 家试点门店（12月启动）承接客户 · 分批推进其余 A 级门店认证 · 发布 3 款建议零售价套餐 · 上线归因监测系统</li><li>3月4–5日：在 Solar &amp; Storage Live 展会正式发布认证经销商计划</li><li>开展“5万泰铢补贴1月31日截止，现在申请仍来得及”活动，将线索定向派发给县域门店</li><li>2–3月：上线“查找附近经销商”页面 · 推出 AI 报价单 · 启动首场区域巡回路演</li></ul><span class="tag">目标：跑通首批认证经销商</span></div>
+<div class="card"><h3>第二季度 · 渠道扩面与案例实证</h3><ul><li>开放 235 家 B 级门店认证 · 完成其余 3 大区域巡回路演</li><li>举办安装工内容创作大赛 · 集中发布 30 户实证案例库</li><li>启动战场 D（小型商铺及中小微企业）试点</li><li>提醒客户把握政府储蓄银行低息贷款窗口（7月31日截止）· 面向未享补贴人群主推20万泰铢个税抵扣</li></ul><span class="tag">目标：验证实证内容与口碑的线索占比</span></div>
+<div class="card"><h3>第三季度 · 储能冲量与分期提效</h3><ul><li>将 5 kW + 储能电池套餐提升为主打产品</li><li>签约第 2 家分期合作伙伴，深挖未通过补贴资格客群</li><li>全力督促在建项目抢抓8月31日并网申请及9月30日并网验收双节点</li></ul><span class="tag">目标：拉升单套客单价</span></div>
+<div class="card"><h3>第四季度 · 锁定区域市场份额</h3><ul><li>通过 LINE OA 面向存量客户推售储能电池增购</li><li>向年度绩优门店授予2028年县级独家经销权</li><li>复盘全年战果，向董事会提报下一财年预算</li></ul><span class="tag">目标：跑通老客口碑裂变</span></div>
+</div>
+
+<div class="sec-h"><h2>5.1 · 2027年重点参展计划</h2><p>作为认证经销商体系正式发布及对接合作银行的核心平台</p></div>
+<div class="tw"><table>
+<thead><tr><th>展会日期</th><th>展会名称</th><th>核心参展目的</th><th>信息来源</th></tr></thead>
+<tbody>
+<tr><td data-h="展会日期" class="n">2027年3月4–5日</td><td data-h="展会名称">Solar &amp; Storage Live Thailand（BITEC）</td><td data-h="核心参展目的">正式发布认证经销商计划，现场招募新门店</td><td data-h="信息来源"><a href="https://www.terrapinn.com/exhibition/solar-storage-live-thailand">Terrapinn</a> 🟢</td></tr>
+<tr><td data-h="展会日期" class="n">2027年3月17–19日</td><td data-h="展会名称">ASEAN Solar PV &amp; Energy Storage Expo（IMPACT）</td><td data-h="核心参展目的">对接储能供应商与分期金融机构</td><td data-h="信息来源"><a href="https://www.eco-business.com/events/asean-solar-pv-energy-storage-expo-2027/">Eco-Business</a> 🟡</td></tr>
+<tr><td data-h="展会日期" class="n">2027年7月7–9日</td><td data-h="展会名称">ASIA Sustainable Energy Week（QSNCC）</td><td data-h="核心参展目的">发布下半年储能主推套餐 · 拓展中小微企业（SME）客户</td><td data-h="信息来源"><a href="https://asew-expo.com/enewsletter/2027/02/ASE2027_02_EN.html">ASEW 主办方</a> 🟢</td></tr>
+</tbody></table></div>
+
+<div class="sec-h"><h2>5.2 · 精干团队即可落地的数字化工具</h2><p>坚持轻量化起步，暂不采购重型企业级系统</p></div>
+<div class="tw"><table>
+<thead><tr><th>应用场景</th><th>工具名称</th><th>官网公开定价</th><th>信息来源</th></tr></thead>
+<tbody>
+<tr><td data-h="应用场景">聚合全网门店 LINE 对话 + AI 智能应答</td><td data-h="工具名称">SleekFlow</td><td data-h="官网公开定价" class="n">Pro 版 $99/月（含 3 席位）· Premium 版 $299/月</td><td data-h="信息来源"><a href="https://sleekflow.io/pricing">官网定价页</a> 🟢</td></tr>
+<tr><td data-h="应用场景">光伏系统设计与自动生成报价单</td><td data-h="工具名称">OpenSolar</td><td data-h="官网公开定价" class="n">核心软件免费，仅按 API 调用收费</td><td data-h="信息来源"><a href="https://www.opensolar.com/pro">官网首页</a> 🟢 · 泰语支持待确认</td></tr>
+<tr><td data-h="应用场景">经销商门户系统（门店破百家后启用）</td><td data-h="工具名称">Salesforce Partner Cloud</td><td data-h="官网公开定价" class="n">$25/店/月（按年签约）</td><td data-h="信息来源"><a href="https://www.salesforce.com/sales/partner-relationship-management/pricing/">官网定价页</a> 🟢</td></tr>
+</tbody></table></div>
+<p class="note"><b>软件工具预算：</b>完整计划书模型预留 10,000 泰铢/月 · SleekFlow Pro $99 约合 3,400 泰铢，完全在预算范围内 · 2027年实际出单门店尚未突破 100 家，暂无需采购 Salesforce。</p>
+<p class="note">调研观察：目前泰国尚无独立第三方光伏营销机构排名，各机构官网披露的案例数据均为自述，且暂未发现具备可验证数据案例的本土光伏 B2B 专精代理商。因此建议以上述五维框架作为筛选代理商的评估标准，并以“实际派发至门店的有效线索数”而非视频播放量作为核心考核指标。</p>
+
+<div class="sec-h"><h2>5.3 · 2027年1月31日之后的三种情景预案</h2><p>提前备好三套方案，于1月底前依据官方信号果断切换</p></div>
+<div class="tw"><table><thead><tr><th>情景假设</th><th>触发信号</th><th>我方应对策略</th></tr></thead><tbody>
+<tr><td data-h="情景假设">政府延长补贴报名期限</td><td data-h="触发信号">1月31日前能源部或电力局发布延期公告</td><td data-h="我方应对策略">沿用现有营销活动持续放量，无需调整核心传播话术</td></tr>
+<tr><td data-h="情景假设">不予延期、按期截止</td><td data-h="触发信号">截至1月31日无任何延期公告</td><td data-h="我方应对策略">全力转化“已报名但尚未装机”存量客群（须于9月30日前完成并网）· 切换主推20万泰铢个税抵扣（有效期至2028年12月31日）及分期方案</td></tr>
+<tr><td data-h="情景假设">正式启动 500,000 户屋顶光伏计划</td><td data-h="触发信号">《PDP 2026》草案获批正式颁布</td><td data-h="我方应对策略">已备案的认证门店可第一时间承接新政红利，并将其作为招募新经销商的最强背书</td></tr>
+</tbody></table></div>
+<p class="note">目前尚不掌握“已报名但未装机”的确切存量人数，须向 PEA/MEA 进一步核实 · 参考基准：全国原计划实际装机仅 20,282 户（<a href="https://policywatch.thaipbs.or.th/article/economy-256">Policy Watch 2026年5月27日</a> 🟡）。</p>
+
+<div class="sec-h"><h2>5.4 · 职责分工与人力配置</h2><p>多项任务将于1月密集落地，必须在12月明确归口责任人</p></div>
+<div class="tw"><table><thead><tr><th>岗位角色</th><th>核心职责</th><th>人力配置（假设）</th></tr></thead><tbody>
+<tr><td data-h="岗位角色">CEO（Bow 女士）</td><td data-h="核心职责">分期金融合作谈判 · 预算把控 · 董事会汇报</td><td data-h="人力配置（假设）">1 人</td></tr>
+<tr><td data-h="岗位角色">渠道销售负责人</td><td data-h="核心职责">认证经销商体系 · 区域巡回路演 · 门店分级与积分运营</td><td data-h="人力配置（假设）">1 人 + 助理 1 人</td></tr>
+<tr><td data-h="岗位角色">市场部</td><td data-h="核心职责">“补贴仍可申请”活动 · 查找附近经销商页面 · 30 户实证案例库 · 安装工内容大赛</td><td data-h="人力配置（假设）">1–2 人</td></tr>
+<tr><td data-h="岗位角色">运营与技术部</td><td data-h="核心职责">备货与库存管理 · 屋顶检查清单 · 售后换新理赔 · AI 报价单工具</td><td data-h="人力配置（假设）">1–2 人</td></tr>
+<tr><td data-h="岗位角色">财务部 + 法务部</td><td data-h="核心职责">分期金融架构 · 建议零售价合规 · PDPA 审核 · 工程质保责任边界</td><td data-h="人力配置（假设）">依托公司现有团队</td></tr>
+</tbody></table></div>
+<p class="note">上述人力配置为初步假设，待公司提供实际组织架构图后修订。</p>
+
+<div class="sec-h"><h2>6 · 2027年营销预算分配比例</h2><p>比例为规划假设，待公司核定全年预算总额后折算具体金额</p></div>
+<div class="tw"><table>
+<thead><tr><th>预算板块</th><th>占比</th><th>核心用途</th></tr></thead>
+<tbody>
+<tr><td data-h="预算板块">经销商赋能</td><td data-h="占比" class="n">35%</td><td data-h="核心用途">门店认证体系 · 区域路演 · 销售工具包 · 经销商激励奖励</td></tr>
+<tr><td data-h="预算板块">需求拉动与获客</td><td data-h="占比" class="n">30%</td><td data-h="核心用途">定向区域线索广告投放 · KOL 合作 · YouTube 行业达人</td></tr>
+<tr><td data-h="预算板块">实证与信任建设</td><td data-h="占比" class="n">15%</td><td data-h="核心用途">30 户真实案例拍摄 · 总部直达投诉通道（品牌施工质保准备金单列为或有负债，不计入营销预算）</td></tr>
+<tr><td data-h="预算板块">AI 工具与归因系统</td><td data-h="占比" class="n">12%</td><td data-h="核心用途">查找附近经销商页面 · AI 智能报价单 · 总部统一归因监测系统</td></tr>
+<tr><td data-h="预算板块">售后与私域运营</td><td data-h="占比" class="n">8%</td><td data-h="核心用途">售后 LINE OA · 老带新推荐激励 · 年度光伏板清洗服务</td></tr>
+</tbody></table></div>
+<div class="box"><p><b>现金流储备要求（源自完整计划书基准模型）：</b>峰值现金流缺口为 874,923 泰铢 · 盈亏平衡点为 374 套，而基准模型预计全年装机 168 套。</p><p><b>尚未纳入财务模型的新增成本项：</b>4 场区域路演 · 3 场行业展会展位 · 30 户业主访谈拍摄 · 品牌施工质保保险 · 转介绍分摊奖励 · 门店积分返利 → 审批预算前必须重跑财务模型。</p><p><b>定价敏感性提示：</b>现有模型按补贴上限单价（≈ 28,000 泰铢/kWp）测算，若市场实际成交均价为 25,000 泰铢/kWp，模型营收将高估约 11%（系假设，须核实最新市场成交价）。</p></div>
+
+<div class="sec-h"><h2>7 · 董事会每 90 天检视的核心 KPI</h2><p>基准指标取自完整计划书基准情景</p></div>
+<div class="tw"><table>
+<thead><tr><th>核心 KPI</th><th>战略意义</th><th>考核基准</th></tr></thead>
+<tbody>
+<tr><td data-h="核心 KPI">实际出单门店数</td><td data-h="战略意义">检验渠道网络是否真正运转的核心指标</td><td data-h="考核基准">基准情景：12 个月内达 25 家（源自完整计划书）</td></tr>
+<tr><td data-h="核心 KPI">系统装机套数</td><td data-h="战略意义">直接对应真实营收实现</td><td data-h="考核基准">基准情景：168 套（源自完整计划书）</td></tr>
+<tr><td data-h="核心 KPI">分期成交占比（%）</td><td data-h="战略意义">衡量是否有效攻克客户“首付压力”痛点</td><td data-h="考核基准">待分期合作伙伴上线后设定基准（假设）</td></tr>
+<tr><td data-h="核心 KPI">月度客户线索数（先行指标）</td><td data-h="战略意义">提前预警未来业绩能否达标</td><td data-h="考核基准">随门店数量阶梯爬坡：1月约 30 条/月 → 达 25 家门店时升至 78–100 条/月（见第 7.1 节 · 假设）</td></tr>
+<tr><td data-h="核心 KPI">咨询至报价响应时长</td><td data-h="战略意义">响应迟缓将直接导致客户流失至竞品</td><td data-h="考核基准">不超过 24 小时</td></tr>
+<tr><td data-h="核心 KPI">单瓦获客成本（泰铢/瓦）</td><td data-h="战略意义">对标依靠口碑获客门店 0.25–0.45 美元/瓦的国际基准（见第 4.6 节）</td><td data-h="考核基准">第一季度沉淀基线数据，第二季度正式设定考核线</td></tr>
+<tr><td data-h="核心 KPI">每百单投诉件数</td><td data-h="战略意义">信任是品牌安身立命的核心护城河</td><td data-h="考核基准">第一季度沉淀基线，后续每季度必须环比下降</td></tr>
+<tr><td data-h="核心 KPI">口碑转介绍成交占比（%）</td><td data-h="战略意义">获客成本最低、质量最高的增长引擎</td><td data-h="考核基准">自第二季度起纳入追踪（假设）</td></tr>
+</tbody></table></div>
+
+<div class="sec-h"><h2>7.1 · 自下而上的目标拆解</h2><p>通过认证的门店虽多，但真正持续出单的往往只占少数，计划必须按真实转化率严谨测算</p></div>
+<div class="tw"><table><thead><tr><th>漏斗层级</th><th>测算数值</th><th>数据来源与假设</th></tr></thead><tbody>
+<tr><td data-h="漏斗层级">2027年拟邀约认证门店数</td><td data-h="测算数值">341 家（A 级 106 家 + B 级 235 家）</td><td data-h="数据来源与假设">源自 673 家目标经销商名录</td></tr>
+<tr><td data-h="漏斗层级">签约并通过认证门店数</td><td data-h="测算数值">32 家</td><td data-h="数据来源与假设">完整计划书转化漏斗：673 → 403 → 161 → 32（假设）</td></tr>
+<tr><td data-h="漏斗层级">12 个月内实际出单门店数</td><td data-h="测算数值">25 家（≈ 签约数的 78% · 邀约数的 7%）</td><td data-h="数据来源与假设">基准情景财务模型（假设）</td></tr>
+<tr><td data-h="漏斗层级">第 90 天阶段关卡</td><td data-h="测算数值">实际出单 7 家 · 累计成交 15 套</td><td data-h="数据来源与假设">基准情景财务模型（假设）</td></tr>
+<tr><td data-h="漏斗层级">全年装机套数</td><td data-h="测算数值">168 套（≈ 单店年均 6.7 套）</td><td data-h="数据来源与假设">基准情景财务模型（假设）</td></tr>
+<tr><td data-h="漏斗层级">所需客户线索总量</td><td data-h="测算数值">约 930–1,200 条/年 · 1月起步约 30 条/月，达 25 家门店后增至 78–100 条/月</td><td data-h="数据来源与假设">168 ÷ 耶鲁大学研究 14–18% 线索签约率（假设泰国市场接近该水平）</td></tr>
+<tr><td data-h="漏斗层级">若实际成交率低至 5–10%</td><td data-h="测算数值">全年须获取 1,680–3,360 条线索</td><td data-h="数据来源与假设">168 ÷ 5–10%（悲观压力测试）</td></tr>
+<tr><td data-h="漏斗层级">合计装机容量</td><td data-h="测算数值">约 840 kW</td><td data-h="数据来源与假设">168 × 5 kW（补贴政策最低装机门槛 · 假设）</td></tr>
+<tr><td data-h="漏斗层级">占已报名总户数份额</td><td data-h="测算数值">约占 76,244 户的 0.2%</td><td data-h="数据来源与假设">⚠️ 报名基数系单一媒体来源</td></tr>
+</tbody></table></div>
+<p class="note">已邀约暂未签约的门店及已认证暂未出单的门店均纳入储备池；连续 2 个季度零出单的门店将取消总部派单资格 · 332 家 C 级门店今年暂不纳入认证，按完整计划书通过自动化流程触达并承接 A 级门店的配套运维需求 · 0.2% 的审慎份额占比决定了我们在第四季度必须依据真实成交率再行制定2028年目标。</p>
+
+<div class="sec-h"><h2>8 · 2027年核心风险与缓释措施</h2></div>
+<div class="tw"><table>
+<thead><tr><th>潜在风险</th><th>缓释与应对措施</th></tr></thead>
+<tbody>
+<tr><td data-h="潜在风险">进口成本上涨 9–15%，但中国组件供给过剩（进口量 +88.7%）</td><td data-h="缓释与应对措施">以建议零售价套餐切入，依托服务与分期金融突围，坚决不打价格战；在旺季前提前锁定库存</td></tr>
+<tr><td data-h="潜在风险">个别门店施工质量低劣，连累品牌整体声誉</td><td data-h="缓释与应对措施">认证门店须逐单上传完工照片；出现重复投诉即刻取消总部派单资格</td></tr>
+<tr><td data-h="潜在风险">补贴报名截止后市场需求阶段性放缓</td><td data-h="缓释与应对措施">2026年12月15日前完成分期合作伙伴签约，目标1月正式上线；备好第 5.3 节三套情景预案；下半年按计划推出储能主推套餐</td></tr>
+<tr><td data-h="潜在风险">安装高峰期断货，或库存积压占用过多流动资金</td><td data-h="缓释与应对措施">由董事会专项核定备货量与流动资金额度（见第 9 节第 7 项）；当前财务模型尚未计入库存资金占用</td></tr>
+<tr><td data-h="潜在风险">施工延误错过2027年9月30日并网节点，导致客户丧失补贴</td><td data-h="缓释与应对措施">严控认证门店按自身施工队承载力接单；通过总部监测系统逐单追踪并网进度</td></tr>
+<tr><td data-h="潜在风险">品牌方施工质保形成长期隐性负债</td><td data-h="缓释与应对措施">合同明确门店承担第一施工责任，品牌方通过工程质保保险提供二次兜底；理赔准备金与营销预算严格分账；对外发布前明确质保免责边界</td></tr>
+<tr><td data-h="潜在风险">未经客户充分授权向门店派发线索，触犯《个人数据保护法》（PDPA）</td><td data-h="缓释与应对措施">在所有表单与广告落地页嵌入明确的数据授权同意书；门店接收线索前须签署数据保密与合规使用协议</td></tr>
+<tr><td data-h="潜在风险">“建议零售价”被监管认定为纵向垄断或强制控价</td><td data-h="缓释与应对措施">全渠道统一使用“建议零售价”措辞，保障门店自主定价权；项目上线前经法务部合规审查</td></tr>
+<tr><td data-h="潜在风险">头部竞品发动激进价格战</td><td data-h="缓释与应对措施">绝不盲目跟跌，坚定聚焦第 3 节选定的外府市场及未通过补贴资格客群</td></tr>
+<tr><td data-h="潜在风险">所售设备未列入 TIS 认证或电力局准入名录</td><td data-h="缓释与应对措施">开售前必须完成 TIS 61730 许可证及电力局逆变器准入名录双核验</td></tr>
+</tbody></table></div>
+
+<div class="sec-h"><h2>8.5 · 竞品抢跑时的应急预案</h2><p>作为上述风险表的实战补充，按“触发场景 · 预警信号 · 应对动作”拆解（政府不延期情景见第 5.3 节）</p></div>
+<div class="tw"><table>
+<thead><tr><th>若发生以下情景</th><th>早期预警信号</th><th>我方应对动作</th></tr></thead>
+<tbody>
+<tr><td data-h="若发生以下情景">头部品牌推出同质化认证经销商计划</td><td data-h="早期预警信号">我方邀约的 A 级门店被竞品挖角，或主动拿竞品条件来比价</td><td data-h="我方应对动作">提前向绩优 A 级门店开放县级独家授权 · 强化“总部派单 + 专属分期”等竞品难以速成的非价格价值 · 绝不与竞品打渠道补贴战</td></tr>
+<tr><td data-h="若发生以下情景">进口涨价 9–15% 导致 5 kW 套餐逼近 140,000 泰铢补贴红线</td><td data-h="早期预警信号">上游厂商调价通知频出 · 门店反馈毛利被严重挤压</td><td data-h="我方应对动作">严格执行12月提前备货计划 · 将建议零售价套餐锁在补贴上限以内 · 安装旺季内保持价格稳定不临时涨价</td></tr>
+<tr><td data-h="若发生以下情景">分期合作伙伴退出或大幅收紧风控门槛</td><td data-h="早期预警信号">首月分期审批通过率明显低于预期</td><td data-h="我方应对动作">按计划并行洽谈 2–3 家机构，签约首家的同时将第二家纳入热备方案（增补建议）</td></tr>
+<tr><td data-h="若发生以下情景">个别认证门店严重翻车，引发全网信任危机</td><td data-h="早期预警信号">单一门店连续出现重复客诉（触发客户对 156 起消保委投诉案的集体焦虑）</td><td data-h="我方应对动作">果断剥夺该门店派单资格 · 严格执行逐单完工拍照审核制度</td></tr>
+</tbody></table></div>
+
+<div class="sec-h"><h2>9 · 提请董事会审议决策事项</h2></div>
+<div class="box"><ol>
+<li>批准启动“认证经销商计划”及劣质门店清退/取消派单机制；</li>
+<li>在2026年12月15日前选定并签约首家分期金融合作伙伴，确保1月补贴截止前客户可实际办理分期；</li>
+<li>批准 3 款建议零售价套餐及经销商毛利空间（保留门店自主定价权）；</li>
+<li>核定2027年营销预算总额，将第 6 节预算占比折算为具体金额，纳入新增营销活动重跑财务模型，并预留不少于 874,923 泰铢的现金流储备；</li>
+<li>确认按财务模型执行第 90 天阶段目标：实际出单 7 家门店、累计装机 15 套（股东演示文稿已由原 15 家修正为一致口径）；</li>
+<li>批准第 0 节首月（前 30 天）冲刺任务清单，会后立即启动执行；</li>
+<li>核定2–9月安装高峰期的备货规模及专项流动资金额度（当前财务模型尚未计入库存资金占用）。</li>
+</ol></div>
+
+<p class="note">市场数据均经公开来源逐一核验，标注 ⚠️ 者为单一媒体来源或尚未查阅原始文件 · 国际品牌运营打法（第 4.5–4.6 节）所引官网及学术研究链接均已实测核查 · 预算分配比例及部分考核基准系规划假设，待公司补充真实经营数据后最终定稿。</p>
+</main>
+
+<script src="../assets/lang-switch.js" defer></script>
+</body>
+</html>

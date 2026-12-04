@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>向公司收集数据 · Solar Dealer Engine</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
+<style>/* ev-base.css — 单页版式（AI Dealer Engine 关联公司标准样式） */
+:root{--bg:#F6F2EC;--surface:#FFFFFF;--surface-2:#EEE7DD;--ink:#1A1612;--muted:#5E5348;--line:#E0D6C8;--blue:#0F766E;--lime:#8F4500;--limebg:#FFEFD6;--asph:#1E1914;--warn:#B42318;--warnbg:#FDECEA;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1A1612;--surface:#1E1A15;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#FFB547;--limebg:#33230F;--asph:#0E0B08;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A1612;--surface:#1E1A15;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#FFB547;--limebg:#33230F;--asph:#0E0B08;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}
+*{box-sizing:border-box}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:16px;line-height:1.7}
+h1,h2,h3{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-weight:600;line-height:1.35;margin:0;text-wrap:balance}
+a{color:var(--blue);overflow-wrap:anywhere}
+.hero{position:relative;overflow:hidden;background:var(--asph);color:#fff}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,11,8,.92) 0%,rgba(14,11,8,.55) 60%,rgba(14,11,8,.2) 100%)}
+.road{position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#FFB547 0 48px,transparent 48px 84px);z-index:2;opacity:.9}
+.hin{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:56px max(16px, env(safe-area-inset-right,0px)) 64px max(16px, env(safe-area-inset-left,0px))}
+.kick{display:inline-flex;gap:8px;align-items:center;font-size:13px;letter-spacing:.04em;color:#FFB547;border:1px solid rgba(255,181,71,.5);border-radius:999px;padding:4px 12px}
+.hero h1{font-size:clamp(30px,6.4vw,58px);margin:18px 0 12px;max-width:18ch}
+.hero h1 em{font-style:normal;color:#FFB547}
+.hero p{max-width:56ch;color:#E8DFD2;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:28px;max-width:760px}
+.st{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px}
+.st b{display:block;font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-size:28px;font-weight:600;color:#fff;line-height:1.15}
+.st span{font-size:13px;color:#D6C9B6}
+.wrap{max-width:1180px;margin:0 auto;padding:36px max(16px, env(safe-area-inset-right,0px)) 56px max(16px, env(safe-area-inset-left,0px))}
+.wrap>*{min-width:0}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:36px 0 16px}
+.sec-h h2{font-size:clamp(22px,4vw,30px)}
+.sec-h p{margin:0;color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.card,.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card h3,.box h3{font-size:18px;margin-bottom:8px}
+.card h3{color:var(--blue)}
+.box ol,.box ul{margin:0;padding-left:20px;color:var(--muted)}
+.box li{margin:4px 0}
+.tag{display:inline-block;font-size:12px;color:var(--lime);background:var(--limebg);border-radius:999px;padding:3px 10px}
+.tag.warn{color:var(--warn);background:var(--warnbg)}
+.note{margin-top:28px;padding:14px 16px;border-left:4px solid var(--lime);background:var(--surface);border-radius:14px;font-size:14px;color:var(--muted)}
+.tw{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+thead th{font-size:13px;font-weight:600;color:var(--muted);background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.n{font-variant-numeric:tabular-nums}
+code{font-family:inherit;background:var(--surface-2);border-radius:6px;padding:0 6px}
+blockquote{margin:12px 0;padding:10px 14px;border-left:4px solid var(--blue);background:var(--surface);border-radius:10px;color:var(--muted)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+.hero .ai-tag{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:14px;z-index:3;font-size:11.5px;color:#E8DFD2;background:rgba(14,11,8,.6);border-radius:999px;padding:2px 10px}
+@media (max-width:640px){.tw table,.tw thead,.tw tbody,.tw tr,.tw th,.tw td{display:block}.tw thead{display:none}.tw tr{border-bottom:1px solid var(--line);padding:8px 0}.tw tr:last-child{border-bottom:0}.tw td{border:0;padding:4px 14px}.tw td::before{content:attr(data-h);display:block;font-size:12px;color:var(--muted)}}
+ul,ol{padding-left:22px}li{margin:4px 0}
+</style>
+<style>.hero .bgimg{opacity:.5}.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}.card ul{margin:8px 0 10px;color:var(--muted)}</style>
+<!--NAV--><!--evnav--><style id="ev-nav">/* ev-nav.css — 分组导航菜单（全站通用） */
+#evnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:1000;background:#1A1612;border-bottom:2px solid #FFB547;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;max-width:100%}
+#evnav .ev-in{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;max-width:1180px;margin:0 auto;padding:6px max(16px, env(safe-area-inset-right,0px)) 6px max(16px, env(safe-area-inset-left,0px))}
+#evnav a{flex:none;display:flex;align-items:center;min-height:40px;color:#D8CDBE;text-decoration:none;font-size:14px;line-height:1.25;padding:8px 12px;border-radius:10px;white-space:nowrap;border:1px solid transparent;background:none}
+#evnav a.evb{font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-weight:600;color:#fff;padding-left:0;font-size:15px;gap:6px}
+#evnav a.evb b{color:#FFB547}
+#evnav .ev-gs{display:flex;flex-wrap:wrap;gap:6px}
+#evnav details{position:relative}
+#evnav summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #3A3128;color:#D8CDBE;font-size:14px;line-height:1.25;white-space:nowrap;user-select:none}
+#evnav summary::-webkit-details-marker{display:none}
+#evnav summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+#evnav details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+#evnav summary:hover,#evnav details[open]>summary{color:#fff;border-color:#FFB547}
+#evnav .cur>summary{background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600}
+#evnav a:focus-visible,#evnav summary:focus-visible{outline:3px solid #FFB547;outline-offset:2px}
+#evnav .ev-p{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;display:grid;gap:2px;padding:6px;background:#1E1A15;border:1px solid #FFB547;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.38);z-index:1001}
+#evnav .ev-g:last-child .ev-p{left:auto;right:0}
+#evnav .ev-p a{border-radius:8px;padding:10px 12px}
+#evnav .ev-p a:hover{background:#2E271F;color:#fff}
+#evnav .ev-p a[aria-current=page]{background:#FFB547;color:#1A1612;font-weight:600}
+#evnav .ev-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#evnav a.ev-tab{margin-left:auto;background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600;border-radius:999px;padding:8px 16px}
+#evnav a.ev-tab:hover{background:#FFC873;color:#1A1612}
+#evnav a.ev-tab[aria-current=page]{box-shadow:0 0 0 2px #1A1612,0 0 0 4px #FFB547}
+@media (max-width:640px){
+#evnav .ev-in{padding:6px 12px;gap:4px}
+#evnav .ev-gs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:4px;padding-bottom:4px}
+#evnav details{position:static;min-width:0}
+#evnav summary{justify-content:center;text-align:center;white-space:normal;border-radius:10px;font-size:12.5px;line-height:1.2;padding:6px 4px;min-height:44px;height:100%}
+#evnav summary::after{display:none}
+#evnav .ev-p,#evnav .ev-g:last-child .ev-p{top:auto;left:12px;right:12px;min-width:0;margin-top:6px}
+#evnav a.ev-tab{order:1;font-size:13px;min-height:40px;padding:6px 12px}
+#evnav .ev-gs{order:2}}
+body::before{background:#1A1612!important}
+</style>
+<style id="fg-logo">#evnav a.evb{gap:8px}#evnav a.evb img{display:block;height:auto;max-width:none}#evnav .evb-mk{width:24px}#evnav .evb-wm{width:96px}#evnav .evb-sub{font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-size:12px;font-weight:400;color:#9E9384;border-left:1px solid #3A322A;padding-left:8px}@media(max-width:520px){#evnav .evb-sub{display:none}}</style>
+<style id="rq-css">
+.rq-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.rq-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;font:inherit;font-weight:600;text-decoration:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);cursor:pointer}
+.rq-btn.pri{background:#FFB547;color:#1A1612;border-color:#FFB547}
+.rq-prog{font-size:14px;color:var(--muted)}
+.rq-ban{margin:0 0 16px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);line-height:1.55;font-size:14.5px}
+.rq-ban.ok{background:var(--limebg)}
+.rq-cat{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin:0 0 18px;padding:6px 0 14px;min-width:0}
+.rq-cat>h3{margin:0;padding:14px 16px 4px;font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-weight:600;font-size:19px}
+.rq-cat>h3 span{font-size:13px;font-weight:400;color:var(--muted);margin-left:8px}
+.rq-list{list-style:none;margin:0;padding:6px 10px;display:grid;gap:8px}
+.rq-it{border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.rq-it.done{background:var(--limebg)}
+.rq-it label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;cursor:pointer;line-height:1.55}
+.rq-it input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;accent-color:var(--blue)}
+.rq-it.done .rq-t b{text-decoration:line-through;opacity:.7}
+.rq-t b{font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-weight:600}
+.rq-t small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.rq-lv{display:inline-block;margin-right:6px}
+.rq-note{width:100%;box-sizing:border-box;margin:8px 0 0;min-height:42px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px}
+.rq-drive{margin:6px 16px 0;padding-top:10px;border-top:1px dashed var(--line)}
+.rq-drive h4{margin:0 0 6px;font-size:15px;font-weight:600}
+.rq-links{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:6px}
+.rq-links li{display:flex;gap:8px;align-items:center;min-width:0}
+.rq-links a{overflow-wrap:anywhere;min-width:0;flex:1}
+.rq-x{min-height:36px;min-width:36px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font:inherit}
+.rq-add{display:flex;flex-wrap:wrap;gap:8px}
+.rq-add input{flex:1 1 220px;min-width:0;box-sizing:border-box;min-height:42px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px}
+.rq-add input.lbl{flex:0 1 160px}
+.rq-err{color:#C0392B;font-size:14px;margin:6px 0 0;min-height:0}
+.rq-sum{width:100%;box-sizing:border-box;min-height:200px;margin:10px 0 0;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;line-height:1.6}
+</style>
+<link rel="stylesheet" href="../assets/fg-brand.css">
+</head>
+<body>
+<nav id="evnav" aria-label="主导航"><div class="ev-in"><a class="evb" href="index.html#overview" aria-label="Flash Green · Solar Dealer Engine"><img class="evb-mk" src="../brand/flashgreen-mark-transparent.png" alt="" width="24" height="28"><img class="evb-wm" src="../brand/flashgreen-wordmark-light.png" alt="FLASH GREEN" width="96" height="20"><span class="evb-sub">Solar Dealer Engine</span></a><div class="ev-gs">
+<details class="ev-g"><summary>总览</summary><div class="ev-p">
+<a href="index.html#overview">首页</a>
+<a href="plan-2027.html">2027 市场争夺计划</a>
+<a href="ceo-checklist.html">CEO 审阅清单</a>
+<a href="deck.html">股东汇报演示文稿</a>
+<a href="plan.html">完整计划书（董事会版）</a>
+<a href="brief.html">一页营销简报</a>
+<a href="index.html#shareholder">股东视角 · AI 12 大模块</a>
+</div></details>
+<details class="ev-g"><summary>规划与市场</summary><div class="ev-p">
+<a href="market-survey.html">12月3日光伏市场调研</a>
+<a href="market-cost.html">进口成本分析（内部）</a>
+<a href="index.html#funnel">客户 + 经销商漏斗</a>
+<a href="index.html#calendar">13 个月营销日历</a>
+<a href="index.html#youtube">YouTube 达人矩阵</a>
+<a href="index.html#agency">泰国本土代理商</a>
+<a href="index.html#tiktok">TikTok 20 位 KOL</a>
+</div></details>
+<details class="ev-g"><summary>渠道网络</summary><div class="ev-p">
+<a href="index.html#dealers">673 家目标经销商</a>
+<a href="calls.html">经销商外呼话术</a>
+<a href="index.html#playbook">竞品分析与打法手册</a>
+</div></details>
+<details class="ev-g"><summary>商业与财务</summary><div class="ev-p">
+<a href="index.html#bizplan">商业计划 + 测算器</a>
+<a href="plan.html#financials">三情景财务预测</a>
+<a href="plan.html#risks">风险评估</a>
+<a href="plan.html#summary">审批申请</a>
+</div></details>
+</div><a class="ev-tab" href="data-request.html" aria-current="page">向公司收集数据</a></div></nav>
+<script id="ev-navjs">(function(){var n=document.getElementById("evnav");if(!n)return;var ds=[].slice.call(n.querySelectorAll("details"));function shut(x){ds.forEach(function(d){if(d!==x)d.open=false})}ds.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)shut(d)})});document.addEventListener("click",function(e){if(!n.contains(e.target))shut(null)});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;ds.forEach(function(d){if(d.open){d.open=false;d.querySelector("summary").focus()}})});
+var page=location.pathname.split("/").pop()||"index.html";var isHub=false;
+function mark(){isHub=!!document.querySelector("section[data-view]");var h=location.hash.replace("#","");var key=isHub?("#"+(h||"overview")):(page.indexOf(".html")>0?page:"index.html");var cur=null;
+[].forEach.call(n.querySelectorAll(".ev-p a"),function(a){var href=a.getAttribute("href");var k=isHub?href:href.split("#")[0];var on=isHub?(href===key):(k===page&&(href.indexOf("#")<0));if(on){a.setAttribute("aria-current","page");cur=a}else a.removeAttribute("aria-current")});
+ds.forEach(function(d){d.classList.toggle("cur",!!cur&&d.contains(cur))});shut(null)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mark);else mark();window.addEventListener("hashchange",mark);n.addEventListener("click",function(e){if(e.target.closest(".ev-p a"))setTimeout(function(){shut(null)},0)})})();</script><!--/evnav-->
+<header class="hero">
+<img class="bgimg" src="../hero/solar-card-14-plan-2027-day-16x9.jpg" alt="">
+<div class="hin">
+<span class="kick">CEO 与公司团队专用 · 2027 年市场争夺计划</span>
+<h1>向公司收集数据：逐项勾选进度，按分类附上 Drive 链接</h1>
+<p>当前计划书中的数据均为模型假设，尚缺公司及产品实绩。先提供估算区间即可，不必等全部齐备；规划团队收到回复后将立即重跑财务模型并更新方案。</p>
+</div>
+<div class="road"></div>
+</header>
+<main class="wrap">
+<div class="rq-bar"><a class="rq-btn" href="ceo-checklist.html">← CEO 审阅清单</a><a class="rq-btn" href="plan-2027.html">打开 2027 市场争夺计划</a><button type="button" class="rq-btn pri" id="rq-copy">复制汇总并回传</button><span class="rq-prog" id="rq-prog" aria-live="polite"></span></div>
+<div class="rq-ban" id="rq-ban" role="status">正在连接团队共享存储…</div>
+<div class="box"><ul>
+<li>🔴 优先提供（用于重跑核心财务模型） · 🟡 2 周内提供（用于制作内容、外呼话术与招商资料） · 🟢 补充完善（提升方案精准度）</li>
+<li>每个分类均设有专属 Google Drive 链接栏：请先将文件上传至 Drive，向本链接发送方开放查看权限后再粘贴链接。</li>
+<li>请勿在本页填写密码、银行账号或银行卡号；有权访问此页面的协作人员均可能看到所填内容。</li>
+</ul></div>
+<div id="rq-root"></div>
+<div class="sec-h"><h2>将汇总结果回传给规划团队</h2></div>
+<p class="note">若页面提示“仅保存在当前浏览器”，请点击“复制汇总并回传”按钮，将生成的文本通过 LINE 或电子邮件发送给规划团队。</p>
+<textarea class="rq-sum" id="rq-sum" readonly hidden aria-label="待回传的汇总内容"></textarea>
+</main>
+<script>(function(){
+var CATS=[{"id": "fin", "e": "💰", "t": "财务与预算", "items": [{"id": "q01", "lv": 1, "t": "2027 年营销总预算（泰铢）", "d": "用于拆分各渠道预算占比，并测算盈亏平衡所需销量"}, {"id": "q02", "lv": 1, "t": "单套系统成本（主力规格，如 5 kW）", "d": "用于核算单套毛利，并与 374 套盈亏平衡点对标"}, {"id": "q03", "lv": 1, "t": "经销商拿货价与终端建议零售价", "d": "用于校验 140,000 泰铢/5 kW 价格上限及门店利润空间"}]}, {"id": "stock", "e": "📦", "t": "库存与交付", "items": [{"id": "q04", "lv": 1, "t": "现有库存及 2–9 月安装高峰前可到货规模", "d": "用于测算营运资金需求并防范旺季断货"}, {"id": "q10", "lv": 2, "t": "下单至到店的交付周期，以及安装与售后团队承载能力", "d": ""}]}, {"id": "prod", "e": "🔧", "t": "产品资料", "items": [{"id": "q06", "lv": 2, "t": "核心产品规格信息", "d": "光伏组件品牌与型号、功率瓦数、逆变器型号（及储能电池，如有） · 产品质保与安装质保年限 · 实物高清照片与技术规格书（Datasheet）"}]}, {"id": "cert", "e": "📜", "t": "标准与合规认证", "items": [{"id": "q07", "lv": 2, "t": "官方标准与并网认证文件", "d": "光伏组件及配套设备的泰国工业标准 TISI 证书 · 逆变器是否已列入泰国电力局（PEA/MEA）并网白名单（规划团队尚未向官方核实，须以公司实件为准）"}]}, {"id": "deal", "e": "🤝", "t": "经销商政策与分期金融", "items": [{"id": "q08", "lv": 2, "t": "经销商合作条款", "d": "渠道毛利分成、信用额度与账期 · 最小起订量（MOQ）与阶梯返利 · 安装责任主体及质保承保方"}, {"id": "q09", "lv": 2, "t": "金融机构分期合作协议", "d": "计划要求于 12月15日前完成签约，目前推进至哪一阶段？签约机构是谁？"}, {"id": "q11", "lv": 3, "t": "现有合作经销商名单及历史销售数据", "d": "用于校准计划书假设的 673 → 25 家渠道转化漏斗"}]}, {"id": "mkt", "e": "🏁", "t": "市场与品牌资产", "items": [{"id": "q12", "lv": 3, "t": "公司认定的前 3 大核心竞品", "d": ""}, {"id": "q13", "lv": 3, "t": "品牌视觉与规范文件：Logo、标准色、字体、品牌语调及禁用词表", "d": ""}]}, {"id": "team", "e": "👤", "t": "团队与决策机制", "items": [{"id": "q14", "lv": 3, "t": "决策人与审批权限额度", "d": "营销预算由谁签批？代理商与 KOL 合作由谁最终核准？"}, {"id": "q15", "lv": 3, "t": "可与关联新能源汽车（EV）公司共享的资源", "d": "例如客户资产库、销售团队、现有线下渠道"}, {"id": "q16", "lv": 3, "t": "董事会对 2027 年的真实业绩期望", "d": "期望装机套数与营收规模是多少？当前计划书仅按基准情景测算，并非业绩上限"}]}, {"id": "ans", "e": "✅", "t": "方案决策回复", "items": [{"id": "q05", "lv": 1, "t": "预计何时可提供 🔴 级优先数据", "d": "请在下方备注栏填写预计日期"}, {"id": "q17", "lv": 1, "t": "针对 7 项核心决策议题，您同意其中几项？哪些需要调整？", "d": "请先查阅 2027 计划第 9 节，并在备注栏简述意见", "href": "plan-2027.html"}]}];
+var LS="ceo-req-v1";
+var OK_HOSTS={"drive.google.com":1,"docs.google.com":1,"drive.usercontent.google.com":1};
+var state={items:{},drive:{}};
+try{var s0=JSON.parse(localStorage.getItem(LS)||"{}");if(s0&&s0.items)state.items=s0.items;if(s0&&s0.drive)state.drive=s0.drive}catch(e){}
+var mode="local",db=null,wq={},failed=false,gotLive=false;
+var $=function(i){return document.getElementById(i)};
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+function banner(kind,msg){var b=$("rq-ban");b.textContent=msg;b.className="rq-ban"+(kind==="ok"?" ok":"")}
+function okUrl(v){try{var u=new URL(String(v));return u.protocol==="https:"&&OK_HOSTS[u.hostname]&&String(v).length<=500}catch(e){return false}}
+function item(id){return state.items[id]||(state.items[id]={done:false,note:""})}
+function links(cid){return state.drive[cid]||(state.drive[cid]=[])}
+function writeDoc(path,body){
+ if(mode!=="shared"||!db)return;
+ var prev=wq[path]||Promise.resolve();
+ wq[path]=prev.then(function(){return db.doc(path).set(body)}).catch(function(e){
+  if(failed)return;failed=true;mode="local";
+  banner("","无法写入团队共享存储（需由规划团队授予编辑权限） · 当前进度已暂存于本地浏览器，可点击“复制汇总并回传”发送")});
+}
+function pushItem(id){var it=item(id);writeDoc("requests/"+id,{done:!!it.done,note:String(it.note||"").slice(0,300),t:Date.now()})}
+function pushDrive(cid){writeDoc("drive/"+cid,{links:links(cid).slice(0,20),t:Date.now()})}
+var els={};
+function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+var LV={1:"\ud83d\udd34",2:"\ud83d\udfe1",3:"\ud83d\udfe2"};
+function build(){
+ var root=$("rq-root");
+ CATS.forEach(function(c){
+  var sec=mk("section","rq-cat");var h=mk("h3",null,c.e+" "+c.t);var cnt=mk("span",null,"");h.appendChild(cnt);sec.appendChild(h);
+  var ul=mk("ul","rq-list");
+  c.items.forEach(function(x){
+   var li=mk("li","rq-it");var lab=mk("label");var cb=mk("input");cb.type="checkbox";
+   var span=mk("span","rq-t");var b=mk("b");b.appendChild(mk("span","rq-lv",LV[x.lv]||""));b.appendChild(document.createTextNode(x.t));span.appendChild(b);
+   if(x.d){span.appendChild(mk("small",null,x.d))}
+   if(x.href){var a=mk("a",null,"立即查看 \u2192");a.href=x.href;a.style.display="inline-block";a.style.marginTop="4px";span.appendChild(a)}
+   lab.appendChild(cb);lab.appendChild(span);li.appendChild(lab);
+   var nt=mk("input","rq-note");nt.type="text";nt.maxLength=300;nt.placeholder="填写具体数值、估算区间或备注（选填）";nt.setAttribute("aria-label","备注："+x.t);li.appendChild(nt);
+   cb.addEventListener("change",function(){item(x.id).done=cb.checked;saveLocal();paint();pushItem(x.id)});
+   var tm=null;nt.addEventListener("input",function(){item(x.id).note=nt.value;saveLocal();clearTimeout(tm);tm=setTimeout(function(){pushItem(x.id)},700)});
+   nt.addEventListener("blur",function(){clearTimeout(tm);pushItem(x.id)});
+   els[x.id]={li:li,cb:cb,nt:nt};ul.appendChild(li);
+  });
+  sec.appendChild(ul);
+  var dv=mk("div","rq-drive");dv.appendChild(mk("h4",null,"\ud83d\udcc1 附上本分类 Google Drive 文件链接"));
+  var lu=mk("ul","rq-links");dv.appendChild(lu);
+  var ad=mk("div","rq-add");var ui=mk("input");ui.type="url";ui.placeholder="粘贴链接 https://drive.google.com/...";ui.setAttribute("aria-label",c.t+" 分类的 Drive 链接");
+  var li2=mk("input","lbl");li2.type="text";li2.maxLength=80;li2.placeholder="文件名称（选填）";li2.setAttribute("aria-label","文件名称");
+  var ab=mk("button","rq-btn","添加链接");ab.type="button";
+  var er=mk("p","rq-err","");er.setAttribute("role","alert");
+  ab.addEventListener("click",function(){
+   var v=ui.value.trim();if(!v){er.textContent="";return}
+   if(!okUrl(v)){er.textContent="仅支持粘贴 Google Drive 或 Google Docs 链接（须以 https://drive.google.com/ 或 https://docs.google.com/ 开头）";return}
+   if(links(c.id).length>=20){er.textContent="每个分类最多添加 20 条链接";return}
+   er.textContent="";links(c.id).push({u:v,l:li2.value.trim().slice(0,80)});ui.value="";li2.value="";saveLocal();paintDrive(c.id);pushDrive(c.id);
+  });
+  ad.appendChild(ui);ad.appendChild(li2);ad.appendChild(ab);dv.appendChild(ad);dv.appendChild(er);sec.appendChild(dv);
+  els["cat:"+c.id]={cnt:cnt,lu:lu};root.appendChild(sec);
+ });
+}
+function paintDrive(cid){
+ var lu=els["cat:"+cid].lu;while(lu.firstChild)lu.removeChild(lu.firstChild);
+ links(cid).forEach(function(L,i){
+  if(!L||!okUrl(L.u))return;
+  var li=mk("li");var a=mk("a",null,L.l||"Drive 文件");a.href=L.u;a.target="_blank";a.rel="noopener noreferrer";
+  var x=mk("button","rq-x","\u00d7");x.type="button";x.setAttribute("aria-label","删除此链接");
+  x.addEventListener("click",function(){links(cid).splice(i,1);saveLocal();paintDrive(cid);pushDrive(cid)});
+  li.appendChild(a);li.appendChild(x);lu.appendChild(li);
+ });
+}
+function paint(){
+ var total=0,done=0;
+ CATS.forEach(function(c){
+  var d=0;
+  c.items.forEach(function(x){var it=item(x.id),e=els[x.id];total++;if(it.done){done++;d++}
+   e.cb.checked=!!it.done;e.li.className="rq-it"+(it.done?" done":"");
+   if(document.activeElement!==e.nt&&e.nt.value!==(it.note||""))e.nt.value=it.note||"";
+  });
+  els["cat:"+c.id].cnt.textContent=d+"/"+c.items.length+" 项";
+ });
+ $("rq-prog").textContent="已提交 "+done+" / "+total+" 项";
+}
+function summary(){
+ var L=["公司数据回传汇总 · 2027 年光伏市场争夺计划",""];
+ CATS.forEach(function(c){
+  L.push(c.e+" "+c.t);
+  c.items.forEach(function(x){var it=item(x.id);L.push("  "+(it.done?"[x] ":"[ ] ")+x.t+(it.note?" \u2192 "+it.note:""))});
+  links(c.id).forEach(function(k){if(k&&okUrl(k.u))L.push("  Drive: "+(k.l?k.l+" ":"")+k.u)});
+  L.push("");
+ });
+ return L.join("\n");
+}
+$("rq-copy").addEventListener("click",function(){
+ var t=summary(),ta=$("rq-sum");ta.value=t;ta.hidden=false;
+ function sel(){ta.focus();ta.select()}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){$("rq-prog").textContent="已复制汇总文本，可直接粘贴回传"},sel)}else{sel()}
+});
+build();CATS.forEach(function(c){paintDrive(c.id)});paint();
+banner("","正在连接团队共享存储…");
+function localMode(){mode="local";banner("","仅保存在当前浏览器：填写完成后请点击“复制汇总并回传”发送给规划团队")}
+function onSnapReqs(s){gotLive=true;s.docs.forEach(function(d){var v=d.data()||{};state.items[d.id]={done:!!v.done,note:String(v.note||"")}});saveLocal();paint();if(!failed)banner("ok","已同步至团队共享存储：拥有编辑权限的成员可实时查看同一份记录，规划团队将据此更新方案")}
+function onSnapDrive(s){gotLive=true;s.docs.forEach(function(d){var v=d.data()||{};state.drive[d.id]=Array.isArray(v.links)?v.links.filter(function(k){return k&&okUrl(k.u)}).map(function(k){return {u:String(k.u),l:String(k.l||"").slice(0,80)}}):[]});saveLocal();CATS.forEach(function(c){paintDrive(c.id)})}
+function snapErr(){if(!failed){failed=true;localMode()}}
+try{
+ if(!window.claude||typeof window.claude.use!=="function"){localMode()}
+ else{window.claude.use("db").then(function(d){
+  if(!d){localMode();return}
+  db=d;mode="shared";
+  try{db.collection("requests").onSnapshot(onSnapReqs,snapErr);db.collection("drive").onSnapshot(onSnapDrive,snapErr)}catch(e){localMode();return}
+  setTimeout(function(){if(!gotLive&&!failed)banner("","共享存储连接较慢，暂无法确认团队历史记录是否加载完成 · 当前填写内容已先保存在本地浏览器")},10000);
+ }).catch(function(){localMode()})}
+}catch(e){localMode()}
+})();</script>
+<script src="../assets/lang-switch.js" defer></script>
+</body>
+</html>

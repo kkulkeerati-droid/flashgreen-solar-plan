@@ -1,0 +1,473 @@
+/* ==========================================================================
+   FLASH GREEN — Brand CI Stylesheet (v2 Multilang Green)
+   Sampled directly from the official Flash Green logo:
+     - Electric Lime Highlight : #A2F605 (peak #A6F805, hover #B8FF33)
+     - Vibrant Flash Green     : #279F02
+     - Rich Emerald Green      : #088202 (WCAG AA 4.99:1 on #FFFFFF)
+     - Deep Forest Wordmark    : #045106 (WCAG AAA 9.61:1 on #FFFFFF)
+     - Deep Forest Obsidian    : #0A170C (dark nav/hero surface)
+   ========================================================================== */
+
+/* 1. Light-Mode Core Tokens (beats :root in <body> via html:root specificity) */
+html:root,
+:host,
+:host([data-theme="light"]) {
+  /* Flash Green Brand CI Tokens */
+  --fg-lime: #A2F605;
+  --fg-lime-hover: #B8FF33;
+  --fg-green: #279F02;
+  --fg-emerald: #088202;
+  --fg-forest: #045106;
+  --fg-soft: #E7F8E1;
+  --fg-dark: #0A170C;
+  --fg-dark-2: #112414;
+  --fg-dark-border: #234227;
+  --fg-on-lime: #062108;
+
+  /* Light Surfaces & Typography */
+  --bg: #F4F7F3;
+  --surface: #FFFFFF;
+  --surface-2: #EBF2E9;
+  --soft: #EBF2E9;
+  --sunk: #EBF2E9;
+  --line: #D4E2D1;
+  --ink: #0F1F12;
+  --fg: #0F1F12;
+  --muted: #465949;
+  --faint: #5D7160;
+
+  /* Primary & Brand Accents (replacing old amber/yellow/teal) */
+  --blue: #088202;
+  --blue-ink: #045106;
+  --sky: #088202;
+  --sky-soft: #E7F8E1;
+  --sky-ink: #045106;
+  --lime: #045106;
+  --limebg: #E7F8E1;
+  --sun: #279F02;
+  --on-sun: #FFFFFF;
+  --sun-ink: #045106;
+  --sun-soft: #E7F8E1;
+  --sun-on-panel: #A2F605;
+  --mint: #088202;
+  --mint-soft: #E7F8E1;
+  --mint-ink: #045106;
+  --ok: #088202;
+
+  /* Dark Hero / Panel Surfaces */
+  --asph: #0A170C;
+  --panel-deep: #0A170C;
+  --hl: #A2F605;
+  --navb: #A2F605;
+  --onhl: #062108;
+  --heroink: #FFFFFF;
+  --herotext: #E4F0E5;
+  --herosub: #C2D8C4;
+  --on-panel: #F2FAF2;
+  --on-panel-muted: #BDD6BF;
+
+  /* Semantic Status (preserved distinct from brand green) */
+  --warn: #B42318;
+  --warnbg: #FDECEA;
+  --warn-soft: #FDECEA;
+  --coral: #B5452C;
+  --coral-soft: #F9E5DF;
+  --coral-ink: #87301D;
+
+  --shadow: 0 1px 2px rgba(4, 81, 6, 0.06), 0 4px 16px rgba(10, 23, 12, 0.07);
+}
+
+/* 2. Dark-Mode Core Tokens (explicit [data-theme="dark"] or system dark) */
+html:root[data-theme="dark"],
+:host([data-theme="dark"]) {
+  --bg: #0B140C;
+  --surface: #111F13;
+  --surface-2: #182B1B;
+  --soft: #182B1B;
+  --sunk: #081009;
+  --line: #254029;
+  --ink: #EEF6EC;
+  --fg: #EEF6EC;
+  --muted: #A8BEA9;
+  --faint: #87A089;
+
+  --blue: #6BE026;
+  --blue-ink: #A2F605;
+  --sky: #6BE026;
+  --sky-soft: #152E18;
+  --sky-ink: #C8F9A8;
+  --lime: #A2F605;
+  --limebg: #1A3114;
+  --sun: #A2F605;
+  --on-sun: #062108;
+  --sun-ink: #B8FF33;
+  --sun-soft: #1A3114;
+  --sun-on-panel: #A2F605;
+  --mint: #6BE026;
+  --mint-soft: #152E18;
+  --mint-ink: #C8F9A8;
+  --ok: #6BE026;
+
+  --asph: #060E07;
+  --panel-deep: #060E07;
+  --hl: #A2F605;
+  --navb: #A2F605;
+  --onhl: #062108;
+
+  --warn: #FF8A7A;
+  --warnbg: #33161A;
+  --warn-soft: #33161A;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:root:not([data-theme="light"]),
+  :host(:not([data-theme="light"])) {
+    --bg: #0B140C;
+    --surface: #111F13;
+    --surface-2: #182B1B;
+    --soft: #182B1B;
+    --sunk: #081009;
+    --line: #254029;
+    --ink: #EEF6EC;
+    --fg: #EEF6EC;
+    --muted: #A8BEA9;
+    --faint: #87A089;
+
+    --blue: #6BE026;
+    --blue-ink: #A2F605;
+    --sky: #6BE026;
+    --sky-soft: #152E18;
+    --sky-ink: #C8F9A8;
+    --lime: #A2F605;
+    --limebg: #1A3114;
+    --sun: #A2F605;
+    --on-sun: #062108;
+    --sun-ink: #B8FF33;
+    --sun-soft: #1A3114;
+    --sun-on-panel: #A2F605;
+    --mint: #6BE026;
+    --mint-soft: #152E18;
+    --mint-ink: #C8F9A8;
+    --ok: #6BE026;
+
+    --asph: #060E07;
+    --panel-deep: #060E07;
+    --hl: #A2F605;
+    --navb: #A2F605;
+    --onhl: #062108;
+  }
+}
+
+/* 3. Global Chrome & Navigation (#evnav) — Flash Green Obsidian + Electric Lime */
+body::before {
+  background: #0A170C !important;
+}
+
+body #evnav,
+#evnav {
+  background: #0A170C !important;
+  border-bottom: 2px solid #A2F605 !important;
+}
+
+#evnav a {
+  color: #CFE2D1;
+}
+
+#evnav a.evb {
+  color: #FFFFFF;
+}
+
+#evnav a.evb b {
+  color: #A2F605 !important;
+}
+
+#evnav .evb-sub {
+  color: #93B496 !important;
+  border-left-color: #234227 !important;
+}
+
+#evnav summary {
+  border-color: #234227 !important;
+  color: #D7E8D8;
+}
+
+#evnav summary:hover,
+#evnav details[open] > summary {
+  color: #FFFFFF !important;
+  border-color: #A2F605 !important;
+  background: rgba(162, 246, 5, 0.08);
+}
+
+#evnav .cur > summary {
+  background: #A2F605 !important;
+  border-color: #A2F605 !important;
+  color: #062108 !important;
+  font-weight: 700;
+}
+
+#evnav a:focus-visible,
+#evnav summary:focus-visible {
+  outline: 3px solid #A2F605 !important;
+  outline-offset: 2px;
+}
+
+#evnav .ev-p {
+  background: #112414 !important;
+  border: 1px solid #279F02 !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+
+#evnav .ev-p a:hover {
+  background: #1B3820 !important;
+  color: #FFFFFF !important;
+}
+
+#evnav .ev-p a[aria-current="page"] {
+  background: #A2F605 !important;
+  color: #062108 !important;
+  font-weight: 700;
+}
+
+#evnav a.ev-tab {
+  background: #A2F605 !important;
+  border-color: #A2F605 !important;
+  color: #062108 !important;
+  font-weight: 700;
+}
+
+#evnav a.ev-tab:hover {
+  background: #B8FF33 !important;
+  border-color: #B8FF33 !important;
+  color: #062108 !important;
+}
+
+#evnav a.ev-tab[aria-current="page"] {
+  box-shadow: 0 0 0 2px #0A170C, 0 0 0 4px #A2F605 !important;
+}
+
+/* 4. Language Switcher Pill (TH | EN | 中文) */
+#evnav .fg-lang-sw,
+.fg-lang-sw {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: #112414;
+  border: 1px solid #234227;
+  flex: none;
+  margin-left: 6px;
+}
+
+#evnav .fg-lang-sw button,
+.fg-lang-sw button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #CFE2D1;
+  font-family: "IBM Plex Sans Thai", "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 7px 10px;
+  min-height: 32px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+#evnav .fg-lang-sw button:hover,
+.fg-lang-sw button:hover {
+  color: #FFFFFF;
+  background: rgba(162, 246, 5, 0.14);
+}
+
+#evnav .fg-lang-sw button[aria-current="true"],
+.fg-lang-sw button[aria-current="true"] {
+  background: #A2F605;
+  color: #062108;
+  font-weight: 700;
+}
+
+#evnav .fg-lang-sw button:focus-visible,
+.fg-lang-sw button:focus-visible {
+  outline: 2px solid #A2F605;
+  outline-offset: 2px;
+}
+
+.fg-lang-sw.fg-lang-float {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right, 0px));
+  bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  z-index: 9999;
+  box-shadow: 0 10px 28px rgba(4, 24, 8, 0.42);
+  border-color: #279F02;
+}
+
+@media (max-width: 640px) {
+  #evnav .fg-lang-sw {
+    order: 1;
+    margin-left: auto;
+  }
+  #evnav a.ev-tab {
+    order: 1;
+    margin-left: 0;
+  }
+  #evnav .ev-gs {
+    order: 2;
+  }
+  #evnav .fg-lang-sw button {
+    padding: 6px 8px;
+    font-size: 12px;
+    min-height: 30px;
+  }
+}
+
+/* 5. Hero Bands, Covers, Kickers, Dashed Stripes & Dark Surfaces */
+.hero,
+.hub-band,
+header.solar-band,
+.cover {
+  background-color: #0A170C;
+}
+
+.hero h1 em,
+.hub-band h1 em,
+header.solar-band h1 span,
+header.solar-band h1 em,
+.cover h1 .tag-line,
+.cstats b,
+.ev-ceo span {
+  color: #A2F605 !important;
+}
+
+.hub-band a,
+header.solar-band a {
+  color: #A2F605 !important;
+}
+
+.kick,
+.hub-band .label {
+  color: #A2F605 !important;
+  border-color: rgba(162, 246, 5, 0.48) !important;
+  background: rgba(10, 23, 12, 0.45);
+}
+
+.cover .kick::before,
+header.solar-band .label::before,
+header.solar-band .eyebrow::before {
+  background: #A2F605 !important;
+}
+
+.road,
+.hub-band::after,
+.cover::before,
+header.solar-band::after {
+  background: repeating-linear-gradient(
+    90deg,
+    #A2F605 0 48px,
+    transparent 48px 84px
+  ) !important;
+}
+
+.cstats div {
+  border-top: 2px solid rgba(162, 246, 5, 0.72) !important;
+}
+
+.ev-card .ico {
+  color: #A2F605 !important;
+}
+
+.ev-ceo {
+  border-color: rgba(162, 246, 5, 0.45) !important;
+  background: rgba(10, 23, 12, 0.84) !important;
+}
+
+/* 6. Primary CTA Buttons, Active Chips & Focus Rings */
+.v-btn-p,
+.ck-btn.pri,
+.rq-btn.pri,
+a.cta-pill,
+a[style*="#FFB547"],
+a[style*="#ffb547"] {
+  background: #A2F605 !important;
+  border-color: #A2F605 !important;
+  color: #062108 !important;
+  font-weight: 700 !important;
+}
+
+.v-btn-p:hover,
+.ck-btn.pri:hover,
+.rq-btn.pri:hover,
+a.cta-pill:hover,
+a[style*="#FFB547"]:hover,
+a[style*="#ffb547"]:hover {
+  background: #B8FF33 !important;
+  border-color: #B8FF33 !important;
+  color: #062108 !important;
+}
+
+/* Active filter chips & pressed toggle buttons */
+.chip[aria-pressed="true"],
+.bp-chip[aria-pressed="true"],
+button[aria-pressed="true"] {
+  background: #088202 !important;
+  border-color: #088202 !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+}
+
+html:root[data-theme="dark"] .chip[aria-pressed="true"],
+html:root[data-theme="dark"] .bp-chip[aria-pressed="true"],
+html:root[data-theme="dark"] button[aria-pressed="true"],
+:host([data-theme="dark"]) .chip[aria-pressed="true"],
+:host([data-theme="dark"]) .bp-chip[aria-pressed="true"],
+:host([data-theme="dark"]) button[aria-pressed="true"] {
+  background: #A2F605 !important;
+  border-color: #A2F605 !important;
+  color: #062108 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:root:not([data-theme="light"]) .chip[aria-pressed="true"],
+  html:root:not([data-theme="light"]) .bp-chip[aria-pressed="true"],
+  html:root:not([data-theme="light"]) button[aria-pressed="true"],
+  :host(:not([data-theme="light"])) .chip[aria-pressed="true"],
+  :host(:not([data-theme="light"])) .bp-chip[aria-pressed="true"],
+  :host(:not([data-theme="light"])) button[aria-pressed="true"] {
+    background: #A2F605 !important;
+    border-color: #A2F605 !important;
+    color: #062108 !important;
+  }
+}
+
+.hero .v-btn:focus-visible,
+.v-files-l a:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline-color: #279F02;
+}
+
+.hero .v-btn:focus-visible,
+.v-files-l a:focus-visible {
+  outline: 3px solid #A2F605 !important;
+}
+
+/* 7. Cards, Tables, Badges & Interactive Highlights */
+.mo.key {
+  border-color: #279F02 !important;
+}
+
+.card:hover,
+.ev-card:hover {
+  border-color: #279F02;
+}
+
+/* Keep smooth typography & tabular numerals for financial/solar metrics */
+table td,
+table th,
+.stats b,
+.cstats b {
+  font-variant-numeric: tabular-nums;
+}

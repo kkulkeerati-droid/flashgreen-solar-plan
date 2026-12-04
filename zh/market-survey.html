@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>泰国光伏市场调研 · Solar Dealer Engine</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
+<style>/* ev-base.css — 单页版式（AI Dealer Engine 关联公司标准样式） */
+:root{--bg:#F6F2EC;--surface:#FFFFFF;--surface-2:#EEE7DD;--ink:#1A1612;--muted:#5E5348;--line:#E0D6C8;--blue:#0F766E;--lime:#8F4500;--limebg:#FFEFD6;--asph:#1E1914;--warn:#B42318;--warnbg:#FDECEA;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1A1612;--surface:#1E1A15;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#FFB547;--limebg:#33230F;--asph:#0E0B08;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A1612;--surface:#1E1A15;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#FFB547;--limebg:#33230F;--asph:#0E0B08;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}
+*{box-sizing:border-box}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:16px;line-height:1.7}
+h1,h2,h3{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-weight:600;line-height:1.35;margin:0;text-wrap:balance}
+a{color:var(--blue);overflow-wrap:anywhere}
+.hero{position:relative;overflow:hidden;background:var(--asph);color:#fff}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,11,8,.92) 0%,rgba(14,11,8,.55) 60%,rgba(14,11,8,.2) 100%)}
+.road{position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#FFB547 0 48px,transparent 48px 84px);z-index:2;opacity:.9}
+.hin{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:56px max(16px, env(safe-area-inset-right,0px)) 64px max(16px, env(safe-area-inset-left,0px))}
+.kick{display:inline-flex;gap:8px;align-items:center;font-size:13px;letter-spacing:.04em;color:#FFB547;border:1px solid rgba(255,181,71,.5);border-radius:999px;padding:4px 12px}
+.hero h1{font-size:clamp(30px,6.4vw,58px);margin:18px 0 12px;max-width:18ch}
+.hero h1 em{font-style:normal;color:#FFB547}
+.hero p{max-width:56ch;color:#E8DFD2;margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:28px;max-width:760px}
+.st{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px}
+.st b{display:block;font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-size:28px;font-weight:600;color:#fff;line-height:1.15}
+.st span{font-size:13px;color:#D6C9B6}
+.wrap{max-width:1180px;margin:0 auto;padding:36px max(16px, env(safe-area-inset-right,0px)) 56px max(16px, env(safe-area-inset-left,0px))}
+.wrap>*{min-width:0}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:36px 0 16px}
+.sec-h h2{font-size:clamp(22px,4vw,30px)}
+.sec-h p{margin:0;color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.card,.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card h3,.box h3{font-size:18px;margin-bottom:8px}
+.card h3{color:var(--blue)}
+.box ol,.box ul{margin:0;padding-left:20px;color:var(--muted)}
+.box li{margin:4px 0}
+.tag{display:inline-block;font-size:12px;color:var(--lime);background:var(--limebg);border-radius:999px;padding:3px 10px}
+.tag.warn{color:var(--warn);background:var(--warnbg)}
+.note{margin-top:28px;padding:14px 16px;border-left:4px solid var(--lime);background:var(--surface);border-radius:14px;font-size:14px;color:var(--muted)}
+.tw{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+thead th{font-size:13px;font-weight:600;color:var(--muted);background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.n{font-variant-numeric:tabular-nums}
+code{font-family:inherit;background:var(--surface-2);border-radius:6px;padding:0 6px}
+blockquote{margin:12px 0;padding:10px 14px;border-left:4px solid var(--blue);background:var(--surface);border-radius:10px;color:var(--muted)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+.hero .ai-tag{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:14px;z-index:3;font-size:11.5px;color:#E8DFD2;background:rgba(14,11,8,.6);border-radius:999px;padding:2px 10px}
+@media (max-width:640px){.tw table,.tw thead,.tw tbody,.tw tr,.tw th,.tw td{display:block}.tw thead{display:none}.tw tr{border-bottom:1px solid var(--line);padding:8px 0}.tw tr:last-child{border-bottom:0}.tw td{border:0;padding:4px 14px}.tw td::before{content:attr(data-h);display:block;font-size:12px;color:var(--muted)}}
+ul,ol{padding-left:22px}li{margin:4px 0}
+</style>
+<!--NAV--><!--evnav--><style id="ev-nav">/* ev-nav.css — 分组导航菜单（全站通用） */
+#evnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:1000;background:#1A1612;border-bottom:2px solid #FFB547;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;max-width:100%}
+#evnav .ev-in{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;max-width:1180px;margin:0 auto;padding:6px max(16px, env(safe-area-inset-right,0px)) 6px max(16px, env(safe-area-inset-left,0px))}
+#evnav a{flex:none;display:flex;align-items:center;min-height:40px;color:#D8CDBE;text-decoration:none;font-size:14px;line-height:1.25;padding:8px 12px;border-radius:10px;white-space:nowrap;border:1px solid transparent;background:none}
+#evnav a.evb{font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-weight:600;color:#fff;padding-left:0;font-size:15px;gap:6px}
+#evnav a.evb b{color:#FFB547}
+#evnav .ev-gs{display:flex;flex-wrap:wrap;gap:6px}
+#evnav details{position:relative}
+#evnav summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #3A3128;color:#D8CDBE;font-size:14px;line-height:1.25;white-space:nowrap;user-select:none}
+#evnav summary::-webkit-details-marker{display:none}
+#evnav summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+#evnav details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+#evnav summary:hover,#evnav details[open]>summary{color:#fff;border-color:#FFB547}
+#evnav .cur>summary{background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600}
+#evnav a:focus-visible,#evnav summary:focus-visible{outline:3px solid #FFB547;outline-offset:2px}
+#evnav .ev-p{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;display:grid;gap:2px;padding:6px;background:#1E1A15;border:1px solid #FFB547;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.38);z-index:1001}
+#evnav .ev-g:last-child .ev-p{left:auto;right:0}
+#evnav .ev-p a{border-radius:8px;padding:10px 12px}
+#evnav .ev-p a:hover{background:#2E271F;color:#fff}
+#evnav .ev-p a[aria-current=page]{background:#FFB547;color:#1A1612;font-weight:600}
+#evnav .ev-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#evnav a.ev-tab{margin-left:auto;background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600;border-radius:999px;padding:8px 16px}
+#evnav a.ev-tab:hover{background:#FFC873;color:#1A1612}
+#evnav a.ev-tab[aria-current=page]{box-shadow:0 0 0 2px #1A1612,0 0 0 4px #FFB547}
+@media (max-width:640px){
+#evnav .ev-in{padding:6px 12px;gap:4px}
+#evnav .ev-gs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:4px;padding-bottom:4px}
+#evnav details{position:static;min-width:0}
+#evnav summary{justify-content:center;text-align:center;white-space:normal;border-radius:10px;font-size:12.5px;line-height:1.2;padding:6px 4px;min-height:44px;height:100%}
+#evnav summary::after{display:none}
+#evnav .ev-p,#evnav .ev-g:last-child .ev-p{top:auto;left:12px;right:12px;min-width:0;margin-top:6px}
+#evnav a.ev-tab{order:1;font-size:13px;min-height:40px;padding:6px 12px}
+#evnav .ev-gs{order:2}}
+body::before{background:#1A1612!important}
+</style>
+<style id="fg-logo">#evnav a.evb{gap:8px}#evnav a.evb img{display:block;height:auto;max-width:none}#evnav .evb-mk{width:24px}#evnav .evb-wm{width:96px}#evnav .evb-sub{font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-size:12px;font-weight:400;color:#9E9384;border-left:1px solid #3A322A;padding-left:8px}@media(max-width:520px){#evnav .evb-sub{display:none}}</style>
+<style id="v13">
+.v-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.v-ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero .v-lede{max-width:60ch;color:#E8DFD2;margin:0}
+.hero .v-meta{margin-top:10px;font-size:14px;color:#D6C9B6}
+.v-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.v-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 20px;border-radius:12px;font-weight:600;font-size:16px;line-height:1.3;text-decoration:none;transition:background-color .15s ease,border-color .15s ease}
+.v-btn-p{background:#FFB547;color:#1A1612}
+.v-btn-p:hover{background:#FFC772}
+.v-btn-s{border:1px solid rgba(255,255,255,.55);color:#fff}
+.v-btn-s:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.hero .v-btn:focus-visible{outline:3px solid #FFB547;outline-offset:3px}
+.hero .v-access{margin:12px 0 0;font-size:13.5px;color:#D6C9B6}
+.v-files{margin-top:16px;max-width:720px}
+.v-files-h{margin:0 0 8px;font-size:13.5px;color:#D6C9B6}
+.v-files-l{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.v-files-l a{display:inline-block;padding:4px 10px;border:1px solid rgba(255,255,255,.28);border-radius:999px;font-size:13px;color:#fff;text-decoration:none}
+.v-files-l a:hover{background:rgba(255,255,255,.1)}
+.v-files-l a:focus-visible{outline:3px solid #FFB547;outline-offset:2px}
+.v-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.v-jump a{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:14.5px;transition:border-color .15s ease,color .15s ease}
+.v-jump a:hover{border-color:var(--blue);color:var(--blue)}
+.v-band{margin-top:44px;scroll-margin-top:12px}
+.v-band>.sec-h{margin-top:0}
+.v-take{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:12px;counter-reset:tk}
+.v-take>li{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15.5px}
+.v-take>li::before{counter-increment:tk;content:counter(tk);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--limebg);color:var(--lime);font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-weight:600;font-size:15px;line-height:1}
+.v-take>li.warn{background:var(--warnbg);border-color:transparent}
+.v-take>li.warn::before{background:var(--warn);color:var(--warnbg)}
+.v-take strong{display:block;font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-weight:600;font-size:17px;line-height:1.4;margin-bottom:4px;color:var(--ink)}
+.v-take p{margin:0;color:var(--muted)}
+.v-take .v-sl{margin-top:4px}
+.v-nw{white-space:nowrap}
+.v-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.v-grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.v-grid>*{min-width:0}
+.v-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0;display:flex;flex-direction:column;gap:14px;scroll-margin-top:12px}
+.v-card.v-wide{grid-column:1/-1}
+.v-ch{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 14px}
+.v-ch h3{font-size:19px;color:var(--ink);margin:0;min-width:0}
+.v-count{margin:0;font-size:14px;color:var(--muted);text-align:right;white-space:nowrap}
+.v-count b{font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-weight:600;font-size:22px;color:var(--ink)}
+.v-cnote{margin-top:-8px}
+.v-facts{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px;color:var(--muted)}
+.v-facts>li{margin:0;padding-left:16px;position:relative}
+.v-facts>li::before{content:"";position:absolute;left:2px;top:.7em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.v-facts b,.v-facts strong{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.v-foot{margin-top:auto}
+.v-sl{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.v-sl:hover{text-decoration-thickness:2px}
+.v-sl .v-tab{font-weight:400}
+.v-fig{margin:0}
+.v-fig figcaption{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.6}
+.v-bars{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.v-bars>li{margin:0;display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) minmax(4.5em,auto);gap:4px 10px;align-items:center}
+.v-lab{min-width:0;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.v-lab small{display:block;font-size:12.5px;color:var(--muted)}
+.v-trk{position:relative;height:14px;background:var(--surface-2);border-radius:4px;min-width:0}
+.v-bar{position:absolute;top:0;bottom:0;left:0;width:var(--w);background:var(--blue);border-radius:4px;transform-origin:left center;animation:v-grow .6s cubic-bezier(.2,.7,.2,1) both}
+.v-rng{left:var(--l)}
+.v-ranges>li{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) minmax(4.5em,auto)}
+.v-bars>li.hl .v-bar{background:var(--lime)}
+.v-bars>li.hl .v-lab{font-weight:600}
+.v-val{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.v-pairs{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:14px}
+.v-pairs>li{margin:0;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:6px 14px;align-items:center}
+.v-prow{display:grid;grid-template-columns:7.2em minmax(0,1fr) minmax(7.5em,auto);gap:8px;align-items:center}
+.v-prow+.v-prow{margin-top:5px}
+.v-k{font-size:13px;color:var(--muted);line-height:1.3}
+.v-prow.g10 .v-bar{background:var(--lime)}
+.v-val small{color:var(--muted);font-size:12px;margin-left:4px}
+.v-stack{display:flex;height:18px;border-radius:6px;overflow:hidden;background:var(--surface-2)}
+.v-seg{flex:0 0 var(--w);min-width:3px;box-shadow:inset -2px 0 0 var(--surface)}
+.v-seg:last-child{box-shadow:none}
+.s1{background:var(--blue)}.s2{background:var(--lime)}.s3{background:var(--warn)}.s4{background:var(--muted)}
+.v-leg{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted)}
+.v-leg>li{margin:0;display:inline-flex;align-items:center;gap:6px}
+.v-leg b{color:var(--ink);font-weight:600}
+.v-sw{display:inline-block;width:11px;height:11px;border-radius:3px;flex:none}
+.v-warnbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;background:var(--warnbg);border-radius:12px;padding:12px 14px;font-size:14.5px;color:var(--ink)}
+.v-warnbox .v-ic{color:var(--warn);margin-top:3px}
+.v-warnbox p{margin:0}
+.v-warnbox strong{color:var(--warn)}
+.v-pin{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;background:var(--warnbg);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.v-pin .v-ic{color:var(--warn);margin-top:3px}
+.v-pin p{margin:0}
+.v-list{margin:0;padding-left:20px;font-size:14.5px;color:var(--muted);display:grid;gap:4px}
+.v-list>li{margin:0}
+.v-list b{color:var(--ink);font-weight:600}
+.v-small{font-size:13px;color:var(--muted);margin:0}
+.v-foottxt{margin-top:40px;font-size:13px;color:var(--muted)}
+@keyframes v-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.v-bar{animation:none}.v-btn,.v-jump a{transition:none}}
+@media (max-width:540px){
+.v-bars>li{grid-template-columns:minmax(0,1fr) auto}
+.v-bars>li>.v-lab{grid-column:1/-1}
+.v-pairs>li{grid-template-columns:minmax(0,1fr)}
+.v-prow{grid-template-columns:6.6em minmax(0,1fr) auto}
+.v-card{padding:16px}
+}
+/* ---- 进口成本页专属样式 ---- */
+.v-alerts{background:var(--warnbg);color:var(--ink);border-bottom:1px solid var(--line)}
+.v-ain{max-width:1180px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));display:grid;gap:10px}
+.v-alert{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:15px;margin:0}
+.v-alert .v-ic{color:var(--warn);margin-top:3px}
+.v-alert strong{color:var(--warn)}
+.v-ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+.v-ans>*{min-width:0}
+.v-qno{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--limebg);color:var(--lime);font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-weight:600;font-size:15px;margin-right:8px;vertical-align:middle}
+.v-groups{margin:0;display:grid;gap:6px;font-size:14.5px}
+.v-groups>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:baseline}
+.v-groups dt{margin:0}
+.v-groups dd{margin:0;color:var(--muted)}
+.v-badge{display:inline-block;font-size:12.5px;line-height:1.5;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.b-trial{background:var(--limebg);color:var(--lime)}
+.b-bad{background:var(--warnbg);color:var(--warn)}
+.b-wait{background:var(--surface-2);color:var(--muted)}
+.b-start{background:var(--surface-2);color:var(--blue)}
+.b-fob{border:1px solid var(--line);color:var(--muted)}
+.v-call{background:var(--surface-2);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.v-call p{margin:0;color:var(--muted)}
+.v-call p+p{margin-top:6px}
+.v-call strong{color:var(--ink)}
+.v-model{margin:0;font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-weight:600;font-size:17px}
+.v-chain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;counter-reset:st}
+.v-chain>li{margin:0;background:var(--surface-2);border-radius:10px;padding:10px 12px;min-width:0}
+.v-chain .k{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
+.v-chain .k::before{counter-increment:st;content:counter(st) ". "}
+.v-chain b{display:block;font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-weight:600;font-size:18px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.v-chain .s{display:block;font-size:12px;color:var(--muted);line-height:1.45}
+.v-chips{display:flex;flex-wrap:wrap;gap:6px}
+.v-tw{overflow-x:auto;max-width:100%}
+.v-tbl{border-collapse:collapse;width:100%;font-size:14px}
+.v-tbl caption{caption-side:top;text-align:left;font-size:13px;color:var(--muted);padding:0 0 6px}
+.v-tbl th,.v-tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+.v-tbl thead th{font-size:12.5px;font-weight:600;color:var(--muted);background:transparent;white-space:normal}
+.v-tbl th[scope=row],.v-tbl td:first-child,.v-tbl thead th:first-child{text-align:left}
+.v-tbl td{font-variant-numeric:tabular-nums;white-space:nowrap}
+.v-tbl tr:last-child td,.v-tbl tr:last-child th{border-bottom:0}
+.v-tbl .base{background:var(--limebg);color:var(--ink);font-weight:600}
+.v-div{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px}
+.v-div>li{margin:0;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.2em;gap:4px 12px;align-items:center}
+.v-dname{min-width:0;line-height:1.4}
+.v-dname b{font-weight:600;color:var(--ink)}
+.v-dname .v-badge{margin:3px 4px 0 0}
+.v-dtrk{position:relative;height:16px;background:var(--surface-2);border-radius:3px;min-width:0}
+.v-zero{position:absolute;top:-4px;bottom:-4px;left:var(--z);width:2px;margin-left:-1px;background:var(--ink);opacity:.55}
+.v-ref{position:absolute;top:-4px;bottom:-4px;left:var(--z);border-left:2px dashed var(--lime)}
+.v-dbar{position:absolute;top:0;bottom:0;left:var(--l);width:var(--w);background:var(--blue);transform-origin:left center;animation:v-grow .6s cubic-bezier(.2,.7,.2,1) both}
+.v-dbar.neg{background:var(--warn);transform-origin:right center}
+.v-dbar.trial{background:var(--lime)}
+.v-dval{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.v-dval.none{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.35}
+.v-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin:0 0 12px;padding:0;list-style:none}
+.v-legend>li{margin:0;display:inline-flex;align-items:center;gap:6px}
+.v-ldash{display:inline-block;width:0;height:14px;border-left:2px dashed var(--lime)}
+.v-lzero{display:inline-block;width:2px;height:14px;background:var(--ink);opacity:.55}
+.v-links{display:flex;flex-wrap:wrap;gap:2px 22px;margin-top:6px}
+.v-anoms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.v-anoms>*{min-width:0}
+.v-akey{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--warnbg);color:var(--warn);font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-weight:600;font-size:17px;flex:none}
+.v-ahead{display:flex;gap:12px;align-items:flex-start}
+.v-ahead h3{font-size:17px;line-height:1.45;color:var(--ink)}
+.v-mini{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.v-mini>li{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:15px;color:var(--muted)}
+.v-mini b{color:var(--ink)}
+@media (max-width:760px){
+.v-chain{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v-div>li{grid-template-columns:minmax(0,1fr) 5.2em}
+.v-div>li>.v-dname{grid-column:1/-1}
+}
+</style>
+<link rel="stylesheet" href="../assets/fg-brand.css">
+</head>
+<body>
+<nav id="evnav" aria-label="主导航"><div class="ev-in"><a class="evb" href="index.html#overview" aria-label="Flash Green · Solar Dealer Engine"><img class="evb-mk" src="../brand/flashgreen-mark-transparent.png" alt="" width="24" height="28"><img class="evb-wm" src="../brand/flashgreen-wordmark-light.png" alt="FLASH GREEN" width="96" height="20"><span class="evb-sub">Solar Dealer Engine</span></a><div class="ev-gs">
+<details class="ev-g"><summary>总览</summary><div class="ev-p">
+<a href="index.html#overview">首页</a>
+<a href="plan-2027.html">2027 市场争夺计划</a>
+<a href="ceo-checklist.html">CEO 审阅清单</a>
+<a href="deck.html">股东汇报演示文稿</a>
+<a href="plan.html">完整计划书（董事会版）</a>
+<a href="brief.html">一页营销简报</a>
+<a href="index.html#shareholder">股东视角 · AI 12 大模块</a>
+</div></details>
+<details class="ev-g"><summary>规划与市场</summary><div class="ev-p">
+<a href="market-survey.html">12月3日光伏市场调研</a>
+<a href="market-cost.html">进口成本分析（内部）</a>
+<a href="index.html#funnel">客户 + 经销商漏斗</a>
+<a href="index.html#calendar">13 个月营销日历</a>
+<a href="index.html#youtube">YouTube 达人矩阵</a>
+<a href="index.html#agency">泰国本土代理商</a>
+<a href="index.html#tiktok">TikTok 20 位 KOL</a>
+</div></details>
+<details class="ev-g"><summary>渠道网络</summary><div class="ev-p">
+<a href="index.html#dealers">673 家目标经销商</a>
+<a href="calls.html">经销商外呼话术</a>
+<a href="index.html#playbook">竞品分析与打法手册</a>
+</div></details>
+<details class="ev-g"><summary>商业与财务</summary><div class="ev-p">
+<a href="index.html#bizplan">商业计划 + 测算器</a>
+<a href="plan.html#financials">三情景财务预测</a>
+<a href="plan.html#risks">风险评估</a>
+<a href="plan.html#summary">审批申请</a>
+</div></details>
+</div><a class="ev-tab" href="data-request.html">向公司收集数据</a></div></nav>
+<script id="ev-navjs">(function(){var n=document.getElementById("evnav");if(!n)return;var ds=[].slice.call(n.querySelectorAll("details"));function shut(x){ds.forEach(function(d){if(d!==x)d.open=false})}ds.forEach(function(d){d.addEventListener("toggle",function(){if(d.open)shut(d)})});document.addEventListener("click",function(e){if(!n.contains(e.target))shut(null)});document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;ds.forEach(function(d){if(d.open){d.open=false;d.querySelector("summary").focus()}})});
+var page=location.pathname.split("/").pop()||"index.html";var isHub=false;
+function mark(){isHub=!!document.querySelector("section[data-view]");var h=location.hash.replace("#","");var key=isHub?("#"+(h||"overview")):(page.indexOf(".html")>0?page:"index.html");var cur=null;
+[].forEach.call(n.querySelectorAll(".ev-p a"),function(a){var href=a.getAttribute("href");var k=isHub?href:href.split("#")[0];var on=isHub?(href===key):(k===page&&(href.indexOf("#")<0));if(on){a.setAttribute("aria-current","page");cur=a}else a.removeAttribute("aria-current")});
+ds.forEach(function(d){d.classList.toggle("cur",!!cur&&d.contains(cur))});shut(null)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mark);else mark();window.addEventListener("hashchange",mark);n.addEventListener("click",function(e){if(e.target.closest(".ev-p a"))setTimeout(function(){shut(null)},0)})})();</script><!--/evnav-->
+<header class="hero" id="top"><div class="road"></div><div class="hin"><h1>泰国光伏市场调研 <em><span class="v-nw">2026年12月3日</span></em></h1><p class="v-lede"><span>真实终端市场价、经销商渠道结构与待补齐信息 · 本页仅提炼核心决策要点，完整逐行原始数据存放在 Google Sheet</span></p><p class="v-meta"><span>数据日期：<span class="v-nw">2026年12月3日</span> · 表格版本：<span class="v-nw">v1.2</span> · 供 <span class="v-nw">2026年12月5日</span> CEO 会议使用</span></p><div class="v-btns"><a class="v-btn v-btn-p" href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=168633547" target="_blank" rel="noopener"><svg class="v-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span>打开 Google Sheet</span><span class="v-sr">（在新标签页打开）</span></a></div><div class="v-files"><p class="v-files-h">全部整合于同一份 Google Sheet · 本页引用其中 15 个标签页，点击即可直达对应标签</p><ul class="v-files-l"><li><a href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=168633547" target="_blank" rel="noopener">阅读须知</a></li><li><a href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=1624136348" target="_blank" rel="noopener">核心分析</a></li><li><a href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=1013341294" target="_blank" rel="noopener">竞品价格-逆变器</a></li><li><a href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=1075178435" target="_blank" rel="noopener">价格-储能电池</a></li><li><a href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=118483278" target="_blank" rel="noopener">电池规格-已核实</a></li><li><a href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=1152342656" target="_blank" rel="noopener">价格-安装套餐</a></li><li><a href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=1640139506" target="_blank" rel="noopener">价格-光伏组件</a></li><li><a href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=1464059802" target="_blank" rel="noopener">渠道与毛利率</a></li><li><a href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=448474723" target="_blank" rel="noopener">经销商画像-分级</a></li><li><a href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=1412304489" target="_blank" rel="noopener">市场规模</a></li><li><a href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=1152474811" target="_blank" rel="noopener">商业计划销量-BP</a></li><li><a href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=104624306" target="_blank" rel="noopener">经销商访谈问卷</a></li><li><a href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=1443631950" target="_blank" rel="noopener">参考信源</a></li><li><a href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=1730680440" target="_blank" rel="noopener">待查缺口</a></li><li><a href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=782817456" target="_blank" rel="noopener">数据核查清单</a></li></ul></div></div></header><main class="wrap" id="main"><nav class="v-jump" aria-label="快速跳转"><a href="#takeaways">核心摘要</a><a href="#prices">市场价格</a><a href="#channel-market">渠道与市场</a><a href="#gaps">信息缺口与核查</a></nav><section class="v-band" id="takeaways" aria-labelledby="takeaways-h"><div class="sec-h"><h2 id="takeaways-h">打开表格前的核心摘要</h2></div><ol class="v-take"><li><div><strong>不同质保年限的市价差异无固定规律</strong><p>在同时采集到两组 Growatt 古瑞瓦特价格的 <b>5</b> 个型号中，“10 年/未标注质保”组仅在 <b>1</b> 个型号（<span class="v-nw">MOD 10KTL3-X2</span>）上低于“5 年质保”组。我方产品为 5 年质保，因此只能与 5 年质保组横向对标。</p></div></li><li class="warn"><div><strong>23.1% / 14.7% 并非泰国经销商实际毛利率</strong><p>23.1% 与 14.7% 为 Growatt 工厂全球各销售渠道的毛利率，并非泰国本地门店或总代的实际加价毛利；网传泰国渠道毛利 <b>8–15%</b> 及加价率 <b>30–40%</b> 均属无权威出处的泛称。</p></div></li><li><div><strong>商业计划（BP）销量预测尚无实测数据</strong><p>目前尚无公开信源提供该数据，须先完成 <b>16</b> 家经销商访谈（目前全部待访谈），再将结果填入目前仍为空白的“商业计划销量-BP”标签页。</p><a class="v-sl" href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=1152474811" target="_blank" rel="noopener"><svg class="v-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="3" x2="21" y1="15" y2="15"/><line x1="9" x2="9" y1="9" y2="21"/><line x1="15" x2="15" y1="9" y2="21"/></svg><span>打开待填标签页 <span class="v-tab">· 商业计划销量-BP</span></span><span class="v-sr">（在新标签页打开）</span></a></div></li><li><div><strong>仍有 62 项关键信息未能查获</strong><p>其中 <b>29</b> 项须直接向经销商或原厂访谈核实；泰国本土各光伏品牌的真实市场份额目前也缺乏中立第三方统计。</p></div></li></ol></section><section class="v-band" id="prices" aria-labelledby="prices-h"><div class="sec-h"><h2 id="prices-h">市场价格</h2><p>按品类汇总终端真实挂牌价</p></div><div class="v-grid two"><article class="v-card v-wide" id="warranty" aria-labelledby="warranty-h"><header class="v-ch"><h3 id="warranty-h">Growatt 古瑞瓦特中位市价（按质保分组）</h3><p class="v-count"><b class="n">20</b> 型号</p></header><figure class="v-fig"><ul class="v-pairs" aria-label="Growatt 古瑞瓦特逆变器中位价格（泰铢/台），按 5 年与 10 年/未标注质保分组"><li><span class="v-lab"><span class="v-nw">SPM 6000TL-HU2</span></span><div><div class="v-prow g5"><span class="v-k">5 年质保</span><span class="v-trk"><span class="v-bar" style="--w:38.7%"></span></span><span class="v-val n"><span class="v-nw">48,500</span><small>n=1</small></span></div><div class="v-prow g10"><span class="v-k">10 年/未标注</span><span class="v-trk"><span class="v-bar" style="--w:57.4%"></span></span><span class="v-val n"><span class="v-nw">72,000</span><small>n=1</small></span></div></div></li><li><span class="v-lab"><span class="v-nw">MIN 6000TL-X2</span></span><div><div class="v-prow g5"><span class="v-k">5 年质保</span><span class="v-trk"><span class="v-bar" style="--w:20.4%"></span></span><span class="v-val n"><span class="v-nw">25,620</span><small>n=1</small></span></div><div class="v-prow g10"><span class="v-k">10 年/未标注</span><span class="v-trk"><span class="v-bar" style="--w:25.7%"></span></span><span class="v-val n"><span class="v-nw">32,250</span><small>n=2</small></span></div></div></li><li><span class="v-lab"><span class="v-nw">MOD 10KTL3-X2</span></span><div><div class="v-prow g5"><span class="v-k">5 年质保</span><span class="v-trk"><span class="v-bar" style="--w:47.4%"></span></span><span class="v-val n"><span class="v-nw">59,500</span><small>n=1</small></span></div><div class="v-prow g10"><span class="v-k">10 年/未标注</span><span class="v-trk"><span class="v-bar" style="--w:34.8%"></span></span><span class="v-val n"><span class="v-nw">43,710</span><small>n=6</small></span></div></div></li><li><span class="v-lab"><span class="v-nw">MID 50KTL3-X2</span></span><div><div class="v-prow g5"><span class="v-k">5 年质保</span><span class="v-trk"><span class="v-bar" style="--w:61.7%"></span></span><span class="v-val n"><span class="v-nw">77,435</span><small>n=2</small></span></div><div class="v-prow g10"><span class="v-k">10 年/未标注</span><span class="v-trk"><span class="v-bar" style="--w:62.2%"></span></span><span class="v-val n"><span class="v-nw">78,000</span><small>n=3</small></span></div></div></li><li><span class="v-lab"><span class="v-nw">MAX 80KTL LV</span></span><div><div class="v-prow g5"><span class="v-k">5 年质保</span><span class="v-trk"><span class="v-bar" style="--w:84.1%"></span></span><span class="v-val n"><span class="v-nw">105,450</span><small>n=1</small></span></div><div class="v-prow g10"><span class="v-k">10 年/未标注</span><span class="v-trk"><span class="v-bar" style="--w:100.0%"></span></span><span class="v-val n"><span class="v-nw">125,450</span><small>n=3</small></span></div></div></li></ul><figcaption>同型号 Growatt 中位市价（泰铢/台） · n = 价格样本条数 · 共 5 个型号同时具备两组样本</figcaption></figure><ul class="v-facts"><li>10 年/未标注质保组仅在 <b>1</b> / <b>5</b> 个型号（<span class="v-nw">MOD 10KTL3-X2</span>）低于 5 年质保组，严禁跨质保组混比。</li><li>我方拟引入的 <b>18</b> 款型号为 5 年质保；<span class="v-nw">AXE 5.0L-C1</span> / <span class="v-nw">ALP 5.0L-E2</span> 为 10 年质保。</li><li>共有 <b>5</b> 款型号缺乏泰国本地 Growatt 市价参考；其中 <b>3</b> 款在全市场均无任何品牌对标报价（<span class="v-nw">MIN 8000TL-X2</span>、<span class="v-nw">MOD 15KTL3-X2</span>、<span class="v-nw">MID 30KTL3-X2</span>）。</li></ul><div class="v-foot"><a class="v-sl" href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=1624136348" target="_blank" rel="noopener"><svg class="v-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="3" x2="21" y1="15" y2="15"/><line x1="9" x2="9" y1="9" y2="21"/><line x1="15" x2="15" y1="9" y2="21"/></svg><span>查看 Sheet 完整表格 <span class="v-tab">· 标签页：核心分析</span></span><span class="v-sr">（在新标签页打开）</span></a></div></article><article class="v-card" id="inverters" aria-labelledby="inverters-h"><header class="v-ch"><h3 id="inverters-h">竞品逆变器价格采集</h3><p class="v-count"><b class="n">153</b> 条</p></header><figure class="v-fig"><ul class="v-bars " aria-label="各品牌逆变器价格样本条数"><li class="hl"><span class="v-lab">Growatt</span><span class="v-trk"><span class="v-bar" style="--w:100.0%"></span></span><span class="v-val n">56</span></li><li><span class="v-lab">Huawei</span><span class="v-trk"><span class="v-bar" style="--w:41.1%"></span></span><span class="v-val n">23</span></li><li><span class="v-lab">Deye</span><span class="v-trk"><span class="v-bar" style="--w:33.9%"></span></span><span class="v-val n">19</span></li><li><span class="v-lab">Sungrow</span><span class="v-trk"><span class="v-bar" style="--w:30.4%"></span></span><span class="v-val n">17</span></li><li><span class="v-lab">Solis</span><span class="v-trk"><span class="v-bar" style="--w:28.6%"></span></span><span class="v-val n">16</span></li><li><span class="v-lab">GoodWe</span><span class="v-trk"><span class="v-bar" style="--w:16.1%"></span></span><span class="v-val n">9</span></li><li><span class="v-lab">其他 6 个品牌<small>Sofar、SAJ、Kehua、Fox ESS、SolaX、Luxpower</small></span><span class="v-trk"><span class="v-bar" style="--w:23.2%"></span></span><span class="v-val n">13</span></li></ul><figcaption>各品牌逆变器价格条数 · Growatt 以高亮色标注</figcaption></figure><ul class="v-facts"><li>含明码标价 <b>136</b> 条，价格区间 <b>14,100</b>–<b>302,700</b> 泰铢/台；可用于横向比价的有效样本 <b>99</b> 条。</li><li>5 年质保（与我方同组）仅 <b>31</b> 条；10 年/未标注质保 <b>122</b> 条；未说明是否含增值税（VAT）高达 <b>129</b> 条。</li></ul><div class="v-foot"><a class="v-sl" href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=1013341294" target="_blank" rel="noopener"><svg class="v-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="3" x2="21" y1="15" y2="15"/><line x1="9" x2="9" y1="9" y2="21"/><line x1="15" x2="15" y1="9" y2="21"/></svg><span>查看 Sheet 完整表格 <span class="v-tab">· 标签页：竞品价格-逆变器</span></span><span class="v-sr">（在新标签页打开）</span></a></div></article><article class="v-card" id="batteries" aria-labelledby="batteries-h"><header class="v-ch"><h3 id="batteries-h">储能电池：每 kWh 单价</h3><p class="v-count"><b class="n">28</b> 条</p></header><figure class="v-fig"><ul class="v-bars " aria-label="储能电池每可用度电单价（泰铢/kWh）"><li><span class="v-lab">市场最低<small>Deye SE-F16</small></span><span class="v-trk"><span class="v-bar" style="--w:12.2%"></span></span><span class="v-val n"><span class="v-nw">4,356</span></span></li><li class="hl"><span class="v-lab">Growatt Hope 16.0LM-A1</span><span class="v-trk"><span class="v-bar" style="--w:13.3%"></span></span><span class="v-val n"><span class="v-nw">4,734</span></span></li><li><span class="v-lab">市场中位数<small>24 条可比样本中位数</small></span><span class="v-trk"><span class="v-bar" style="--w:19.7%"></span></span><span class="v-val n"><span class="v-nw">7,014</span></span></li><li class="hl"><span class="v-lab">Growatt ALP 5.0L（10年）</span><span class="v-trk"><span class="v-bar" style="--w:21.6%"></span></span><span class="v-val n"><span class="v-nw">7,700</span></span></li><li class="hl"><span class="v-lab">Growatt AXE 5.0L-C1</span><span class="v-trk"><span class="v-bar" style="--w:28.4%"></span></span><span class="v-val n"><span class="v-nw">10,119</span></span></li><li><span class="v-lab">市场最高<small>Huawei LUNA2000-5-S0</small></span><span class="v-trk"><span class="v-bar" style="--w:100.0%"></span></span><span class="v-val n"><span class="v-nw">35,600</span></span></li></ul><figcaption>单位：泰铢 / 可用 kWh · Growatt 以高亮色标注</figcaption></figure><ul class="v-facts"><li>低压储能电池（LV）<b>19</b> 条 · 高压储能电池（HV）<b>5</b> 条。</li><li>7 年质保样本 <b>3</b> 条已单独剔除不参与混比；已核实官方规格的 <b>3</b> 款型号详见“电池规格-已核实”标签页。</li></ul><div class="v-foot"><a class="v-sl" href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=1075178435" target="_blank" rel="noopener"><svg class="v-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="3" x2="21" y1="15" y2="15"/><line x1="9" x2="9" y1="9" y2="21"/><line x1="15" x2="15" y1="9" y2="21"/></svg><span>查看 Sheet 完整表格 <span class="v-tab">· 标签页：价格-储能电池</span></span><span class="v-sr">（在新标签页打开）</span></a><a class="v-sl" href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=118483278" target="_blank" rel="noopener"><svg class="v-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="3" x2="21" y1="15" y2="15"/><line x1="9" x2="9" y1="9" y2="21"/><line x1="15" x2="15" y1="9" y2="21"/></svg><span>查看已核实规格 <span class="v-tab">· 标签页：电池规格-已核实</span></span><span class="v-sr">（在新标签页打开）</span></a></div></article><article class="v-card" id="packages" aria-labelledby="packages-h"><header class="v-ch"><h3 id="packages-h">整套安装套餐：每 kWp 单价</h3><p class="v-count"><b class="n">35</b> 套方案</p></header><figure class="v-fig"><ul class="v-bars v-ranges" aria-label="不含储能电池的安装套餐价格区间（泰铢/kWp），按装机容量分组"><li><span class="v-lab"><span class="v-nw">3 kWp</span><small>2 套方案</small></span><span class="v-trk"><span class="v-bar v-rng" style="--l:90.9%;--w:9.1%"></span></span><span class="v-val n"><span class="v-nw">30,000–33,000</span></span></li><li><span class="v-lab"><span class="v-nw">5 kWp</span><small>7 套方案</small></span><span class="v-trk"><span class="v-bar v-rng" style="--l:72.7%;--w:11.5%"></span></span><span class="v-val n"><span class="v-nw">24,000–27,800</span></span></li><li><span class="v-lab"><span class="v-nw">10 kWp</span><small>4 套方案</small></span><span class="v-trk"><span class="v-bar v-rng" style="--l:63.6%;--w:7.6%"></span></span><span class="v-val n"><span class="v-nw">21,000–23,500</span></span></li><li><span class="v-lab"><span class="v-nw">20 kWp</span><small>4 套方案</small></span><span class="v-trk"><span class="v-bar v-rng" style="--l:53.6%;--w:14.5%"></span></span><span class="v-val n"><span class="v-nw">17,675–22,450</span></span></li><li><span class="v-lab"><span class="v-nw">50 kWp</span><small>2 套方案</small></span><span class="v-trk"><span class="v-bar v-rng" style="--l:53.3%;--w:1.3%"></span></span><span class="v-val n"><span class="v-nw">17,580–18,000</span></span></li><li><span class="v-lab"><span class="v-nw">100 kWp</span><small>2 套方案</small></span><span class="v-trk"><span class="v-bar v-rng" style="--l:48.5%;--w:1.5%"></span></span><span class="v-val n"><span class="v-nw">15,990–16,500</span></span></li></ul><figcaption>泰铢/kWp 最低–最高区间 · 仅统计门店实际在售的无电池套餐 · 其他容量（3.75 / 5.5 / 10.2 kWp）详见表格</figcaption></figure><ul class="v-facts"><li>门店实际报价 <b>30</b> 套 · 市场估算参考 <b>5</b> 条（非门店实价）。</li><li>光储一体套餐（含电池）<b>6</b> 套：5 kWp 为 39,000–43,000 · 6 kWp 为 38,167–39,167 · 10 kWp 为 32,500–34,500 泰铢/kWp。</li></ul><div class="v-foot"><a class="v-sl" href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=1152342656" target="_blank" rel="noopener"><svg class="v-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="3" x2="21" y1="15" y2="15"/><line x1="9" x2="9" y1="9" y2="21"/><line x1="15" x2="15" y1="9" y2="21"/></svg><span>查看 Sheet 完整表格 <span class="v-tab">· 标签页：价格-安装套餐</span></span><span class="v-sr">（在新标签页打开）</span></a></div></article><article class="v-card" id="panels" aria-labelledby="panels-h"><header class="v-ch"><h3 id="panels-h">光伏组件：每瓦单价</h3><p class="v-count"><b class="n">8</b> 条</p></header><figure class="v-fig"><ul class="v-bars " aria-label="光伏组件单价（泰铢/瓦）"><li><span class="v-lab">KUKU 560 W</span><span class="v-trk"><span class="v-bar" style="--w:100.0%"></span></span><span class="v-val n"><span class="v-nw">8.04</span></span></li><li><span class="v-lab">KUKU 530 W</span><span class="v-trk"><span class="v-bar" style="--w:98.5%"></span></span><span class="v-val n"><span class="v-nw">7.92</span></span></li><li><span class="v-lab">Longi 650 W</span><span class="v-trk"><span class="v-bar" style="--w:76.4%"></span></span><span class="v-val n"><span class="v-nw">6.14</span></span></li><li><span class="v-lab">Longi 650 W<small>已售罄</small></span><span class="v-trk"><span class="v-bar" style="--w:76.4%"></span></span><span class="v-val n"><span class="v-nw">6.14</span></span></li><li><span class="v-lab">Aiko 670 W</span><span class="v-trk"><span class="v-bar" style="--w:74.3%"></span></span><span class="v-val n"><span class="v-nw">5.97</span></span></li><li><span class="v-lab">JA Solar 715 W</span><span class="v-trk"><span class="v-bar" style="--w:67.8%"></span></span><span class="v-val n"><span class="v-nw">5.45</span></span></li><li><span class="v-lab">Luxen 580 W</span><span class="v-trk"><span class="v-bar" style="--w:64.2%"></span></span><span class="v-val n"><span class="v-nw">5.16</span></span></li><li><span class="v-lab">Luxen 700 W<small>促销价</small></span><span class="v-trk"><span class="v-bar" style="--w:53.1%"></span></span><span class="v-val n"><span class="v-nw">4.27</span></span></li></ul><figcaption>单位：泰铢 / 瓦</figcaption></figure><ul class="v-facts"><li>全部样本采自 HomePro 门店挂牌价 · 功率段 <b>530</b>–<b>715</b> W · 单价区间 <b>4.27</b>–<b>8.04</b> 泰铢/W。</li></ul><div class="v-foot"><a class="v-sl" href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=1640139506" target="_blank" rel="noopener"><svg class="v-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="3" x2="21" y1="15" y2="15"/><line x1="9" x2="9" y1="9" y2="21"/><line x1="15" x2="15" y1="9" y2="21"/></svg><span>查看 Sheet 完整表格 <span class="v-tab">· 标签页：价格-光伏组件</span></span><span class="v-sr">（在新标签页打开）</span></a></div></article></div></section><section class="v-band" id="channel-market" aria-labelledby="cm-h"><div class="sec-h"><h2 id="cm-h">渠道与市场规模</h2><p>产业链分销格局与市场容量</p></div><div class="v-grid two"><article class="v-card" id="channels" aria-labelledby="channels-h"><header class="v-ch"><h3 id="channels-h">销售渠道与毛利率</h3><p class="v-count"><b class="n">45</b> 条</p></header><p class="v-small v-cnote">Sheet 中共 48 条（含内部工作行）</p><div class="v-warnbox"><svg class="v-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><p><strong>注意：</strong>23.1% 与 14.7% 系 Growatt 工厂全球各销售渠道的毛利率，并非泰国本地门店或总代的实际渠道加价毛利。</p></div><figure class="v-fig"><ul class="v-bars " aria-label="Growatt 工厂全球毛利率，按渠道与年份分组"><li><span class="v-lab">直销安装商/EPC · 2023年</span><span class="v-trk"><span class="v-bar" style="--w:92.3%"></span></span><span class="v-val n">27.7%</span></li><li><span class="v-lab">直销安装商/EPC · 2024年</span><span class="v-trk"><span class="v-bar" style="--w:71.7%"></span></span><span class="v-val n">21.5%</span></li><li class="hl"><span class="v-lab">直销安装商/EPC · 2025年</span><span class="v-trk"><span class="v-bar" style="--w:77.0%"></span></span><span class="v-val n">23.1%</span></li><li><span class="v-lab">分销商（Distributor）· 2023年</span><span class="v-trk"><span class="v-bar" style="--w:36.7%"></span></span><span class="v-val n">11.0%</span></li><li><span class="v-lab">分销商（Distributor）· 2024年</span><span class="v-trk"><span class="v-bar" style="--w:19.3%"></span></span><span class="v-val n">5.8%</span></li><li class="hl"><span class="v-lab">分销商（Distributor）· 2025年</span><span class="v-trk"><span class="v-bar" style="--w:49.0%"></span></span><span class="v-val n">14.7%</span></li></ul><figcaption>Growatt 工厂全球分渠道毛利率（摘自港交所 HKEX 招股书） · 2025年以高亮色标注</figcaption></figure><ul class="v-facts"><li>2025年 Growatt 全球营收中，直销安装商/EPC 占比达 <b>90.7%</b>，通过分销商仅占 <b>7.5%</b>。</li><li>网传泰国渠道毛利 <b>8–15%</b>、加价率 <b>30–40%</b> 均无可靠出处，须通过实地访谈验证。</li><li>泰国“全民光伏计划”5 kW 套餐价格上限为 <b>140,000</b> 泰铢（含增值税 VAT）。</li></ul><div class="v-foot"><a class="v-sl" href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=1464059802" target="_blank" rel="noopener"><svg class="v-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="3" x2="21" y1="15" y2="15"/><line x1="9" x2="9" y1="9" y2="21"/><line x1="15" x2="15" y1="9" y2="21"/></svg><span>查看 Sheet 完整表格 <span class="v-tab">· 标签页：渠道与毛利率</span></span><span class="v-sr">（在新标签页打开）</span></a></div></article><article class="v-card" id="dealers" aria-labelledby="dealers-h"><header class="v-ch"><h3 id="dealers-h">经销商与分销商样本</h3><p class="v-count"><b class="n">16</b> 家</p></header><ul class="v-facts"><li>当前状态为<b>待访谈</b>：<b>16</b> / <b>16</b> 家。</li><li>已知经销 Growatt 产品的渠道共 <b>5</b> 组代表：Growatt Thailand（品牌原厂子公司） · Sunnergy Technology · Solaris Green Energy · Solar-Thailand · Triple E · Prime · Global House（大型建材零售商）。</li><li>Growatt Thailand 系品牌自有子公司；目前未查到 Growatt 在泰国官宣的独立总分销商（Independent Distributor）。</li></ul><div class="v-foot"><a class="v-sl" href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=448474723" target="_blank" rel="noopener"><svg class="v-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="3" x2="21" y1="15" y2="15"/><line x1="9" x2="9" y1="9" y2="21"/><line x1="15" x2="15" y1="9" y2="21"/></svg><span>查看 Sheet 完整表格 <span class="v-tab">· 标签页：经销商画像-分级</span></span><span class="v-sr">（在新标签页打开）</span></a></div></article><article class="v-card" id="market" aria-labelledby="market-h"><header class="v-ch"><h3 id="market-h">市场规模与政府扶持计划</h3><p class="v-count"><b class="n">15</b> 项议题</p></header><ul class="v-facts"><li>泰国屋顶光伏累计装机：<b>≈3.3 GW</b>（2024年底） → <b>≈3.6 GW</b>（2026年初）。</li><li>新一轮户用余电上网（Net Billing）：泰国地方电力局（PEA）与首都电力局（MEA）合计配额 ≤500 MW AC · 收购价 2.20 泰铢/度 · 购电协议 10 年期。</li><li>全民光伏计划：依据紧急法令筹措 50,000 百万泰铢（500 亿泰铢）专项资金 · 每户补贴 ฿50,000，最高覆盖 100 万户 · 截至 2026年11月2日，PEA 已受理报名 <b>42,666 户</b>。</li><li>泰国各光伏品牌市占率：<b>尚未查获中立第三方统计数据</b>。</li></ul><div class="v-foot"><a class="v-sl" href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=1412304489" target="_blank" rel="noopener"><svg class="v-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="3" x2="21" y1="15" y2="15"/><line x1="9" x2="9" y1="9" y2="21"/><line x1="15" x2="15" y1="9" y2="21"/></svg><span>查看 Sheet 完整表格 <span class="v-tab">· 标签页：市场规模</span></span><span class="v-sr">（在新标签页打开）</span></a></div></article><article class="v-card" id="interview" aria-labelledby="interview-h"><header class="v-ch"><h3 id="interview-h">经销商访谈问卷</h3><p class="v-count"><b class="n">32</b> 道题</p></header><figure class="v-fig"><ul class="v-bars " aria-label="访谈问卷各模块题目数量（A 至 E 模块）"><li><span class="v-lab">A 公司基本情况</span><span class="v-trk"><span class="v-bar" style="--w:75.0%"></span></span><span class="v-val n">6</span></li><li><span class="v-lab">B 价格体系</span><span class="v-trk"><span class="v-bar" style="--w:100.0%"></span></span><span class="v-val n">8</span></li><li><span class="v-lab">C 毛利结构</span><span class="v-trk"><span class="v-bar" style="--w:50.0%"></span></span><span class="v-val n">4</span></li><li><span class="v-lab">D 渠道角色定位</span><span class="v-trk"><span class="v-bar" style="--w:75.0%"></span></span><span class="v-val n">6</span></li><li><span class="v-lab">E 销量与动销</span><span class="v-trk"><span class="v-bar" style="--w:100.0%"></span></span><span class="v-val n">8</span></li></ul><figcaption>各模块题目数量，按访谈问卷实际顺序排列</figcaption></figure><ul class="v-facts"><li>全类别通用必答题 <b>28</b> 题 · 分类专属题（总代 / 零售门店 / 安装商）<b>4</b> 题。</li><li>其中 <b>6</b> 道题直接向“商业计划销量-BP”标签页输血数据；每家经销商独立填写 1 份问卷。</li></ul><div class="v-foot"><a class="v-sl" href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=104624306" target="_blank" rel="noopener"><svg class="v-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="3" x2="21" y1="15" y2="15"/><line x1="9" x2="9" y1="9" y2="21"/><line x1="15" x2="15" y1="9" y2="21"/></svg><span>查看 Sheet 完整表格 <span class="v-tab">· 标签页：经销商访谈问卷</span></span><span class="v-sr">（在新标签页打开）</span></a></div></article></div></section><section class="v-band" id="gaps" aria-labelledby="gaps-h"><div class="sec-h"><h2 id="gaps-h">信息缺口与数据核查</h2><p>尚待补齐的盲区，以及引用数据前须留意的前提风险</p></div><div class="v-grid"><article class="v-card" id="missing" aria-labelledby="missing-h"><header class="v-ch"><h3 id="missing-h">尚未查获的信息</h3><p class="v-count"><b class="n">62</b> 项</p></header><p class="v-small v-cnote">Sheet 中共 75 行（含内部工作行）</p><figure class="v-fig"><ul class="v-bars " aria-label="按来源文档统计的缺失项数量"><li><span class="v-lab">文档 A</span><span class="v-trk"><span class="v-bar" style="--w:100.0%"></span></span><span class="v-val n">23</span></li><li><span class="v-lab">文档 B</span><span class="v-trk"><span class="v-bar" style="--w:65.2%"></span></span><span class="v-val n">15</span></li><li><span class="v-lab">文档 C</span><span class="v-trk"><span class="v-bar" style="--w:43.5%"></span></span><span class="v-val n">10</span></li><li><span class="v-lab">文档 D</span><span class="v-trk"><span class="v-bar" style="--w:39.1%"></span></span><span class="v-val n">9</span></li><li><span class="v-lab">团队补充提问</span><span class="v-trk"><span class="v-bar" style="--w:21.7%"></span></span><span class="v-val n">5</span></li></ul><figcaption>按原始调研文档拆分的缺口条数</figcaption></figure><ul class="v-facts"><li>检索未果 <b>57</b> 项 · 须通过人工访谈核实的问题 <b>5</b> 项。</li><li>共有 <b>29</b> 项须在访谈阶段直接向经销商或原厂求证。</li></ul><div class="v-foot"><a class="v-sl" href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=1730680440" target="_blank" rel="noopener"><svg class="v-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="3" x2="21" y1="15" y2="15"/><line x1="9" x2="9" y1="9" y2="21"/><line x1="15" x2="15" y1="9" y2="21"/></svg><span>查看 Sheet 完整表格 <span class="v-tab">· 标签页：待查缺口</span></span><span class="v-sr">（在新标签页打开）</span></a></div></article><article class="v-card" id="issues" aria-labelledby="issues-h"><header class="v-ch"><h3 id="issues-h">引用数据前的核查要点</h3><p class="v-count"><b class="n">23</b> 项</p></header><p class="v-small v-cnote">含 1 项置顶警示 · Sheet 中共 26 行（含内部工作行）</p><div class="v-pin"><svg class="v-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><p><strong>置顶警示：</strong>14.7% / 23.1% 并非经销商毛利率 — 该组数据为 Growatt 工厂全球分渠道毛利率，并非泰国门店或总代的实际加价空间。</p></div><figure class="v-fig"><div class="v-stack" role="img" aria-label="按风险等级分布的核查要点：高 6 项、中 10 项、低 6 项"><span class="v-seg s3" style="--w:27.27%"></span><span class="v-seg s2" style="--w:45.45%"></span><span class="v-seg s4" style="--w:27.27%"></span></div><ul class="v-leg"><li><span class="v-sw s3"></span>高 <b class="n">6</b></li><li><span class="v-sw s2"></span>中 <b class="n">10</b></li><li><span class="v-sw s4"></span>低 <b class="n">6</b></li></ul><figcaption>按优先级拆分的核查条目（不含置顶警示）</figcaption></figure><p class="v-small">6 项高优先级核查要点</p><ol class="v-list"><li>5 年质保与 10 年/未标注质保严禁混同比较。</li><li><span class="v-nw">WIT 10K-HU</span>：已剔除 2 条无法核实真实性的报价，目前仅余 1 条有效基准样本。</li><li>R3 Solar Cell 报价可能为不含税价（尚未核实）。</li><li>Growatt Thailand 系原厂直属子公司。</li><li>政府补贴项目将户用装机基准锁定在 5 kW。</li><li>泰国工业标准 TISI 认证及地方电力局（PEA）并网准入名录。</li></ol><div class="v-foot"><a class="v-sl" href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=782817456" target="_blank" rel="noopener"><svg class="v-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="3" x2="21" y1="15" y2="15"/><line x1="9" x2="9" y1="9" y2="21"/><line x1="15" x2="15" y1="9" y2="21"/></svg><span>查看 Sheet 完整表格 <span class="v-tab">· 标签页：数据核查清单</span></span><span class="v-sr">（在新标签页打开）</span></a></div></article><article class="v-card" id="sources" aria-labelledby="sources-h"><header class="v-ch"><h3 id="sources-h">参考信源</h3><p class="v-count"><b class="n">188</b> 个信源</p></header><figure class="v-fig"><div class="v-stack" role="img" aria-label="按可信度分级的信源数量：一手信源 146、二手信源 29、无出处泛称 10、未分级 3"><span class="v-seg s1" style="--w:77.66%"></span><span class="v-seg s2" style="--w:15.43%"></span><span class="v-seg s3" style="--w:5.32%"></span><span class="v-seg s4" style="--w:1.60%"></span></div><ul class="v-leg"><li><span class="v-sw s1"></span>一手信源 <b class="n">146</b></li><li><span class="v-sw s2"></span>二手信源 <b class="n">29</b></li><li><span class="v-sw s3"></span>无出处泛称 <b class="n">10</b></li><li><span class="v-sw s4"></span>未分级 <b class="n">3</b></li></ul><figcaption>按可信度分级的信源数量 · 一手信源 = 门店实拍挂牌/官方原始文件</figcaption></figure><ul class="v-facts"><li>共 <b>10</b> 项属于无出处泛称，仅可作趋势参考，严禁作为单一决策依据。</li><li>全部信源已于 2026年12月3日完成逐一核查。</li></ul><div class="v-foot"><a class="v-sl" href="https://docs.google.com/spreadsheets/d/1AFdCeGYUZTVGbf5gAJxl4lHSAZ2rCnIA2L-f3onJujg/edit#gid=1443631950" target="_blank" rel="noopener"><svg class="v-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="3" x2="21" y1="15" y2="15"/><line x1="9" x2="9" y1="9" y2="21"/><line x1="15" x2="15" y1="9" y2="21"/></svg><span>查看 Sheet 完整表格 <span class="v-tab">· 标签页：参考信源</span></span><span class="v-sr">（在新标签页打开）</span></a></div></article></div></section><p class="v-foottxt">基于 <span class="v-nw">market-data.json</span> 版本 <span class="v-nw">v1.2</span>（2026年12月3日）生成 · 本页全部数值均由该数据集自动核算</p></main>
+<script src="../assets/lang-switch.js" defer></script>
+</body>
+</html>
