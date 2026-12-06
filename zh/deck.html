@@ -4,13 +4,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Solar Dealer Engine · 股东演示文稿</title><meta name="claude:viewport-fit-sides" content="cover">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family='Space Grotesk':wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap');
 /* Solar Dealer Deck · 与 solar-dealer-ai-shareholder 页面统一主题（solar-theme tokens）· 市场数据源自 solar-market-research.md（2026年11月30日） */
-:root{--bg:#F2F6FA;--surface:#FFFFFF;--soft:#E6EEF6;--line:#D3DFEB;--ink:#13233A;--muted:#42536A;--faint:#5A6A80;--sky:#1D5FA6;--sky-soft:#E2EDF8;--sky-ink:#164C86;--sun:#C97A06;--sun-soft:#FDF1D8;--sun-ink:#7A4800;--mint:#2B7A4E;--mint-soft:#E1F2E8;--mint-ink:#1D5A39;--coral:#B5452C;--coral-soft:#F9E5DF;--coral-ink:#87301D;--shadow:0 1px 2px rgba(19,35,58,.05),0 4px 14px rgba(19,35,58,.06);--panel-deep:#123E6E;--cellline:rgba(255,255,255,.10);--on-panel:#F4F8FD;--on-panel-muted:#C3D4E8;--sun-on-panel:#F2B540;--on-sun:#241600;--on-fill:#FFFFFF;--sunk:var(--soft);
+:root{--bg:#F2F6FA;--surface:#FFFFFF;--soft:#E6EEF6;--line:#D3DFEB;--ink:#13233A;--muted:#42536A;--faint:#5A6A80;--sky:#085620;--sky-soft:#E2EDF8;--sky-ink:#164C86;--sun:#C97A06;--sun-soft:#FDF1D8;--sun-ink:#7A4800;--mint:#2B7A4E;--mint-soft:#E1F2E8;--mint-ink:#1D5A39;--coral:#B5452C;--coral-soft:#F9E5DF;--coral-ink:#87301D;--shadow:0 1px 2px rgba(19,35,58,.05),0 4px 14px rgba(19,35,58,.06);--panel-deep:#123E6E;--cellline:rgba(255,255,255,.10);--on-panel:#F4F8FD;--on-panel-muted:#C3D4E8;--sun-on-panel:#0C742C;--on-sun:#241600;--on-fill:#FFFFFF;--sunk:var(--soft);
   --f-display:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --navh:56px;--padl:max(16px,env(safe-area-inset-left,0px));--padr:max(16px,env(safe-area-inset-right,0px));color-scheme:light}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0C1522;--surface:#132134;--soft:#1A2B42;--line:#2A3D57;--ink:#E6EDF6;--muted:#A7B5C8;--faint:#8E9DB2;--sky:#7EB2EC;--sky-soft:#1C3554;--sky-ink:#BFD9F6;--sun:#F2B540;--sun-soft:#3A2C12;--sun-ink:#F7D597;--mint:#78C79C;--mint-soft:#193A2A;--mint-ink:#BDE6CF;--coral:#EC9886;--coral-soft:#3D2520;--coral-ink:#F5C9BE;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);--panel-deep:#0A2440;--cellline:rgba(255,255,255,.07);--on-panel:#F4F8FD;--on-panel-muted:#C3D4E8;--sun-on-panel:#F2B540;--on-sun:#241600;--on-fill:#0C1522;--sunk:var(--soft);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0C1522;--surface:#132134;--soft:#1A2B42;--line:#2A3D57;--ink:#E6EDF6;--muted:#A7B5C8;--faint:#8E9DB2;--sky:#7EB2EC;--sky-soft:#1C3554;--sky-ink:#BFD9F6;--sun:#F2B540;--sun-soft:#3A2C12;--sun-ink:#F7D597;--mint:#78C79C;--mint-soft:#193A2A;--mint-ink:#BDE6CF;--coral:#EC9886;--coral-soft:#3D2520;--coral-ink:#F5C9BE;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);--panel-deep:#0A2440;--cellline:rgba(255,255,255,.07);--on-panel:#F4F8FD;--on-panel-muted:#C3D4E8;--sun-on-panel:#F2B540;--on-sun:#241600;--on-fill:#0C1522;--sunk:var(--soft);color-scheme:dark}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0C1522;--surface:#132134;--soft:#1A2B42;--line:#2A3D57;--ink:#E6EDF6;--muted:#A7B5C8;--faint:#8E9DB2;--sky:#7EB2EC;--sky-soft:#1C3554;--sky-ink:#BFD9F6;--sun:#0C742C;--sun-soft:#3A2C12;--sun-ink:#F7D597;--mint:#78C79C;--mint-soft:#193A2A;--mint-ink:#BDE6CF;--coral:#EC9886;--coral-soft:#3D2520;--coral-ink:#F5C9BE;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);--panel-deep:#0A2440;--cellline:rgba(255,255,255,.07);--on-panel:#F4F8FD;--on-panel-muted:#C3D4E8;--sun-on-panel:#0C742C;--on-sun:#241600;--on-fill:#0C1522;--sunk:var(--soft);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1522;--surface:#132134;--soft:#1A2B42;--line:#2A3D57;--ink:#E6EDF6;--muted:#A7B5C8;--faint:#8E9DB2;--sky:#7EB2EC;--sky-soft:#1C3554;--sky-ink:#BFD9F6;--sun:#0C742C;--sun-soft:#3A2C12;--sun-ink:#F7D597;--mint:#78C79C;--mint-soft:#193A2A;--mint-ink:#BDE6CF;--coral:#EC9886;--coral-soft:#3D2520;--coral-ink:#F5C9BE;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);--panel-deep:#0A2440;--cellline:rgba(255,255,255,.07);--on-panel:#F4F8FD;--on-panel-muted:#C3D4E8;--sun-on-panel:#0C742C;--on-sun:#241600;--on-fill:#0C1522;--sunk:var(--soft);color-scheme:dark}
 
 *{box-sizing:border-box}
 html{overflow-x:clip}
@@ -213,14 +213,14 @@ h3{font-size:1rem}
 .cover .inner{position:relative;z-index:1;padding:clamp(20px,5vh,48px) var(--padr) 22px var(--padl)}
 .cover-in > *{max-width:640px}
 .cover .kick{color:#C3D4E8}
-.cover .kick::before{background:#F2B540}
+.cover .kick::before{background:#0C742C}
 .cover h1{font-size:clamp(1.75rem,4.1vw,3.1rem);line-height:1.22;color:#F4F8FD}
-.cover h1 .tag-line{display:block;color:#F2B540}
+.cover h1 .tag-line{display:block;color:#0C742C}
 .nw{white-space:nowrap}
 .cover .lead{margin-top:14px;font-size:clamp(.95rem,1.4vw,1.06rem);line-height:1.65;color:#DCE7F4}
 .cstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
 .cstats div{border-top:2px solid rgba(242,181,64,.75);padding-top:8px;min-width:0}
-.cstats b{display:block;font-family:var(--f-display);font-size:1.45rem;font-weight:700;color:#F2B540;line-height:1.15}
+.cstats b{display:block;font-family:var(--f-display);font-size:1.45rem;font-weight:700;color:#0C742C;line-height:1.15}
 .cstats span{display:block;font-size:.78rem;line-height:1.45;color:#C3D4E8}
 .legend{margin-top:18px;font-size:.76rem;line-height:1.6;color:#C3D4E8}
 .hint{margin-top:6px;font-family:var(--f-mono);font-size:.72rem;color:#9FB3CC}
@@ -283,43 +283,43 @@ h3{font-size:1rem}
 }
 </style>
 <style id="ev-deck">/* ev-deck-skin — 与 AI Dealer Engine 统一的视觉皮肤 */
-:root{--bg:#F6F2EC;--surface:#FFFFFF;--soft:#EEE7DD;--line:#E0D6C8;--ink:#1A1612;--muted:#5E5348;--faint:#6B5F52;--sky:#0F766E;--sky-soft:#DDF3EF;--sky-ink:#115E59;--sun:#FFB547;--on-sun:#1A1612;--sun-ink:#8F4500;--sun-soft:#FFEFD6;--panel-deep:#1E1914;--sun-on-panel:#FFB547;--on-panel-muted:#E8DFD2;--shadow:none;--f-display:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--evh:52px}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1A1612;--surface:#1E1A15;--soft:#28221B;--line:#3A3128;--ink:#F3EDE4;--muted:#BDB0A0;--faint:#A89A89;--sky:#2DD4BF;--sky-soft:#0F2A27;--sky-ink:#99F0E0;--sun-ink:#FFB547;--sun-soft:#33230F;--panel-deep:#0E0B08;--sun:#FFB547;--on-sun:#1A1612;--sun-on-panel:#FFB547;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1A1612;--surface:#1E1A15;--soft:#28221B;--line:#3A3128;--ink:#F3EDE4;--muted:#BDB0A0;--faint:#A89A89;--sky:#2DD4BF;--sky-soft:#0F2A27;--sky-ink:#99F0E0;--sun-ink:#FFB547;--sun-soft:#33230F;--panel-deep:#0E0B08;--sun:#FFB547;--on-sun:#1A1612;--sun-on-panel:#FFB547;color-scheme:dark}
+:root{--bg:#F6F2EC;--surface:#FFFFFF;--soft:#EEE7DD;--line:#E0D6C8;--ink:#0E1210;--muted:#5E5348;--faint:#6B5F52;--sky:#0F766E;--sky-soft:#DDF3EF;--sky-ink:#115E59;--sun:#9EF01A;--on-sun:#0E1210;--sun-ink:#8F4500;--sun-soft:#FFEFD6;--panel-deep:#151B18;--sun-on-panel:#9EF01A;--on-panel-muted:#E8DFD2;--shadow:none;--f-display:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--f-body:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--evh:52px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0E1210;--surface:#151B18;--soft:#28221B;--line:#3A3128;--ink:#F3EDE4;--muted:#BDB0A0;--faint:#A89A89;--sky:#2DD4BF;--sky-soft:#0F2A27;--sky-ink:#99F0E0;--sun-ink:#9EF01A;--sun-soft:#33230F;--panel-deep:#0E1210;--sun:#9EF01A;--on-sun:#0E1210;--sun-on-panel:#9EF01A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1210;--surface:#151B18;--soft:#28221B;--line:#3A3128;--ink:#F3EDE4;--muted:#BDB0A0;--faint:#A89A89;--sky:#2DD4BF;--sky-soft:#0F2A27;--sky-ink:#99F0E0;--sun-ink:#9EF01A;--sun-soft:#33230F;--panel-deep:#0E1210;--sun:#9EF01A;--on-sun:#0E1210;--sun-on-panel:#9EF01A;color-scheme:dark}
 h1,h2,h3{font-weight:500}
 #evnav{position:fixed!important;top:env(safe-area-inset-top,0px);left:0;right:0}
 .deck{top:calc(var(--evh) + env(safe-area-inset-top,0px))!important}
-.cover{background:#1E1914!important}
-.cover .kick::before{background:#FFB547!important}
-.cover h1 .tag-line,.cstats b{color:#FFB547!important}
-.cover::before{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#FFB547 0 48px,transparent 48px 84px);opacity:.9;z-index:3;pointer-events:none}
+.cover{background:#151B18!important}
+.cover .kick::before{background:#9EF01A!important}
+.cover h1 .tag-line,.cstats b{color:#9EF01A!important}
+.cover::before{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#9EF01A 0 48px,transparent 48px 84px);opacity:.9;z-index:3;pointer-events:none}
 .cover::after{background:linear-gradient(90deg,rgba(14,11,8,.95) 0%,rgba(14,11,8,.86) 36%,rgba(14,11,8,.45) 66%,rgba(14,11,8,.1) 100%)!important}
 @media (max-width:700px){.cover::after{background:linear-gradient(180deg,rgba(14,11,8,.25) 0%,rgba(14,11,8,.78) 34%,rgba(14,11,8,.95) 60%,rgba(14,11,8,.97) 100%)!important}}
 </style>
 <!--NAV--><!--evnav--><style id="ev-nav">/* ev-nav.css — 集团统一分组导航栏 · 适用于全部页面 */
-#evnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:1000;background:#1A1612;border-bottom:2px solid #FFB547;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;max-width:100%}
+#evnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:1000;background:#0E1210;border-bottom:2px solid #9EF01A;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;max-width:100%}
 #evnav .ev-in{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;max-width:1180px;margin:0 auto;padding:6px max(16px, env(safe-area-inset-right,0px)) 6px max(16px, env(safe-area-inset-left,0px))}
 #evnav a{flex:none;display:flex;align-items:center;min-height:40px;color:#D8CDBE;text-decoration:none;font-size:14px;line-height:1.25;padding:8px 12px;border-radius:10px;white-space:nowrap;border:1px solid transparent;background:none}
-#evnav a.evb{font-family:"Noto Sans SC",Mitr,sans-serif;font-weight:500;color:#fff;padding-left:0;font-size:15px;gap:6px}
-#evnav a.evb b{color:#FFB547}
+#evnav a.evb{font-family:"Noto Sans SC",'Space Grotesk',sans-serif;font-weight:500;color:#fff;padding-left:0;font-size:15px;gap:6px}
+#evnav a.evb b{color:#9EF01A}
 #evnav .ev-gs{display:flex;flex-wrap:wrap;gap:6px}
 #evnav details{position:relative}
 #evnav summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #3A3128;color:#D8CDBE;font-size:14px;line-height:1.25;white-space:nowrap;user-select:none}
 #evnav summary::-webkit-details-marker{display:none}
 #evnav summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
 #evnav details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
-#evnav summary:hover,#evnav details[open]>summary{color:#fff;border-color:#FFB547}
-#evnav .cur>summary{background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600}
-#evnav a:focus-visible,#evnav summary:focus-visible{outline:3px solid #FFB547;outline-offset:2px}
-#evnav .ev-p{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;display:grid;gap:2px;padding:6px;background:#1E1A15;border:1px solid #FFB547;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.38);z-index:1001}
+#evnav summary:hover,#evnav details[open]>summary{color:#fff;border-color:#9EF01A}
+#evnav .cur>summary{background:#9EF01A;border-color:#9EF01A;color:#0E1210;font-weight:600}
+#evnav a:focus-visible,#evnav summary:focus-visible{outline:3px solid #9EF01A;outline-offset:2px}
+#evnav .ev-p{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;display:grid;gap:2px;padding:6px;background:#151B18;border:1px solid #9EF01A;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.38);z-index:1001}
 #evnav .ev-g:last-child .ev-p{left:auto;right:0}
 #evnav .ev-p a{border-radius:8px;padding:10px 12px}
 #evnav .ev-p a:hover{background:#2E271F;color:#fff}
-#evnav .ev-p a[aria-current=page]{background:#FFB547;color:#1A1612;font-weight:600}
+#evnav .ev-p a[aria-current=page]{background:#9EF01A;color:#0E1210;font-weight:600}
 #evnav .ev-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-#evnav a.ev-tab{margin-left:auto;background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600;border-radius:999px;padding:8px 16px}
-#evnav a.ev-tab:hover{background:#FFC873;color:#1A1612}
-#evnav a.ev-tab[aria-current=page]{box-shadow:0 0 0 2px #1A1612,0 0 0 4px #FFB547}
+#evnav a.ev-tab{margin-left:auto;background:#9EF01A;border-color:#9EF01A;color:#0E1210;font-weight:600;border-radius:999px;padding:8px 16px}
+#evnav a.ev-tab:hover{background:#FFC873;color:#0E1210}
+#evnav a.ev-tab[aria-current=page]{box-shadow:0 0 0 2px #0E1210,0 0 0 4px #9EF01A}
 @media (max-width:640px){
 #evnav .ev-in{padding:6px 12px;gap:4px}
 #evnav .ev-gs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:4px;padding-bottom:4px}
@@ -329,10 +329,13 @@ h1,h2,h3{font-weight:500}
 #evnav .ev-p,#evnav .ev-g:last-child .ev-p{top:auto;left:12px;right:12px;min-width:0;margin-top:6px}
 #evnav a.ev-tab{order:1;font-size:13px;min-height:40px;padding:6px 12px}
 #evnav .ev-gs{order:2}}
-body::before{background:#1A1612!important}
+body::before{background:#0E1210!important}
 </style>
 <style id="fg-logo">#evnav a.evb{gap:8px}#evnav a.evb img{display:block;height:auto;max-width:none}#evnav .evb-mk{width:24px}#evnav .evb-wm{width:96px}#evnav .evb-sub{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:12px;font-weight:400;color:#9E9384;border-left:1px solid #3A322A;padding-left:8px}@media(max-width:520px){#evnav .evb-sub{display:none}}</style>
-<link rel="stylesheet" href="../assets/fg-brand.css">
+
+  
+  
+  <link rel="stylesheet" href="../assets/fg-brand.css?v=3">
 </head>
 <body>
 <nav id="evnav" aria-label="主导航"><div class="ev-in"><a class="evb" href="index.html#overview" aria-label="Flash Green · 光伏经销商增长引擎"><img class="evb-mk" src="../brand/flashgreen-mark-transparent.png" alt="" width="24" height="28"><img class="evb-wm" src="../brand/flashgreen-wordmark-light.png" alt="FLASH GREEN" width="96" height="20"><span class="evb-sub">光伏经销商引擎</span></a><div class="ev-gs">
@@ -387,7 +390,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
       <div><b>13个月</b><span>2026年12月 – 2027年12月执行日历</span></div>
       <div><b>4</b><span>今日提请股东审批事项</span></div>
     </div>
-    <p class="legend">数据可信度标识：✅ 经 ≥2 个独立信源交叉核实 · ☑️ 单一官方信源 · ⚠️ 非官方信源或估算值 · ⛔ 暂无公开数据</p>
+    <p class="legend">数据可信度标识：<span class="fg-dot fg-dot--ok" aria-hidden="true"></span> 经 ≥2 个独立信源交叉核实 ·  单一官方信源 · <span class="fg-dot fg-dot--warn" aria-hidden="true"></span> 非官方信源或估算值 · <span class="fg-dot fg-dot--err" aria-hidden="true"></span> 暂无公开数据</p>
     <p class="hint">按 → 键或点击屏幕右半区翻页 · 移动端支持左右滑动</p>
   </div>
 </section>
@@ -409,10 +412,10 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
       <div class="card">
         <h3>数据揭示的市场机遇</h3>
         <ul class="facts">
-          <li><b>10 GW</b>2026年版电力发展规划（PDP 2026）草案屋顶光伏目标 · 户用净计费（Net Billing）500 MW · 首期覆盖 500,000 户家庭<span class="cf">✅ pv-magazine · 2026年8–9月</span></li>
-          <li><b>7.6%</b>100万个 50,000 泰铢政府补贴名额中已完成注册的比例（76,244 户），尚有海量潜在家庭市场<span class="cf">⚠️ headtopics 引述 MGR 新闻 · 2026年11月25日</span></li>
-          <li><b>PEA + MEA</b>泰国地方电力局与大都会电力局不自行施工，全部外包给承建商，订单将直接流向合格安装商<span class="cf">⚠️ headtopics 引述 MGR 新闻 · 2026年11月25日</span></li>
-          <li><b>156 起</b>泰国消保委（OCPB）受理的光伏投诉案件，终端客户高度重视安装商的可靠性<span class="cf">☑️ 《每日新闻》引述 OCPB · 2026年5月20日</span></li>
+          <li><b>10 GW</b>2026年版电力发展规划（PDP 2026）草案屋顶光伏目标 · 户用净计费（Net Billing）500 MW · 首期覆盖 500,000 户家庭<span class="cf"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> pv-magazine · 2026年8–9月</span></li>
+          <li><b>7.6%</b>100万个 50,000 泰铢政府补贴名额中已完成注册的比例（76,244 户），尚有海量潜在家庭市场<span class="cf"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> headtopics 引述 MGR 新闻 · 2026年11月25日</span></li>
+          <li><b>PEA + MEA</b>泰国地方电力局与大都会电力局不自行施工，全部外包给承建商，订单将直接流向合格安装商<span class="cf"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> headtopics 引述 MGR 新闻 · 2026年11月25日</span></li>
+          <li><b>156 起</b>泰国消保委（OCPB）受理的光伏投诉案件，终端客户高度重视安装商的可靠性<span class="cf"> 《每日新闻》引述 OCPB · 2026年5月20日</span></li>
         </ul>
       </div>
     </div>
@@ -431,29 +434,29 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
             <div class="hb-l">户用屋顶光伏<small>2025年 · 卫星遥感测算</small></div>
             <div class="hb-t"><div class="hb-f" style="--v:13.8%;--c:var(--sun)"></div></div>
             <div class="hb-v">1.38 GW</div>
-            <span class="cf">⚠️ TransitionZero（经 now.solar 引述）· 属估算值，非官方统计</span>
+            <span class="cf"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> TransitionZero（经 now.solar 引述）· 属估算值，非官方统计</span>
           </div>
           <div class="hb">
             <div class="hb-l">全国屋顶光伏总计<small>户用 + 工商业 · 2024年底</small></div>
             <div class="hb-t"><div class="hb-f" style="--v:33%;--c:var(--sky)"></div></div>
             <div class="hb-v">~3.3 GW</div>
-            <span class="cf">✅ 泰国替代能源发展与效率局（DEDE）数据，经 pv-magazine 与 now.solar 共同引述</span>
+            <span class="cf"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> 泰国替代能源发展与效率局（DEDE）数据，经 pv-magazine 与 now.solar 共同引述</span>
           </div>
           <div class="hb">
             <div class="hb-l">PDP 2026 草案目标<small>全部屋顶光伏 · 仍处草案阶段</small></div>
             <div class="hb-t"><div class="hb-f tgt" style="--v:100%"></div></div>
             <div class="hb-v">10 GW</div>
-            <span class="cf">✅ pv-magazine · 2026年8–9月</span>
+            <span class="cf"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> pv-magazine · 2026年8–9月</span>
           </div>
         </div>
         <div class="axis" aria-hidden="true"><span></span><div><span>0</span><span>2.5</span><span>5</span><span>7.5</span><span>10</span></div><span></span></div>
         <div class="conflict mt"><b>统计口径差异</b> IRENA 统计 2024 年底泰国全部光伏装机为 3,388 MW，而 Zero Carbon 统计为 9.9 GW，故不采用该组数据与屋顶光伏直接对比。</div>
       </div>
       <div class="stack">
-        <div class="card stat"><b>15.2% → 17.4%</b><span>户用光伏在总光伏装机中的占比（当前 vs 2030年预测；集中式电站占 61.1%，工商业占 23.7%）</span><span class="cf">☑️ Krungsri Research · 2025年1月27日</span></div>
-        <div class="card stat"><b>5,609 套系统</b><span>2019–2022年居民售电计划并网户数，总装机 30,845 kWp，户均约 5.5 kWp</span><span class="cf">☑️ Krungsri Research · 2025年1月27日</span></div>
-        <div class="card stat"><b>90 MW/年</b><span>原有户用余电上网年度配额，已于 2024 年满额</span><span class="cf">⚠️ now.solar</span></div>
-        <div class="na"><b>⛔ 暂无公开数据</b>2025–2026年户用光伏年度新增装机容量（MW）尚无官方统计。</div>
+        <div class="card stat"><b>15.2% → 17.4%</b><span>户用光伏在总光伏装机中的占比（当前 vs 2030年预测；集中式电站占 61.1%，工商业占 23.7%）</span><span class="cf"> Krungsri Research · 2025年1月27日</span></div>
+        <div class="card stat"><b>5,609 套系统</b><span>2019–2022年居民售电计划并网户数，总装机 30,845 kWp，户均约 5.5 kWp</span><span class="cf"> Krungsri Research · 2025年1月27日</span></div>
+        <div class="card stat"><b>90 MW/年</b><span>原有户用余电上网年度配额，已于 2024 年满额</span><span class="cf"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> now.solar</span></div>
+        <div class="na"><b><span class="fg-dot fg-dot--err" aria-hidden="true"></span> 暂无公开数据</b>2025–2026年户用光伏年度新增装机容量（MW）尚无官方统计。</div>
       </div>
     </div>
   </div>
@@ -462,31 +465,31 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <!-- 4 · 政府补贴与注册进展 -->
 <section class="slide" id="s4" data-title="补贴与注册进展" role="group" aria-roledescription="幻灯片" aria-label="第4页，共15页：补贴与注册进展">
   <div class="inner">
-    <header class="sh"><p class="kick">04 · 政府补贴与注册进展</p><h2>50,000 泰铢补贴名额仅使用 7.6%，且四分之三注册用户位于外府</h2><p class="sub">全民光伏补贴计划 · 1,000,000 个名额 · 5–10 kWp 系统 · 注册期 2026年10月27日 – 2027年1月31日 <span class="cf" style="display:inline">✅ PEA · Sanook</span></p></header>
+    <header class="sh"><p class="kick">04 · 政府补贴与注册进展</p><h2>50,000 泰铢补贴名额仅使用 7.6%，且四分之三注册用户位于外府</h2><p class="sub">全民光伏补贴计划 · 1,000,000 个名额 · 5–10 kWp 系统 · 注册期 2026年10月27日 – 2027年1月31日 <span class="cf" style="display:inline"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> PEA · Sanook</span></p></header>
     <div class="g2">
       <div class="card">
         <h3>已完成注册数量</h3>
         <p class="big">76,244 <small>/ 1,000,000 个名额</small></p>
         <div class="prog" role="img" aria-label="已注册占比为总名额的 7.6%"><i style="--v:7.6%"></i></div>
-        <span class="cf">⚠️ 7.6% · 2026年11月25日 · 泰国内政部副部长向能源委员会通报（headtopics 引述 MGR，暂未检索到 MGR 原文）· 此前 11月2日仅 PEA 辖区已达 42,666 户 ☑️ MGR</span>
+        <span class="cf"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> 7.6% · 2026年11月25日 · 泰国内政部副部长向能源委员会通报（headtopics 引述 MGR，暂未检索到 MGR 原文）· 此前 11月2日仅 PEA 辖区已达 42,666 户  MGR</span>
         <h3 class="mt">按供电辖区分布</h3>
         <div class="split" role="img" aria-label="外府 PEA 占比 72.8%，曼谷及周边 MEA 占比 27.2%">
           <div class="gA" style="flex:72.8">外府（PEA）55,513 · 72.8%</div>
           <div class="gB" style="flex:27.2">MEA 27.2%</div>
         </div>
-        <span class="cf">⚠️ headtopics 引述 MGR · MEA（曼谷、暖武里、北榄府）共 20,731 户</span>
-        <p class="note">PEA 辖区意向申请共 80,361 户，其中 <b>26,509 户未通过资格审核（约占三分之一）</b><span class="cf">⚠️ headtopics 引述 MGR · 2026年11月25日</span></p>
+        <span class="cf"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> headtopics 引述 MGR · MEA（曼谷、暖武里、北榄府）共 20,731 户</span>
+        <p class="note">PEA 辖区意向申请共 80,361 户，其中 <b>26,509 户未通过资格审核（约占三分之一）</b><span class="cf"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> headtopics 引述 MGR · 2026年11月25日</span></p>
       </div>
       <div class="card">
         <h3>终端客户实付成本与政策红利</h3>
         <ul class="facts">
-          <li><b>90,000 泰铢</b>5 kW 系统客户实际支付价（指导上限 140,000 泰铢 减去 50,000 泰铢 政府补贴）<span class="cf">✅ Thai PBS Policy Watch · PPTV（BAAC）· 2026年10月28日</span></li>
-          <li><b>2.5% · 7年</b>三大国有银行专项贷款，总额度 75,000 百万泰铢，月供约 1,169 泰铢（按 90,000 泰铢 本金测算）<span class="cf">☑️ Nation Thailand · 2026年10月2日 · 月供为自行测算</span></li>
-          <li><b>≤200,000 泰铢</b>光伏安装个人所得税抵扣额度（不可与 50,000 泰铢 现金补贴叠加使用）<span class="cf">✅ Thairath · Sanook · PEA</span></li>
-          <li><b>2.20 泰铢/度</b>余电上网收购电价（Net Billing）<span class="cf">✅ funnel-calendar-research</span></li>
+          <li><b>90,000 泰铢</b>5 kW 系统客户实际支付价（指导上限 140,000 泰铢 减去 50,000 泰铢 政府补贴）<span class="cf"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> Thai PBS Policy Watch · PPTV（BAAC）· 2026年10月28日</span></li>
+          <li><b>2.5% · 7年</b>三大国有银行专项贷款，总额度 75,000 百万泰铢，月供约 1,169 泰铢（按 90,000 泰铢 本金测算）<span class="cf"> Nation Thailand · 2026年10月2日 · 月供为自行测算</span></li>
+          <li><b>≤200,000 泰铢</b>光伏安装个人所得税抵扣额度（不可与 50,000 泰铢 现金补贴叠加使用）<span class="cf"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> Thairath · Sanook · PEA</span></li>
+          <li><b>2.20 泰铢/度</b>余电上网收购电价（Net Billing）<span class="cf"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> funnel-calendar-research</span></li>
         </ul>
         <div class="conflict mt"><b>信源冲突 · 购电合同期限</b><br>Thai PBS Policy Watch（2026年10月28日）称 20 年 · pv-magazine（2026年9月10日）称 10 年<br><b>须查阅能源监管委员会（ERC）正式公告核实</b>，方可用于对外销售宣传。</div>
-        <div class="na mt"><b>⛔ 暂无公开数据</b>关于“超 7 万名参与户尚未收到补贴款”的传闻无法核实（原报道页面无法访问）。</div>
+        <div class="na mt"><b><span class="fg-dot fg-dot--err" aria-hidden="true"></span> 暂无公开数据</b>关于“超 7 万名参与户尚未收到补贴款”的传闻无法核实（原报道页面无法访问）。</div>
       </div>
     </div>
   </div>
@@ -495,7 +498,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <!-- 5 · 客户投资回报期 -->
 <section class="slide" id="s5" data-title="客户 5 kWp 回报期" role="group" aria-roledescription="幻灯片" aria-label="第5页，共15页：客户 5 kWp 投资回报期">
   <div class="inner">
-    <header class="sh"><p class="kick">05 · 终端客户投资回报期（5 kWp 系统）</p><h2>享受补贴回本周期 <span class="nw">3.3–5.0 年</span>，无补贴为 <span class="nw">5.1–7.8 年</span></h2><p class="sub">基于调研页面参数自行测算 · <span class="cf" style="display:inline">⚠️ 仅作规划参考，正式报价前须实地勘测屋顶条件</span></p></header>
+    <header class="sh"><p class="kick">05 · 终端客户投资回报期（5 kWp 系统）</p><h2>享受补贴回本周期 <span class="nw">3.3–5.0 年</span>，无补贴为 <span class="nw">5.1–7.8 年</span></h2><p class="sub">基于调研页面参数自行测算 · <span class="cf" style="display:inline"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> 仅作规划参考，正式报价前须实地勘测屋顶条件</span></p></header>
     <div class="g32">
       <div class="card">
         <div class="lg"><span><i style="--c:var(--sun)"></i>含政府补贴（实投 90,000 泰铢）</span><span><i style="--c:var(--sky-soft);box-shadow:inset 0 0 0 2px var(--sky)"></i>无补贴（实投 140,000 泰铢）</span></div>
@@ -513,16 +516,16 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
           <div><b>22,505 泰铢</b>每年 · 情景 B</div>
           <div><b>17,898 泰铢</b>每年 · 情景 C</div>
         </div>
-        <span class="cf">⚠️ 自行测算 · 月均节省电费约 1,500–2,300 泰铢</span>
+        <span class="cf"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> 自行测算 · 月均节省电费约 1,500–2,300 泰铢</span>
       </div>
       <div class="stack">
-        <div class="card stat"><b>月供 1,169 泰铢 &lt; 省电 1,875 泰铢</b><span>若按 2.5% 年利率分 7 年贷款 90,000 泰铢，月供显著低于情景 B 的月均电费节省额，业主首月即可实现正向现金流。</span><span class="cf">⚠️ 自行测算 · 政府住房银行（GHB）披露月供约 1,200 泰铢 ✅ PPTV</span></div>
+        <div class="card stat"><b>月供 1,169 泰铢 &lt; 省电 1,875 泰铢</b><span>若按 2.5% 年利率分 7 年贷款 90,000 泰铢，月供显著低于情景 B 的月均电费节省额，业主首月即可实现正向现金流。</span><span class="cf"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> 自行测算 · 政府住房银行（GHB）披露月供约 1,200 泰铢 <span class="fg-dot fg-dot--ok" aria-hidden="true"></span> PPTV</span></div>
         <div class="card">
           <h3>核心测算参数</h3>
           <ul class="facts">
-            <li>年发电量 1,400 kWh/kWp/年<span class="cf">⚠️ 规划参考值（尚未调阅原始文献）</span></li>
-            <li>无储能户用自用率 84%<span class="cf">⚠️ Chaianong et al. 2020（经 now.solar 引述）</span></li>
-            <li>终端电价 4.23 泰铢/度（含 VAT）· 余电上网 2.20 泰铢/度<span class="cf">✅ funnel-calendar-research</span></li>
+            <li>年发电量 1,400 kWh/kWp/年<span class="cf"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> 规划参考值（尚未调阅原始文献）</span></li>
+            <li>无储能户用自用率 84%<span class="cf"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> Chaianong et al. 2020（经 now.solar 引述）</span></li>
+            <li>终端电价 4.23 泰铢/度（含 VAT）· 余电上网 2.20 泰铢/度<span class="cf"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> funnel-calendar-research</span></li>
           </ul>
         </div>
         <div class="na"><b>尚未计入因素</b>组件年衰减约 0.5% · 第 10–12 年逆变器更换成本 · 燃料调整费（Ft）波动 · 外部基准参考：Krungsri 测算 6.1 年（FiT 模式）· KResearch 测算 2–6 年</div>
@@ -540,22 +543,22 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
         <div class="card">
           <p class="big">156 <small>起光伏投诉（2024年起累计）</small></p>
           <p class="note" style="margin-top:6px">已结案 84 起 · 累计索赔金额 <b>超 4,000 万泰铢</b><br>第 1 位：设备不符合标准 · 第 2 位：服务不公与违约纠纷</p>
-          <span class="cf">☑️ 《每日新闻》引述 OCPB · 2026年5月20日</span>
+          <span class="cf"> 《每日新闻》引述 OCPB · 2026年5月20日</span>
         </div>
         <div class="card">
           <ul class="facts">
-            <li>OCPB 调查多起劣质施工事件，出现设备熔毁、散发焦糊味等安全隐患（2026年5月）<span class="cf">✅ pv-magazine · 《每日新闻》</span></li>
-            <li>Sigenergy 某型号逆变器发起召回，泰国市场涉及 48 台，暂未报告事故<span class="cf">⚠️ posttoday（公关稿）· 2026年11月5日</span></li>
+            <li>OCPB 调查多起劣质施工事件，出现设备熔毁、散发焦糊味等安全隐患（2026年5月）<span class="cf"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> pv-magazine · 《每日新闻》</span></li>
+            <li>Sigenergy 某型号逆变器发起召回，泰国市场涉及 48 台，暂未报告事故<span class="cf"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> posttoday（公关稿）· 2026年11月5日</span></li>
           </ul>
-          <div class="na mt"><b>⛔ 暂无公开数据</b>2025–2026年尚无可核实的安装商倒闭或跑路统计数据。</div>
+          <div class="na mt"><b><span class="fg-dot fg-dot--err" aria-hidden="true"></span> 暂无公开数据</b>2025–2026年尚无可核实的安装商倒闭或跑路统计数据。</div>
         </div>
       </div>
       <div class="card">
         <h3>让不合规经销商直接受损的政策红线</h3>
         <ul class="facts">
-          <li><b>补贴追回机制</b>若申报材料造假或由未注册安装商施工，政府有权拒绝、暂停或追回补贴款<span class="cf">☑️ Thai PBS Policy Watch · 2026年10月28日</span></li>
-          <li><b>PEA/MEA 白名单</b>安装商与设备均须通过 IEC + TIS 认证并证明系统寿命 ≥20 年，名录自 2026年10月15日起公示<span class="cf">✅ pv-magazine · Thairath</span></li>
-          <li><b>TIS 61730 强制标准</b>自 2026年10月30日起强制执行，目前已颁发 259 张许可证（按证计件，非工厂或型号总数）<span class="cf">✅ Thai PBS Policy Watch · Thairath</span></li>
+          <li><b>补贴追回机制</b>若申报材料造假或由未注册安装商施工，政府有权拒绝、暂停或追回补贴款<span class="cf"> Thai PBS Policy Watch · 2026年10月28日</span></li>
+          <li><b>PEA/MEA 白名单</b>安装商与设备均须通过 IEC + TIS 认证并证明系统寿命 ≥20 年，名录自 2026年10月15日起公示<span class="cf"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> pv-magazine · Thairath</span></li>
+          <li><b>TIS 61730 强制标准</b>自 2026年10月30日起强制执行，目前已颁发 259 张许可证（按证计件，非工厂或型号总数）<span class="cf"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> Thai PBS Policy Watch · Thairath</span></li>
         </ul>
         <h3 class="mt">我方对合作经销商的准入标准</h3>
         <ul class="ticks ok">
@@ -598,7 +601,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
           <div class="rb"><span>合艾（宋卡）</span><span class="t"><i style="--v:7.5%"></i></span><b>22</b></div>
           <div class="rb"><span>彭世洛</span><span class="t"><i style="--v:6.1%"></i></span><b>18</b></div>
         </div>
-        <p class="note">政府补贴注册户 73% 位于外府 <span class="cf" style="display:inline">⚠️</span>，但我方现有名单仅 56% 在曼谷以外，后续须重点补齐外府经销商覆盖。</p>
+        <p class="note">政府补贴注册户 73% 位于外府 <span class="cf" style="display:inline"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span></span>，但我方现有名单仅 56% 在曼谷以外，后续须重点补齐外府经销商覆盖。</p>
       </div>
       <div class="card">
         <h3>商户类型结构</h3>
@@ -647,7 +650,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
         <div class="mod"><code>M12</code><b>合同文档与经销商授信</b><span>加速文件起草，基于真实交易数据动态评估账期授信</span></div>
       </div>
     </div>
-    <h3 class="mt" style="margin-bottom:8px">海外标杆案例 <span class="cf" style="display:inline">⚠️ 均为相关企业自披露数据</span></h3>
+    <h3 class="mt" style="margin-bottom:8px">海外标杆案例 <span class="cf" style="display:inline"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> 均为相关企业自披露数据</span></h3>
     <div class="ex">
       <div><b>15 分钟 → 30 秒</b>Sunnova × OpenSolar 在经销商端应用引入 AI 屋顶设计 · pv-tech 2025年4月8日</div>
       <div><b>耗时最高缩减 95%</b>Enphase Solargraf 借助 AI 在 10 分钟内生成并网审批图纸 · solarquarter 2024年11月12日</div>
@@ -691,7 +694,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <!-- 10 · 13个月执行路线图 -->
 <section class="slide" id="s10" data-title="13个月执行计划" role="group" aria-roledescription="幻灯片" aria-label="第10页，共15页：13个月执行计划">
   <div class="inner">
-    <header class="sh"><p class="kick">10 · 13个月执行路线图</p><h2>2026年12月 – 2027年12月紧密锚定政府政策节点与行业展会</h2><p class="sub">绿色顶边为政策截止节点 ✅ PEA · Sanook · 展会日期 ☑️ 源自官方主办方网站 · 尚未官宣 2027 年日期的展会未列入</p></header>
+    <header class="sh"><p class="kick">10 · 13个月执行路线图</p><h2>2026年12月 – 2027年12月紧密锚定政府政策节点与行业展会</h2><p class="sub">绿色顶边为政策截止节点 <span class="fg-dot fg-dot--ok" aria-hidden="true"></span> PEA · Sanook · 展会日期  源自官方主办方网站 · 尚未官宣 2027 年日期的展会未列入</p></header>
     <div class="roll" aria-label="自获批起 AI 模块上线顺序">
       <div><b>第 1–2 周</b>中央数据库 · M01 · M02<em>产出 300 家分级名单</em></div>
       <div><b>第 3–4 周</b>M04 报价工具 · M03 首期培训<em>5 家经销商上线试用</em></div>
@@ -740,11 +743,11 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
       <div class="card">
         <h3>可用于构建假设的公开参考基准</h3>
         <ul class="facts">
-          <li><b>28,000 泰铢/kWp</b>政府计划指导上限（5 kW 系统 140,000 泰铢），整条价值链须控制在此线以内<span class="cf">☑️ 据 Thai PBS Policy Watch 测算 · 2026年10月28日</span></li>
-          <li><b>130,000–135,000 泰铢</b>5.3–5.9 kW 市场实际成交价，较指导上限低约 4–7%<span class="cf">⚠️ Thai PBS Policy Watch</span></li>
-          <li><b>17%</b>2016年美国 NREL 测算的安装商加成率，仅作建模占位假设<span class="cf">⚠️ energy-storage.news · 海外且年份较早</span></li>
+          <li><b>28,000 泰铢/kWp</b>政府计划指导上限（5 kW 系统 140,000 泰铢），整条价值链须控制在此线以内<span class="cf"> 据 Thai PBS Policy Watch 测算 · 2026年10月28日</span></li>
+          <li><b>130,000–135,000 泰铢</b>5.3–5.9 kW 市场实际成交价，较指导上限低约 4–7%<span class="cf"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> Thai PBS Policy Watch</span></li>
+          <li><b>17%</b>2016年美国 NREL 测算的安装商加成率，仅作建模占位假设<span class="cf"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> energy-storage.news · 海外且年份较早</span></li>
         </ul>
-        <div class="na mt"><b>⛔ 暂无公开数据</b>泰国本土批零价差与渠道账期无公开统计，须采用公司内部真实数据。</div>
+        <div class="na mt"><b><span class="fg-dot fg-dot--err" aria-hidden="true"></span> 暂无公开数据</b>泰国本土批零价差与渠道账期无公开统计，须采用公司内部真实数据。</div>
       </div>
     </div>
   </div>
@@ -756,15 +759,15 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     <header class="sh"><p class="kick">12 · 风险与应对措施</p><h2>市场外部风险与 AI 应用风险逐项应对方案</h2></header>
     <div class="rt">
       <div class="h">风险项</div><div class="h">应对措施</div>
-      <div class="r"><b>政府补贴计划推进缓慢</b>注册率仅 7.6% · 设备商订单放缓<span class="cf">⚠️ headtopics 引述 MGR</span></div>
-      <div class="g">不单一押注现金补贴，同步组合推广 ≤200,000 泰铢 个税抵扣 ✅ 与国有银行 2.5% 低息贷款 ☑️</div>
-      <div class="r"><b>补贴款被政府追回</b>因材料差错或选用未注册安装商<span class="cf">☑️ Thai PBS Policy Watch</span></div>
+      <div class="r"><b>政府补贴计划推进缓慢</b>注册率仅 7.6% · 设备商订单放缓<span class="cf"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> headtopics 引述 MGR</span></div>
+      <div class="g">不单一押注现金补贴，同步组合推广 ≤200,000 泰铢 个税抵扣 <span class="fg-dot fg-dot--ok" aria-hidden="true"></span> 与国有银行 2.5% 低息贷款 </div>
+      <div class="r"><b>补贴款被政府追回</b>因材料差错或选用未注册安装商<span class="cf"> Thai PBS Policy Watch</span></div>
       <div class="g">仅准入 PEA/MEA 白名单经销商，所有项目递交前实行材料必审制</div>
       <div class="r"><b>购电合同期限存在 20 年 / 10 年争议</b>两大权威信源口径不一</div>
       <div class="g">在核实能源监管委员会（ERC）正式公告前，严禁写入对外销售物料</div>
-      <div class="r"><b>补贴延迟发放传闻</b>目前无法核实<span class="cf">⛔ 暂无公开数据</span></div>
+      <div class="r"><b>补贴延迟发放传闻</b>目前无法核实<span class="cf"><span class="fg-dot fg-dot--err" aria-hidden="true"></span> 暂无公开数据</span></div>
       <div class="g">持续跟踪官方通告，未经核实前绝不用于市场传播</div>
-      <div class="r"><b>OCPB 累计 156 起投诉</b>劣质施工经销商可能连累品牌声誉<span class="cf">☑️ 《每日新闻》引述 OCPB</span></div>
+      <div class="r"><b>OCPB 累计 156 起投诉</b>劣质施工经销商可能连累品牌声誉<span class="cf"> 《每日新闻》引述 OCPB</span></div>
       <div class="g">严格执行经销商 4 项准入标准（第 6 页）· M03 认证考核 · M08 理赔初筛</div>
       <div class="r"><b>AI 技术答复失误</b>可能导致误装与安全事故</div>
       <div class="g">严格限定仅基于官方手册作答 · 涉及电气安全立即转人工 · 须由持证工程师签字确认</div>
@@ -799,11 +802,11 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
         <div class="card">
           <h3>已检索但暂缺的公开市场数据</h3>
           <ul class="facts">
-            <li>⛔ 2025–2026年泰国户用光伏年度新增装机（MW）</li>
-            <li>⛔ 2026年 SCG、Sungrow、Jinko、Trina、Gunkul 报价及 10 kWp 户用系统价格</li>
-            <li>⛔ 各主流品牌在泰安装商网络具体规模</li>
-            <li>⛔ 通过 PEA/MEA 白名单审核的安装商及逆变器型号数量</li>
-            <li>⛔ 泰国本土渠道真实毛利率与账期惯例</li>
+            <li><span class="fg-dot fg-dot--err" aria-hidden="true"></span> 2025–2026年泰国户用光伏年度新增装机（MW）</li>
+            <li><span class="fg-dot fg-dot--err" aria-hidden="true"></span> 2026年 SCG、Sungrow、Jinko、Trina、Gunkul 报价及 10 kWp 户用系统价格</li>
+            <li><span class="fg-dot fg-dot--err" aria-hidden="true"></span> 各主流品牌在泰安装商网络具体规模</li>
+            <li><span class="fg-dot fg-dot--err" aria-hidden="true"></span> 通过 PEA/MEA 白名单审核的安装商及逆变器型号数量</li>
+            <li><span class="fg-dot fg-dot--err" aria-hidden="true"></span> 泰国本土渠道真实毛利率与账期惯例</li>
           </ul>
         </div>
         <div class="conflict"><b>销售传播前必查项</b><br>购电合同期限究竟为 20 年还是 10 年 · 须查阅 ERC 正式公告确认。</div>
@@ -835,7 +838,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <!-- 15 · 参考信源 -->
 <section class="slide" id="s15" data-title="参考信源" role="group" aria-roledescription="幻灯片" aria-label="第15页，共15页：参考信源">
   <div class="inner">
-    <header class="sh"><p class="kick">15 · 参考信源</p><h2>市场数据均源自以下页面（2026年11月30日实查）· 财务模型参数为占位假设，待公司真实成本替换</h2><p class="sub">✅ ≥2 个独立信源 · ☑️ 单一官方信源 · ⚠️ 非官方/估算/企业自披露 · ⛔ 暂无数据 · 详见 solar-market-research.md</p></header>
+    <header class="sh"><p class="kick">15 · 参考信源</p><h2>市场数据均源自以下页面（2026年11月30日实查）· 财务模型参数为占位假设，待公司真实成本替换</h2><p class="sub"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> ≥2 个独立信源 ·  单一官方信源 · <span class="fg-dot fg-dot--warn" aria-hidden="true"></span> 非官方/估算/企业自披露 · <span class="fg-dot fg-dot--err" aria-hidden="true"></span> 暂无数据 · 详见 solar-market-research.md</p></header>
     <ul class="src">
       <li><b>pv-magazine</b> <span>2026年9月10日 · 屋顶光伏 3.3 GW、目标 10 GW、合同期 10 年 ·</span> <a href="https://www.pv-magazine.com/2026/09/10/thailand-paves-the-way-for-10-gw-of-rooftop-solar/" target="_blank" rel="noopener">查看</a></li>
       <li><b>pv-magazine</b> <span>2026年8月5日 · 安装商与设备白名单、OCPB 施工质量调查 ·</span> <a href="https://www.pv-magazine.com/2026/08/05/thailand-registers-solar-installers-equipment-ahead-of-rooftop-pv-expansion/" target="_blank" rel="noopener">查看</a></li>
@@ -971,6 +974,6 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   if(cIn&&mIn){ cIn.addEventListener('input',calc); mIn.addEventListener('input',calc); calc(); }
 })();
 </script>
-<script src="../assets/lang-switch.js" defer></script>
+<script src="../assets/lang-switch.js?v=3" defer></script>
 </body>
 </html>

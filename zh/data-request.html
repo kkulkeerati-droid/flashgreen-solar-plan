@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>向公司收集数据 · Solar Dealer Engine</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>/* ev-base.css — 单页版式（AI Dealer Engine 关联公司标准样式） */
-:root{--bg:#F6F2EC;--surface:#FFFFFF;--surface-2:#EEE7DD;--ink:#1A1612;--muted:#5E5348;--line:#E0D6C8;--blue:#0F766E;--lime:#8F4500;--limebg:#FFEFD6;--asph:#1E1914;--warn:#B42318;--warnbg:#FDECEA;color-scheme:light}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1A1612;--surface:#1E1A15;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#FFB547;--limebg:#33230F;--asph:#0E0B08;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1A1612;--surface:#1E1A15;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#FFB547;--limebg:#33230F;--asph:#0E0B08;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}
+:root{--bg:#F6F2EC;--surface:#FFFFFF;--surface-2:#EEE7DD;--ink:#0E1210;--muted:#5E5348;--line:#E0D6C8;--blue:#0F766E;--lime:#8F4500;--limebg:#FFEFD6;--asph:#151B18;--warn:#B42318;--warnbg:#FDECEA;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0E1210;--surface:#151B18;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#9EF01A;--limebg:#33230F;--asph:#0E1210;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1210;--surface:#151B18;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#9EF01A;--limebg:#33230F;--asph:#0E1210;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}
 *{box-sizing:border-box}
 html{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:16px;line-height:1.7}
@@ -18,11 +18,11 @@ a{color:var(--blue);overflow-wrap:anywhere}
 .hero{position:relative;overflow:hidden;background:var(--asph);color:#fff}
 .hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,11,8,.92) 0%,rgba(14,11,8,.55) 60%,rgba(14,11,8,.2) 100%)}
-.road{position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#FFB547 0 48px,transparent 48px 84px);z-index:2;opacity:.9}
+.road{position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#9EF01A 0 48px,transparent 48px 84px);z-index:2;opacity:.9}
 .hin{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:56px max(16px, env(safe-area-inset-right,0px)) 64px max(16px, env(safe-area-inset-left,0px))}
-.kick{display:inline-flex;gap:8px;align-items:center;font-size:13px;letter-spacing:.04em;color:#FFB547;border:1px solid rgba(255,181,71,.5);border-radius:999px;padding:4px 12px}
+.kick{display:inline-flex;gap:8px;align-items:center;font-size:13px;letter-spacing:.04em;color:#9EF01A;border:1px solid rgba(255,181,71,.5);border-radius:999px;padding:4px 12px}
 .hero h1{font-size:clamp(30px,6.4vw,58px);margin:18px 0 12px;max-width:18ch}
-.hero h1 em{font-style:normal;color:#FFB547}
+.hero h1 em{font-style:normal;color:#9EF01A}
 .hero p{max-width:56ch;color:#E8DFD2;margin:0}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:28px;max-width:760px}
 .st{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px}
@@ -58,29 +58,29 @@ ul,ol{padding-left:22px}li{margin:4px 0}
 </style>
 <style>.hero .bgimg{opacity:.5}.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}.card ul{margin:8px 0 10px;color:var(--muted)}</style>
 <!--NAV--><!--evnav--><style id="ev-nav">/* ev-nav.css — 分组导航菜单（全站通用） */
-#evnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:1000;background:#1A1612;border-bottom:2px solid #FFB547;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;max-width:100%}
+#evnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:1000;background:#0E1210;border-bottom:2px solid #9EF01A;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;max-width:100%}
 #evnav .ev-in{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;max-width:1180px;margin:0 auto;padding:6px max(16px, env(safe-area-inset-right,0px)) 6px max(16px, env(safe-area-inset-left,0px))}
 #evnav a{flex:none;display:flex;align-items:center;min-height:40px;color:#D8CDBE;text-decoration:none;font-size:14px;line-height:1.25;padding:8px 12px;border-radius:10px;white-space:nowrap;border:1px solid transparent;background:none}
 #evnav a.evb{font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-weight:600;color:#fff;padding-left:0;font-size:15px;gap:6px}
-#evnav a.evb b{color:#FFB547}
+#evnav a.evb b{color:#9EF01A}
 #evnav .ev-gs{display:flex;flex-wrap:wrap;gap:6px}
 #evnav details{position:relative}
 #evnav summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #3A3128;color:#D8CDBE;font-size:14px;line-height:1.25;white-space:nowrap;user-select:none}
 #evnav summary::-webkit-details-marker{display:none}
 #evnav summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
 #evnav details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
-#evnav summary:hover,#evnav details[open]>summary{color:#fff;border-color:#FFB547}
-#evnav .cur>summary{background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600}
-#evnav a:focus-visible,#evnav summary:focus-visible{outline:3px solid #FFB547;outline-offset:2px}
-#evnav .ev-p{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;display:grid;gap:2px;padding:6px;background:#1E1A15;border:1px solid #FFB547;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.38);z-index:1001}
+#evnav summary:hover,#evnav details[open]>summary{color:#fff;border-color:#9EF01A}
+#evnav .cur>summary{background:#9EF01A;border-color:#9EF01A;color:#0E1210;font-weight:600}
+#evnav a:focus-visible,#evnav summary:focus-visible{outline:3px solid #9EF01A;outline-offset:2px}
+#evnav .ev-p{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;display:grid;gap:2px;padding:6px;background:#151B18;border:1px solid #9EF01A;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.38);z-index:1001}
 #evnav .ev-g:last-child .ev-p{left:auto;right:0}
 #evnav .ev-p a{border-radius:8px;padding:10px 12px}
 #evnav .ev-p a:hover{background:#2E271F;color:#fff}
-#evnav .ev-p a[aria-current=page]{background:#FFB547;color:#1A1612;font-weight:600}
+#evnav .ev-p a[aria-current=page]{background:#9EF01A;color:#0E1210;font-weight:600}
 #evnav .ev-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-#evnav a.ev-tab{margin-left:auto;background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600;border-radius:999px;padding:8px 16px}
-#evnav a.ev-tab:hover{background:#FFC873;color:#1A1612}
-#evnav a.ev-tab[aria-current=page]{box-shadow:0 0 0 2px #1A1612,0 0 0 4px #FFB547}
+#evnav a.ev-tab{margin-left:auto;background:#9EF01A;border-color:#9EF01A;color:#0E1210;font-weight:600;border-radius:999px;padding:8px 16px}
+#evnav a.ev-tab:hover{background:#FFC873;color:#0E1210}
+#evnav a.ev-tab[aria-current=page]{box-shadow:0 0 0 2px #0E1210,0 0 0 4px #9EF01A}
 @media (max-width:640px){
 #evnav .ev-in{padding:6px 12px;gap:4px}
 #evnav .ev-gs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:4px;padding-bottom:4px}
@@ -90,13 +90,13 @@ ul,ol{padding-left:22px}li{margin:4px 0}
 #evnav .ev-p,#evnav .ev-g:last-child .ev-p{top:auto;left:12px;right:12px;min-width:0;margin-top:6px}
 #evnav a.ev-tab{order:1;font-size:13px;min-height:40px;padding:6px 12px}
 #evnav .ev-gs{order:2}}
-body::before{background:#1A1612!important}
+body::before{background:#0E1210!important}
 </style>
 <style id="fg-logo">#evnav a.evb{gap:8px}#evnav a.evb img{display:block;height:auto;max-width:none}#evnav .evb-mk{width:24px}#evnav .evb-wm{width:96px}#evnav .evb-sub{font-family:"Noto Sans SC","PingFang SC",system-ui,sans-serif;font-size:12px;font-weight:400;color:#9E9384;border-left:1px solid #3A322A;padding-left:8px}@media(max-width:520px){#evnav .evb-sub{display:none}}</style>
 <style id="rq-css">
 .rq-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
 .rq-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;font:inherit;font-weight:600;text-decoration:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);cursor:pointer}
-.rq-btn.pri{background:#FFB547;color:#1A1612;border-color:#FFB547}
+.rq-btn.pri{background:#9EF01A;color:#0E1210;border-color:#9EF01A}
 .rq-prog{font-size:14px;color:var(--muted)}
 .rq-ban{margin:0 0 16px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);line-height:1.55;font-size:14.5px}
 .rq-ban.ok{background:var(--limebg)}
@@ -125,7 +125,10 @@ body::before{background:#1A1612!important}
 .rq-err{color:#C0392B;font-size:14px;margin:6px 0 0;min-height:0}
 .rq-sum{width:100%;box-sizing:border-box;min-height:200px;margin:10px 0 0;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;line-height:1.6}
 </style>
-<link rel="stylesheet" href="../assets/fg-brand.css">
+
+  
+  
+  <link rel="stylesheet" href="../assets/fg-brand.css?v=3">
 </head>
 <body>
 <nav id="evnav" aria-label="主导航"><div class="ev-in"><a class="evb" href="index.html#overview" aria-label="Flash Green · Solar Dealer Engine"><img class="evb-mk" src="../brand/flashgreen-mark-transparent.png" alt="" width="24" height="28"><img class="evb-wm" src="../brand/flashgreen-wordmark-light.png" alt="FLASH GREEN" width="96" height="20"><span class="evb-sub">Solar Dealer Engine</span></a><div class="ev-gs">
@@ -177,7 +180,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <div class="rq-bar"><a class="rq-btn" href="ceo-checklist.html">← CEO 审阅清单</a><a class="rq-btn" href="plan-2027.html">打开 2027 市场争夺计划</a><button type="button" class="rq-btn pri" id="rq-copy">复制汇总并回传</button><span class="rq-prog" id="rq-prog" aria-live="polite"></span></div>
 <div class="rq-ban" id="rq-ban" role="status">正在连接团队共享存储…</div>
 <div class="box"><ul>
-<li>🔴 优先提供（用于重跑核心财务模型） · 🟡 2 周内提供（用于制作内容、外呼话术与招商资料） · 🟢 补充完善（提升方案精准度）</li>
+<li><span class="fg-dot fg-dot--err" aria-label="unconfirmed"></span> 优先提供（用于重跑核心财务模型） · <span class="fg-dot fg-dot--est" aria-label="estimate"></span> 2 周内提供（用于制作内容、外呼话术与招商资料） · <span class="fg-dot fg-dot--ok" aria-label="verified"></span> 补充完善（提升方案精准度）</li>
 <li>每个分类均设有专属 Google Drive 链接栏：请先将文件上传至 Drive，向本链接发送方开放查看权限后再粘贴链接。</li>
 <li>请勿在本页填写密码、银行账号或银行卡号；有权访问此页面的协作人员均可能看到所填内容。</li>
 </ul></div>
@@ -187,7 +190,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <textarea class="rq-sum" id="rq-sum" readonly hidden aria-label="待回传的汇总内容"></textarea>
 </main>
 <script>(function(){
-var CATS=[{"id": "fin", "e": "💰", "t": "财务与预算", "items": [{"id": "q01", "lv": 1, "t": "2027 年营销总预算（泰铢）", "d": "用于拆分各渠道预算占比，并测算盈亏平衡所需销量"}, {"id": "q02", "lv": 1, "t": "单套系统成本（主力规格，如 5 kW）", "d": "用于核算单套毛利，并与 374 套盈亏平衡点对标"}, {"id": "q03", "lv": 1, "t": "经销商拿货价与终端建议零售价", "d": "用于校验 140,000 泰铢/5 kW 价格上限及门店利润空间"}]}, {"id": "stock", "e": "📦", "t": "库存与交付", "items": [{"id": "q04", "lv": 1, "t": "现有库存及 2–9 月安装高峰前可到货规模", "d": "用于测算营运资金需求并防范旺季断货"}, {"id": "q10", "lv": 2, "t": "下单至到店的交付周期，以及安装与售后团队承载能力", "d": ""}]}, {"id": "prod", "e": "🔧", "t": "产品资料", "items": [{"id": "q06", "lv": 2, "t": "核心产品规格信息", "d": "光伏组件品牌与型号、功率瓦数、逆变器型号（及储能电池，如有） · 产品质保与安装质保年限 · 实物高清照片与技术规格书（Datasheet）"}]}, {"id": "cert", "e": "📜", "t": "标准与合规认证", "items": [{"id": "q07", "lv": 2, "t": "官方标准与并网认证文件", "d": "光伏组件及配套设备的泰国工业标准 TISI 证书 · 逆变器是否已列入泰国电力局（PEA/MEA）并网白名单（规划团队尚未向官方核实，须以公司实件为准）"}]}, {"id": "deal", "e": "🤝", "t": "经销商政策与分期金融", "items": [{"id": "q08", "lv": 2, "t": "经销商合作条款", "d": "渠道毛利分成、信用额度与账期 · 最小起订量（MOQ）与阶梯返利 · 安装责任主体及质保承保方"}, {"id": "q09", "lv": 2, "t": "金融机构分期合作协议", "d": "计划要求于 12月15日前完成签约，目前推进至哪一阶段？签约机构是谁？"}, {"id": "q11", "lv": 3, "t": "现有合作经销商名单及历史销售数据", "d": "用于校准计划书假设的 673 → 25 家渠道转化漏斗"}]}, {"id": "mkt", "e": "🏁", "t": "市场与品牌资产", "items": [{"id": "q12", "lv": 3, "t": "公司认定的前 3 大核心竞品", "d": ""}, {"id": "q13", "lv": 3, "t": "品牌视觉与规范文件：Logo、标准色、字体、品牌语调及禁用词表", "d": ""}]}, {"id": "team", "e": "👤", "t": "团队与决策机制", "items": [{"id": "q14", "lv": 3, "t": "决策人与审批权限额度", "d": "营销预算由谁签批？代理商与 KOL 合作由谁最终核准？"}, {"id": "q15", "lv": 3, "t": "可与关联新能源汽车（EV）公司共享的资源", "d": "例如客户资产库、销售团队、现有线下渠道"}, {"id": "q16", "lv": 3, "t": "董事会对 2027 年的真实业绩期望", "d": "期望装机套数与营收规模是多少？当前计划书仅按基准情景测算，并非业绩上限"}]}, {"id": "ans", "e": "✅", "t": "方案决策回复", "items": [{"id": "q05", "lv": 1, "t": "预计何时可提供 🔴 级优先数据", "d": "请在下方备注栏填写预计日期"}, {"id": "q17", "lv": 1, "t": "针对 7 项核心决策议题，您同意其中几项？哪些需要调整？", "d": "请先查阅 2027 计划第 9 节，并在备注栏简述意见", "href": "plan-2027.html"}]}];
+var CATS=[{"id": "fin", "e": "info", "t": "财务与预算", "items": [{"id": "q01", "lv": 1, "t": "2027 年营销总预算（泰铢）", "d": "用于拆分各渠道预算占比，并测算盈亏平衡所需销量"}, {"id": "q02", "lv": 1, "t": "单套系统成本（主力规格，如 5 kW）", "d": "用于核算单套毛利，并与 374 套盈亏平衡点对标"}, {"id": "q03", "lv": 1, "t": "经销商拿货价与终端建议零售价", "d": "用于校验 140,000 泰铢/5 kW 价格上限及门店利润空间"}]}, {"id": "stock", "e": "info", "t": "库存与交付", "items": [{"id": "q04", "lv": 1, "t": "现有库存及 2–9 月安装高峰前可到货规模", "d": "用于测算营运资金需求并防范旺季断货"}, {"id": "q10", "lv": 2, "t": "下单至到店的交付周期，以及安装与售后团队承载能力", "d": ""}]}, {"id": "prod", "e": "info", "t": "产品资料", "items": [{"id": "q06", "lv": 2, "t": "核心产品规格信息", "d": "光伏组件品牌与型号、功率瓦数、逆变器型号（及储能电池，如有） · 产品质保与安装质保年限 · 实物高清照片与技术规格书（Datasheet）"}]}, {"id": "cert", "e": "info", "t": "标准与合规认证", "items": [{"id": "q07", "lv": 2, "t": "官方标准与并网认证文件", "d": "光伏组件及配套设备的泰国工业标准 TISI 证书 · 逆变器是否已列入泰国电力局（PEA/MEA）并网白名单（规划团队尚未向官方核实，须以公司实件为准）"}]}, {"id": "deal", "e": "info", "t": "经销商政策与分期金融", "items": [{"id": "q08", "lv": 2, "t": "经销商合作条款", "d": "渠道毛利分成、信用额度与账期 · 最小起订量（MOQ）与阶梯返利 · 安装责任主体及质保承保方"}, {"id": "q09", "lv": 2, "t": "金融机构分期合作协议", "d": "计划要求于 12月15日前完成签约，目前推进至哪一阶段？签约机构是谁？"}, {"id": "q11", "lv": 3, "t": "现有合作经销商名单及历史销售数据", "d": "用于校准计划书假设的 673 → 25 家渠道转化漏斗"}]}, {"id": "mkt", "e": "info", "t": "市场与品牌资产", "items": [{"id": "q12", "lv": 3, "t": "公司认定的前 3 大核心竞品", "d": ""}, {"id": "q13", "lv": 3, "t": "品牌视觉与规范文件：Logo、标准色、字体、品牌语调及禁用词表", "d": ""}]}, {"id": "team", "e": "info", "t": "团队与决策机制", "items": [{"id": "q14", "lv": 3, "t": "决策人与审批权限额度", "d": "营销预算由谁签批？代理商与 KOL 合作由谁最终核准？"}, {"id": "q15", "lv": 3, "t": "可与关联新能源汽车（EV）公司共享的资源", "d": "例如客户资产库、销售团队、现有线下渠道"}, {"id": "q16", "lv": 3, "t": "董事会对 2027 年的真实业绩期望", "d": "期望装机套数与营收规模是多少？当前计划书仅按基准情景测算，并非业绩上限"}]}, {"id": "ans", "e": "ok", "t": "方案决策回复", "items": [{"id": "q05", "lv": 1, "t": "预计何时可提供 [Priority 1] 级优先数据", "d": "请在下方备注栏填写预计日期"}, {"id": "q17", "lv": 1, "t": "针对 7 项核心决策议题，您同意其中几项？哪些需要调整？", "d": "请先查阅 2027 计划第 9 节，并在备注栏简述意见", "href": "plan-2027.html"}]}];
 var LS="ceo-req-v1";
 var OK_HOSTS={"drive.google.com":1,"docs.google.com":1,"drive.usercontent.google.com":1};
 var state={items:{},drive:{}};
@@ -210,11 +213,11 @@ function pushItem(id){var it=item(id);writeDoc("requests/"+id,{done:!!it.done,no
 function pushDrive(cid){writeDoc("drive/"+cid,{links:links(cid).slice(0,20),t:Date.now()})}
 var els={};
 function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-var LV={1:"\ud83d\udd34",2:"\ud83d\udfe1",3:"\ud83d\udfe2"};
+var LV={1:"err",2:"warn",3:"ok"};
 function build(){
  var root=$("rq-root");
  CATS.forEach(function(c){
-  var sec=mk("section","rq-cat");var h=mk("h3",null,c.e+" "+c.t);var cnt=mk("span",null,"");h.appendChild(cnt);sec.appendChild(h);
+  var sec=mk("section","rq-cat");var h=mk("h3",null,c.t);h.insertBefore(mk("span","fg-dot fg-dot--"+c.e),h.firstChild);var cnt=mk("span",null,"");h.appendChild(cnt);sec.appendChild(h);
   var ul=mk("ul","rq-list");
   c.items.forEach(function(x){
    var li=mk("li","rq-it");var lab=mk("label");var cb=mk("input");cb.type="checkbox";
@@ -229,7 +232,7 @@ function build(){
    els[x.id]={li:li,cb:cb,nt:nt};ul.appendChild(li);
   });
   sec.appendChild(ul);
-  var dv=mk("div","rq-drive");dv.appendChild(mk("h4",null,"\ud83d\udcc1 附上本分类 Google Drive 文件链接"));
+  var dv=mk("div","rq-drive");dv.appendChild(mk("h4",null,"附上本分类 Google Drive 文件链接"));
   var lu=mk("ul","rq-links");dv.appendChild(lu);
   var ad=mk("div","rq-add");var ui=mk("input");ui.type="url";ui.placeholder="粘贴链接 https://drive.google.com/...";ui.setAttribute("aria-label",c.t+" 分类的 Drive 链接");
   var li2=mk("input","lbl");li2.type="text";li2.maxLength=80;li2.placeholder="文件名称（选填）";li2.setAttribute("aria-label","文件名称");
@@ -298,6 +301,6 @@ try{
  }).catch(function(){localMode()})}
 }catch(e){localMode()}
 })();</script>
-<script src="../assets/lang-switch.js" defer></script>
+<script src="../assets/lang-switch.js?v=3" defer></script>
 </body>
 </html>

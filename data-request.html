@@ -1,28 +1,28 @@
 <!doctype html><html lang="th">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ขอข้อมูลจากบริษัท · Solar Dealer Engine</title><meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>/* ev-base.css — หน้าตาหน้าเดี่ยวแบบ AI Dealer Engine (บริษัทในเครือ) */
-:root{--bg:#F6F2EC;--surface:#FFFFFF;--surface-2:#EEE7DD;--ink:#1A1612;--muted:#5E5348;--line:#E0D6C8;--blue:#0F766E;--lime:#8F4500;--limebg:#FFEFD6;--asph:#1E1914;--warn:#B42318;--warnbg:#FDECEA;color-scheme:light}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1A1612;--surface:#1E1A15;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#FFB547;--limebg:#33230F;--asph:#0E0B08;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1A1612;--surface:#1E1A15;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#FFB547;--limebg:#33230F;--asph:#0E0B08;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}
+:root{--bg:#F6F2EC;--surface:#FFFFFF;--surface-2:#EEE7DD;--ink:#0E1210;--muted:#5E5348;--line:#E0D6C8;--blue:#0F766E;--lime:#8F4500;--limebg:#FFEFD6;--asph:#151B18;--warn:#B42318;--warnbg:#FDECEA;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0E1210;--surface:#151B18;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#9EF01A;--limebg:#33230F;--asph:#0E1210;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1210;--surface:#151B18;--surface-2:#28221B;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--lime:#9EF01A;--limebg:#33230F;--asph:#0E1210;--warn:#FF9B8F;--warnbg:#33161A;color-scheme:dark}
 *{box-sizing:border-box}
 html{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;font-size:16px;line-height:1.65}
-h1,h2,h3{font-family:Mitr,"IBM Plex Sans Thai Looped",sans-serif;font-weight:500;line-height:1.3;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:'Space Grotesk',"IBM Plex Sans Thai Looped",sans-serif;font-weight:500;line-height:1.3;margin:0;text-wrap:balance}
 a{color:var(--blue);overflow-wrap:anywhere}
 .hero{position:relative;overflow:hidden;background:var(--asph);color:#fff}
 .hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,11,8,.92) 0%,rgba(14,11,8,.55) 60%,rgba(14,11,8,.2) 100%)}
-.road{position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#FFB547 0 48px,transparent 48px 84px);z-index:2;opacity:.9}
+.road{position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#9EF01A 0 48px,transparent 48px 84px);z-index:2;opacity:.9}
 .hin{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:56px max(16px, env(safe-area-inset-right,0px)) 64px max(16px, env(safe-area-inset-left,0px))}
-.kick{display:inline-flex;gap:8px;align-items:center;font-size:13px;letter-spacing:.04em;color:#FFB547;border:1px solid rgba(255,181,71,.5);border-radius:999px;padding:4px 12px}
+.kick{display:inline-flex;gap:8px;align-items:center;font-size:13px;letter-spacing:.04em;color:#9EF01A;border:1px solid rgba(255,181,71,.5);border-radius:999px;padding:4px 12px}
 .hero h1{font-size:clamp(30px,6.4vw,58px);margin:18px 0 12px;max-width:18ch}
-.hero h1 em{font-style:normal;color:#FFB547}
+.hero h1 em{font-style:normal;color:#9EF01A}
 .hero p{max-width:56ch;color:#E8DFD2;margin:0}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:28px;max-width:760px}
 .st{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px}
-.st b{display:block;font-family:Mitr,sans-serif;font-size:28px;font-weight:500;color:#fff;line-height:1.1}
+.st b{display:block;font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:500;color:#fff;line-height:1.1}
 .st span{font-size:13px;color:#D6C9B6}
 .wrap{max-width:1180px;margin:0 auto;padding:36px max(16px, env(safe-area-inset-right,0px)) 56px max(16px, env(safe-area-inset-left,0px))}
 .wrap>*{min-width:0}
@@ -53,32 +53,32 @@ blockquote{margin:12px 0;padding:10px 14px;border-left:4px solid var(--blue);bac
 ul,ol{padding-left:22px}li{margin:4px 0}
 </style>
 <style>.hero .bgimg{opacity:.5}.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}.card ul{margin:8px 0 10px;color:var(--muted)}</style>
-<link rel="stylesheet" href="assets/fg-brand.css">
+<link rel="stylesheet" href="assets/fg-brand.css?v=3">
 <body>
 <!--NAV--><!--evnav--><style id="ev-nav">/* ev-nav.css — เมนูกลุ่มแบบเดียวกับ AI Dealer Engine (บริษัทในเครือ) · ใช้ทุกหน้าใน artifact */
-#evnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:1000;background:#1A1612;border-bottom:2px solid #FFB547;font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;max-width:100%}
+#evnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:1000;background:#0E1210;border-bottom:2px solid #9EF01A;font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;max-width:100%}
 #evnav .ev-in{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;max-width:1180px;margin:0 auto;padding:6px max(16px, env(safe-area-inset-right,0px)) 6px max(16px, env(safe-area-inset-left,0px))}
 #evnav a{flex:none;display:flex;align-items:center;min-height:40px;color:#D8CDBE;text-decoration:none;font-size:14px;line-height:1.25;padding:8px 12px;border-radius:10px;white-space:nowrap;border:1px solid transparent;background:none}
-#evnav a.evb{font-family:Mitr,sans-serif;font-weight:500;color:#fff;padding-left:0;font-size:15px;gap:6px}
-#evnav a.evb b{color:#FFB547}
+#evnav a.evb{font-family:'Space Grotesk',sans-serif;font-weight:500;color:#fff;padding-left:0;font-size:15px;gap:6px}
+#evnav a.evb b{color:#9EF01A}
 #evnav .ev-gs{display:flex;flex-wrap:wrap;gap:6px}
 #evnav details{position:relative}
 #evnav summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #3A3128;color:#D8CDBE;font-size:14px;line-height:1.25;white-space:nowrap;user-select:none}
 #evnav summary::-webkit-details-marker{display:none}
 #evnav summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
 #evnav details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
-#evnav summary:hover,#evnav details[open]>summary{color:#fff;border-color:#FFB547}
-#evnav .cur>summary{background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600}
-#evnav a:focus-visible,#evnav summary:focus-visible{outline:3px solid #FFB547;outline-offset:2px}
-#evnav .ev-p{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;display:grid;gap:2px;padding:6px;background:#1E1A15;border:1px solid #FFB547;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.38);z-index:1001}
+#evnav summary:hover,#evnav details[open]>summary{color:#fff;border-color:#9EF01A}
+#evnav .cur>summary{background:#9EF01A;border-color:#9EF01A;color:#0E1210;font-weight:600}
+#evnav a:focus-visible,#evnav summary:focus-visible{outline:3px solid #9EF01A;outline-offset:2px}
+#evnav .ev-p{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;display:grid;gap:2px;padding:6px;background:#151B18;border:1px solid #9EF01A;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.38);z-index:1001}
 #evnav .ev-g:last-child .ev-p{left:auto;right:0}
 #evnav .ev-p a{border-radius:8px;padding:10px 12px}
 #evnav .ev-p a:hover{background:#2E271F;color:#fff}
-#evnav .ev-p a[aria-current=page]{background:#FFB547;color:#1A1612;font-weight:600}
+#evnav .ev-p a[aria-current=page]{background:#9EF01A;color:#0E1210;font-weight:600}
 #evnav .ev-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-#evnav a.ev-tab{margin-left:auto;background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600;border-radius:999px;padding:8px 16px}
-#evnav a.ev-tab:hover{background:#FFC873;color:#1A1612}
-#evnav a.ev-tab[aria-current=page]{box-shadow:0 0 0 2px #1A1612,0 0 0 4px #FFB547}
+#evnav a.ev-tab{margin-left:auto;background:#9EF01A;border-color:#9EF01A;color:#0E1210;font-weight:600;border-radius:999px;padding:8px 16px}
+#evnav a.ev-tab:hover{background:#FFC873;color:#0E1210}
+#evnav a.ev-tab[aria-current=page]{box-shadow:0 0 0 2px #0E1210,0 0 0 4px #9EF01A}
 @media (max-width:640px){
 #evnav .ev-in{padding:6px 12px;gap:4px}
 #evnav .ev-gs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:4px;padding-bottom:4px}
@@ -88,7 +88,7 @@ ul,ol{padding-left:22px}li{margin:4px 0}
 #evnav .ev-p,#evnav .ev-g:last-child .ev-p{top:auto;left:12px;right:12px;min-width:0;margin-top:6px}
 #evnav a.ev-tab{order:1;font-size:13px;min-height:40px;padding:6px 12px}
 #evnav .ev-gs{order:2}}
-body::before{background:#1A1612!important}
+body::before{background:#0E1210!important}
 </style>
 <style id="fg-logo">#evnav a.evb{gap:8px}#evnav a.evb img{display:block;height:auto;max-width:none}#evnav .evb-mk{width:24px}#evnav .evb-wm{width:96px}#evnav .evb-sub{font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;font-size:12px;font-weight:400;color:#9E9384;border-left:1px solid #3A322A;padding-left:8px}@media(max-width:520px){#evnav .evb-sub{display:none}}</style><nav id="evnav" aria-label="เมนูหลัก"><div class="ev-in"><a class="evb" href="index.html#overview" aria-label="Flash Green · Solar Dealer Engine"><img class="evb-mk" src="brand/flashgreen-mark-transparent.png" alt="" width="24" height="28"><img class="evb-wm" src="brand/flashgreen-wordmark-light.png" alt="FLASH GREEN" width="96" height="20"><span class="evb-sub">Solar Dealer Engine</span></a><div class="ev-gs">
 <details class="ev-g"><summary>ภาพรวม</summary><div class="ev-p">
@@ -129,12 +129,12 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <style id="rq-css">
 .rq-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
 .rq-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;font:inherit;font-weight:600;text-decoration:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);cursor:pointer}
-.rq-btn.pri{background:#FFB547;color:#1A1612;border-color:#FFB547}
+.rq-btn.pri{background:#9EF01A;color:#0E1210;border-color:#9EF01A}
 .rq-prog{font-size:14px;color:var(--muted)}
 .rq-ban{margin:0 0 16px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);line-height:1.55;font-size:14.5px}
 .rq-ban.ok{background:var(--limebg)}
 .rq-cat{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin:0 0 18px;padding:6px 0 14px;min-width:0}
-.rq-cat>h3{margin:0;padding:14px 16px 4px;font-family:Mitr,"IBM Plex Sans Thai Looped",sans-serif;font-weight:500;font-size:19px}
+.rq-cat>h3{margin:0;padding:14px 16px 4px;font-family:'Space Grotesk',"IBM Plex Sans Thai Looped",sans-serif;font-weight:500;font-size:19px}
 .rq-cat>h3 span{font-size:13px;font-weight:400;color:var(--muted);margin-left:8px}
 .rq-list{list-style:none;margin:0;padding:6px 10px;display:grid;gap:8px}
 .rq-it{border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
@@ -142,7 +142,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 .rq-it label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;cursor:pointer;line-height:1.55}
 .rq-it input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;accent-color:var(--blue)}
 .rq-it.done .rq-t b{text-decoration:line-through;opacity:.7}
-.rq-t b{font-family:Mitr,"IBM Plex Sans Thai Looped",sans-serif;font-weight:500}
+.rq-t b{font-family:'Space Grotesk',"IBM Plex Sans Thai Looped",sans-serif;font-weight:500}
 .rq-t small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
 .rq-lv{display:inline-block;margin-right:6px}
 .rq-note{width:100%;box-sizing:border-box;margin:8px 0 0;min-height:42px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px}
@@ -171,7 +171,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <div class="rq-bar"><a class="rq-btn" href="ceo-checklist.html">← เช็กลิสต์สำหรับ CEO</a><a class="rq-btn" href="plan-2027.html">เปิดแผนชิงตลาด 2027</a><button type="button" class="rq-btn pri" id="rq-copy">คัดลอกสรุปส่งกลับ</button><span class="rq-prog" id="rq-prog" aria-live="polite"></span></div>
 <div class="rq-ban" id="rq-ban" role="status">กำลังเชื่อมต่อที่เก็บร่วมของทีม…</div>
 <div class="box"><ul>
-<li>🔴 ขอก่อน (ใช้รันโมเดลใหม่) · 🟡 ภายใน 2 สัปดาห์ (ใช้ทำคอนเทนต์ สคริปต์ เอกสารดีลเลอร์) · 🟢 มีแล้วแผนแม่นขึ้น</li>
+<li><span class="fg-dot fg-dot--err" aria-label="unconfirmed"></span> ขอก่อน (ใช้รันโมเดลใหม่) · <span class="fg-dot fg-dot--est" aria-label="estimate"></span> ภายใน 2 สัปดาห์ (ใช้ทำคอนเทนต์ สคริปต์ เอกสารดีลเลอร์) · <span class="fg-dot fg-dot--ok" aria-label="verified"></span> มีแล้วแผนแม่นขึ้น</li>
 <li>แต่ละหมวดมีช่องวางลิงก์ Google Drive ของตัวเอง: อัปโหลดไฟล์ขึ้น Drive ก่อน ตั้งสิทธิ์ให้คนที่ส่งลิงก์นี้ให้คุณเปิดได้ แล้วค่อยวางลิงก์</li>
 <li>อย่ากรอกรหัสผ่าน เลขบัญชี หรือเลขบัตรในหน้านี้ ผู้ที่เปิดอาร์ติแฟกต์นี้ได้อาจเห็นสิ่งที่กรอก</li>
 </ul></div>
@@ -181,7 +181,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <textarea class="rq-sum" id="rq-sum" readonly hidden aria-label="สรุปที่จะส่งกลับ"></textarea>
 </main>
 <script>(function(){
-var CATS=[{"id": "fin", "e": "💰", "t": "การเงินและงบ", "items": [{"id": "q01", "lv": 1, "t": "งบการตลาดปี 2570 เป็นบาท", "d": "ใช้แบ่งสัดส่วนงบ และคำนวณจำนวนระบบที่ต้องขายให้คุ้ม"}, {"id": "q02", "lv": 1, "t": "ต้นทุนต่อระบบ (ขนาดที่ขายหลัก เช่น 5 kW)", "d": "ใช้หากำไรต่อระบบ และเทียบกับจุดคุ้มทุน 374 ระบบ"}, {"id": "q03", "lv": 1, "t": "ราคาขายถึงมือดีลเลอร์ และราคาแนะนำถึงลูกค้า", "d": "ใช้เช็กเพดาน 140,000 บาท/5 kW และส่วนต่างของร้าน"}]}, {"id": "stock", "e": "📦", "t": "สต็อกและการส่งของ", "items": [{"id": "q04", "lv": 1, "t": "ปริมาณสต็อกที่มี และที่สั่งได้ก่อนช่วงติดตั้งหนัก ก.พ.–ก.ย.", "d": "ใช้คำนวณเงินหมุนเวียนและกันของขาดตลาด"}, {"id": "q10", "lv": 2, "t": "ระยะเวลาส่งของจากสั่งซื้อถึงร้าน และศักยภาพทีมติดตั้ง/บริการหลังการขาย", "d": ""}]}, {"id": "prod", "e": "🔧", "t": "ข้อมูลสินค้า", "items": [{"id": "q06", "lv": 2, "t": "ข้อมูลสินค้า", "d": "รุ่นและยี่ห้อแผง กำลังวัตต์ อินเวอร์เตอร์ (และแบตเตอรี่ถ้ามี) · ประกันสินค้าและประกันการติดตั้งกี่ปี · ภาพถ่ายจริงและเอกสารสเปก"}]}, {"id": "cert", "e": "📜", "t": "มาตรฐานและเอกสารรับรอง", "items": [{"id": "q07", "lv": 2, "t": "เอกสารรับรองมาตรฐาน", "d": "ใบรับรอง มอก. ของแผงและอุปกรณ์ · สถานะของอินเวอร์เตอร์ว่าอยู่ในรายชื่อที่การไฟฟ้ารับเชื่อมต่อหรือยัง (ผู้วางแผนยังไม่ได้ยืนยันกับหน่วยงาน ต้องใช้เอกสารจริงของบริษัท)"}]}, {"id": "deal", "e": "🤝", "t": "ดีลเลอร์และผ่อนจ่าย", "items": [{"id": "q08", "lv": 2, "t": "เงื่อนไขดีลเลอร์", "d": "ส่วนแบ่งกำไรร้านที่เสนอ วงเงินเครดิต เงื่อนไขจ่ายเงิน · ยอดสั่งขั้นต่ำ ส่วนลดตามปริมาณ · ใครเป็นผู้ติดตั้งและรับประกัน"}, {"id": "q09", "lv": 2, "t": "ข้อตกลงผ่อนจ่ายกับสถาบันการเงิน", "d": "แผนบอกว่าต้องลงนามภายใน 15 ธ.ค. ตอนนี้ถึงขั้นไหนแล้ว ใครเป็นคู่สัญญา"}, {"id": "q11", "lv": 3, "t": "รายชื่อดีลเลอร์ที่เคยทำงานด้วยอยู่แล้ว และยอดขายย้อนหลัง", "d": "ใช้เทียบกับกรวยร้าน 673 → 25 ร้านที่แผนสมมติไว้"}]}, {"id": "mkt", "e": "🏁", "t": "ตลาดและแบรนด์", "items": [{"id": "q12", "lv": 3, "t": "คู่แข่งที่บริษัทเห็นว่าสำคัญที่สุด 3 เจ้า", "d": ""}, {"id": "q13", "lv": 3, "t": "ไฟล์แบรนด์: โลโก้ สี ฟอนต์ น้ำเสียงที่ใช้ และคำที่ห้ามพูด", "d": ""}]}, {"id": "team", "e": "👤", "t": "ทีมและการตัดสินใจ", "items": [{"id": "q14", "lv": 3, "t": "ผู้ตัดสินใจและวงเงินอนุมัติ", "d": "ใครเซ็นงบการตลาด ใครอนุมัติเอเจนซีและ KOL"}, {"id": "q15", "lv": 3, "t": "ข้อมูลที่ใช้ร่วมกับบริษัทพี่น้องฝั่ง EV ได้", "d": "เช่น ฐานลูกค้า ทีมขาย ช่องทาง"}, {"id": "q16", "lv": 3, "t": "เป้าที่บอร์ดคาดหวังจริง ๆ ปี 2570", "d": "กี่ระบบ รายได้เท่าไร · แผนตอนนี้ตั้งเป็นกรณีกลาง ไม่ใช่เพดาน"}]}, {"id": "ans", "e": "✅", "t": "ตอบคำถามแผน", "items": [{"id": "q05", "lv": 1, "t": "จะส่งข้อมูลระดับ 🔴 ได้เมื่อไร", "d": "ใส่วันที่ในช่องหมายเหตุ"}, {"id": "q17", "lv": 1, "t": "เห็นด้วยกับ 7 เรื่องที่ขอตัดสินใจกี่ข้อ ข้อไหนอยากปรับ", "d": "ดูหัวข้อ 9 ของแผน 2027 แล้วเขียนสั้น ๆ ในช่องหมายเหตุ", "href": "plan-2027.html"}]}];
+var CATS=[{"id": "fin", "e": "info", "t": "การเงินและงบ", "items": [{"id": "q01", "lv": 1, "t": "งบการตลาดปี 2570 เป็นบาท", "d": "ใช้แบ่งสัดส่วนงบ และคำนวณจำนวนระบบที่ต้องขายให้คุ้ม"}, {"id": "q02", "lv": 1, "t": "ต้นทุนต่อระบบ (ขนาดที่ขายหลัก เช่น 5 kW)", "d": "ใช้หากำไรต่อระบบ และเทียบกับจุดคุ้มทุน 374 ระบบ"}, {"id": "q03", "lv": 1, "t": "ราคาขายถึงมือดีลเลอร์ และราคาแนะนำถึงลูกค้า", "d": "ใช้เช็กเพดาน 140,000 บาท/5 kW และส่วนต่างของร้าน"}]}, {"id": "stock", "e": "info", "t": "สต็อกและการส่งของ", "items": [{"id": "q04", "lv": 1, "t": "ปริมาณสต็อกที่มี และที่สั่งได้ก่อนช่วงติดตั้งหนัก ก.พ.–ก.ย.", "d": "ใช้คำนวณเงินหมุนเวียนและกันของขาดตลาด"}, {"id": "q10", "lv": 2, "t": "ระยะเวลาส่งของจากสั่งซื้อถึงร้าน และศักยภาพทีมติดตั้ง/บริการหลังการขาย", "d": ""}]}, {"id": "prod", "e": "info", "t": "ข้อมูลสินค้า", "items": [{"id": "q06", "lv": 2, "t": "ข้อมูลสินค้า", "d": "รุ่นและยี่ห้อแผง กำลังวัตต์ อินเวอร์เตอร์ (และแบตเตอรี่ถ้ามี) · ประกันสินค้าและประกันการติดตั้งกี่ปี · ภาพถ่ายจริงและเอกสารสเปก"}]}, {"id": "cert", "e": "info", "t": "มาตรฐานและเอกสารรับรอง", "items": [{"id": "q07", "lv": 2, "t": "เอกสารรับรองมาตรฐาน", "d": "ใบรับรอง มอก. ของแผงและอุปกรณ์ · สถานะของอินเวอร์เตอร์ว่าอยู่ในรายชื่อที่การไฟฟ้ารับเชื่อมต่อหรือยัง (ผู้วางแผนยังไม่ได้ยืนยันกับหน่วยงาน ต้องใช้เอกสารจริงของบริษัท)"}]}, {"id": "deal", "e": "info", "t": "ดีลเลอร์และผ่อนจ่าย", "items": [{"id": "q08", "lv": 2, "t": "เงื่อนไขดีลเลอร์", "d": "ส่วนแบ่งกำไรร้านที่เสนอ วงเงินเครดิต เงื่อนไขจ่ายเงิน · ยอดสั่งขั้นต่ำ ส่วนลดตามปริมาณ · ใครเป็นผู้ติดตั้งและรับประกัน"}, {"id": "q09", "lv": 2, "t": "ข้อตกลงผ่อนจ่ายกับสถาบันการเงิน", "d": "แผนบอกว่าต้องลงนามภายใน 15 ธ.ค. ตอนนี้ถึงขั้นไหนแล้ว ใครเป็นคู่สัญญา"}, {"id": "q11", "lv": 3, "t": "รายชื่อดีลเลอร์ที่เคยทำงานด้วยอยู่แล้ว และยอดขายย้อนหลัง", "d": "ใช้เทียบกับกรวยร้าน 673 → 25 ร้านที่แผนสมมติไว้"}]}, {"id": "mkt", "e": "info", "t": "ตลาดและแบรนด์", "items": [{"id": "q12", "lv": 3, "t": "คู่แข่งที่บริษัทเห็นว่าสำคัญที่สุด 3 เจ้า", "d": ""}, {"id": "q13", "lv": 3, "t": "ไฟล์แบรนด์: โลโก้ สี ฟอนต์ น้ำเสียงที่ใช้ และคำที่ห้ามพูด", "d": ""}]}, {"id": "team", "e": "info", "t": "ทีมและการตัดสินใจ", "items": [{"id": "q14", "lv": 3, "t": "ผู้ตัดสินใจและวงเงินอนุมัติ", "d": "ใครเซ็นงบการตลาด ใครอนุมัติเอเจนซีและ KOL"}, {"id": "q15", "lv": 3, "t": "ข้อมูลที่ใช้ร่วมกับบริษัทพี่น้องฝั่ง EV ได้", "d": "เช่น ฐานลูกค้า ทีมขาย ช่องทาง"}, {"id": "q16", "lv": 3, "t": "เป้าที่บอร์ดคาดหวังจริง ๆ ปี 2570", "d": "กี่ระบบ รายได้เท่าไร · แผนตอนนี้ตั้งเป็นกรณีกลาง ไม่ใช่เพดาน"}]}, {"id": "ans", "e": "ok", "t": "ตอบคำถามแผน", "items": [{"id": "q05", "lv": 1, "t": "จะส่งข้อมูลระดับ [Priority 1] ได้เมื่อไร", "d": "ใส่วันที่ในช่องหมายเหตุ"}, {"id": "q17", "lv": 1, "t": "เห็นด้วยกับ 7 เรื่องที่ขอตัดสินใจกี่ข้อ ข้อไหนอยากปรับ", "d": "ดูหัวข้อ 9 ของแผน 2027 แล้วเขียนสั้น ๆ ในช่องหมายเหตุ", "href": "plan-2027.html"}]}];
 var LS="ceo-req-v1";
 var OK_HOSTS={"drive.google.com":1,"docs.google.com":1,"drive.usercontent.google.com":1};
 var state={items:{},drive:{}};
@@ -204,11 +204,11 @@ function pushItem(id){var it=item(id);writeDoc("requests/"+id,{done:!!it.done,no
 function pushDrive(cid){writeDoc("drive/"+cid,{links:links(cid).slice(0,20),t:Date.now()})}
 var els={};
 function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
-var LV={1:"\ud83d\udd34",2:"\ud83d\udfe1",3:"\ud83d\udfe2"};
+var LV={1:"err",2:"warn",3:"ok"};
 function build(){
  var root=$("rq-root");
  CATS.forEach(function(c){
-  var sec=mk("section","rq-cat");var h=mk("h3",null,c.e+" "+c.t);var cnt=mk("span",null,"");h.appendChild(cnt);sec.appendChild(h);
+  var sec=mk("section","rq-cat");var h=mk("h3",null,c.t);h.insertBefore(mk("span","fg-dot fg-dot--"+c.e),h.firstChild);var cnt=mk("span",null,"");h.appendChild(cnt);sec.appendChild(h);
   var ul=mk("ul","rq-list");
   c.items.forEach(function(x){
    var li=mk("li","rq-it");var lab=mk("label");var cb=mk("input");cb.type="checkbox";
@@ -223,7 +223,7 @@ function build(){
    els[x.id]={li:li,cb:cb,nt:nt};ul.appendChild(li);
   });
   sec.appendChild(ul);
-  var dv=mk("div","rq-drive");dv.appendChild(mk("h4",null,"\ud83d\udcc1 แนบไฟล์ Google Drive ของหมวดนี้"));
+  var dv=mk("div","rq-drive");dv.appendChild(mk("h4",null,"แนบไฟล์ Google Drive ของหมวดนี้"));
   var lu=mk("ul","rq-links");dv.appendChild(lu);
   var ad=mk("div","rq-add");var ui=mk("input");ui.type="url";ui.placeholder="วางลิงก์ https://drive.google.com/...";ui.setAttribute("aria-label","ลิงก์ Drive หมวด "+c.t);
   var li2=mk("input","lbl");li2.type="text";li2.maxLength=80;li2.placeholder="ชื่อไฟล์ (ไม่บังคับ)";li2.setAttribute("aria-label","ชื่อไฟล์");
@@ -292,5 +292,5 @@ try{
  }).catch(function(){localMode()})}
 }catch(e){localMode()}
 })();</script>
-<script src="assets/lang-switch.js" defer></script>
+<script src="assets/lang-switch.js?v=3" defer></script>
 </body>

@@ -4,13 +4,13 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&family=Mitr:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-:root{--bg:#F6F2EC;--surface:#FFFFFF;--ink:#1A1612;--muted:#5E5348;--line:#E0D6C8;--blue:#0F766E;--blue-ink:#0E6B64;--lime:#8F4500;--limebg:#FFEFD6;--asph:#1E1914;
-  --hl:#FFB547;--navb:#FFB547;--onhl:#1A1612;--heroink:#FFFFFF;--herotext:#E8DFD2;--herosub:#D6C9B6;
-  --fh:'Mitr',system-ui,sans-serif;--fb:'IBM Plex Sans Thai Looped','IBM Plex Sans Thai',system-ui,sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A1612;--surface:#1E1A15;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--blue-ink:#2DD4BF;--lime:#FFB547;--limebg:#33230F;--asph:#0E0B08;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1A1612;--surface:#1E1A15;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--blue-ink:#2DD4BF;--lime:#FFB547;--limebg:#33230F;--asph:#0E0B08;color-scheme:dark}
+:root{--bg:#F6F2EC;--surface:#FFFFFF;--ink:#0E1210;--muted:#5E5348;--line:#E0D6C8;--blue:#0F766E;--blue-ink:#0E6B64;--lime:#8F4500;--limebg:#FFEFD6;--asph:#151B18;
+  --hl:#9EF01A;--navb:#9EF01A;--onhl:#0E1210;--heroink:#FFFFFF;--herotext:#E8DFD2;--herosub:#D6C9B6;
+  --fh:'Space Grotesk',system-ui,sans-serif;--fb:'IBM Plex Sans Thai Looped','IBM Plex Sans Thai',system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1210;--surface:#151B18;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--blue-ink:#2DD4BF;--lime:#9EF01A;--limebg:#33230F;--asph:#0E1210;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1210;--surface:#151B18;--ink:#F3EDE4;--muted:#BDB0A0;--line:#3A3128;--blue:#2DD4BF;--blue-ink:#2DD4BF;--lime:#9EF01A;--limebg:#33230F;--asph:#0E1210;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--fb);overflow-wrap:break-word}
@@ -40,7 +40,7 @@ a{color:var(--blue-ink)}
 .st span{display:block;font-size:13px;line-height:1.5;color:var(--herosub);margin-top:4px}
 .st .ref a{color:var(--herosub)}
 .ailabel{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:16px;font-size:12px;line-height:1.4;color:var(--herotext);background:rgba(14,11,8,.72);border:1px solid rgba(255,255,255,.18);padding:3px 10px;border-radius:999px}
-.road{height:6px;background:repeating-linear-gradient(90deg,#FFB547 0 48px,transparent 48px 84px)}
+.road{height:6px;background:repeating-linear-gradient(90deg,#9EF01A 0 48px,transparent 48px 84px)}
 @media (max-width:720px){.hero::before{background:linear-gradient(180deg,rgba(14,11,8,.9) 0%,rgba(14,11,8,.8) 100%)}.hero-in{padding-top:40px;padding-bottom:56px}}
 
 /* ===== page ===== */
@@ -171,7 +171,7 @@ footer.foot{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inse
 
 @media print{
   .toc{display:none}
-  .hero{background:#1E1914 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .hero{background:#151B18 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .sec{break-inside:auto}
   .card,.kpi,.tw,figure.chart{break-inside:avoid}
   .tw{overflow:visible}
@@ -179,29 +179,29 @@ footer.foot{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inse
 }
 </style>
 <!--NAV--><!--evnav--><style id="ev-nav">/* ev-nav.css — เมนูกลุ่มแบบเดียวกับ AI Dealer Engine (บริษัทในเครือ) · ใช้ทุกหน้าใน artifact */
-#evnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:1000;background:#1A1612;border-bottom:2px solid #FFB547;font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;max-width:100%}
+#evnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:1000;background:#0E1210;border-bottom:2px solid #9EF01A;font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;max-width:100%}
 #evnav .ev-in{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;max-width:1180px;margin:0 auto;padding:6px max(16px, env(safe-area-inset-right,0px)) 6px max(16px, env(safe-area-inset-left,0px))}
 #evnav a{flex:none;display:flex;align-items:center;min-height:40px;color:#D8CDBE;text-decoration:none;font-size:14px;line-height:1.25;padding:8px 12px;border-radius:10px;white-space:nowrap;border:1px solid transparent;background:none}
-#evnav a.evb{font-family:Mitr,sans-serif;font-weight:500;color:#fff;padding-left:0;font-size:15px;gap:6px}
-#evnav a.evb b{color:#FFB547}
+#evnav a.evb{font-family:'Space Grotesk',sans-serif;font-weight:500;color:#fff;padding-left:0;font-size:15px;gap:6px}
+#evnav a.evb b{color:#9EF01A}
 #evnav .ev-gs{display:flex;flex-wrap:wrap;gap:6px}
 #evnav details{position:relative}
 #evnav summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid #3A3128;color:#D8CDBE;font-size:14px;line-height:1.25;white-space:nowrap;user-select:none}
 #evnav summary::-webkit-details-marker{display:none}
 #evnav summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
 #evnav details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
-#evnav summary:hover,#evnav details[open]>summary{color:#fff;border-color:#FFB547}
-#evnav .cur>summary{background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600}
-#evnav a:focus-visible,#evnav summary:focus-visible{outline:3px solid #FFB547;outline-offset:2px}
-#evnav .ev-p{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;display:grid;gap:2px;padding:6px;background:#1E1A15;border:1px solid #FFB547;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.38);z-index:1001}
+#evnav summary:hover,#evnav details[open]>summary{color:#fff;border-color:#9EF01A}
+#evnav .cur>summary{background:#9EF01A;border-color:#9EF01A;color:#0E1210;font-weight:600}
+#evnav a:focus-visible,#evnav summary:focus-visible{outline:3px solid #9EF01A;outline-offset:2px}
+#evnav .ev-p{position:absolute;top:calc(100% + 6px);left:0;min-width:240px;display:grid;gap:2px;padding:6px;background:#151B18;border:1px solid #9EF01A;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.38);z-index:1001}
 #evnav .ev-g:last-child .ev-p{left:auto;right:0}
 #evnav .ev-p a{border-radius:8px;padding:10px 12px}
 #evnav .ev-p a:hover{background:#2E271F;color:#fff}
-#evnav .ev-p a[aria-current=page]{background:#FFB547;color:#1A1612;font-weight:600}
+#evnav .ev-p a[aria-current=page]{background:#9EF01A;color:#0E1210;font-weight:600}
 #evnav .ev-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-#evnav a.ev-tab{margin-left:auto;background:#FFB547;border-color:#FFB547;color:#1A1612;font-weight:600;border-radius:999px;padding:8px 16px}
-#evnav a.ev-tab:hover{background:#FFC873;color:#1A1612}
-#evnav a.ev-tab[aria-current=page]{box-shadow:0 0 0 2px #1A1612,0 0 0 4px #FFB547}
+#evnav a.ev-tab{margin-left:auto;background:#9EF01A;border-color:#9EF01A;color:#0E1210;font-weight:600;border-radius:999px;padding:8px 16px}
+#evnav a.ev-tab:hover{background:#FFC873;color:#0E1210}
+#evnav a.ev-tab[aria-current=page]{box-shadow:0 0 0 2px #0E1210,0 0 0 4px #9EF01A}
 @media (max-width:640px){
 #evnav .ev-in{padding:6px 12px;gap:4px}
 #evnav .ev-gs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:4px;padding-bottom:4px}
@@ -211,9 +211,9 @@ footer.foot{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inse
 #evnav .ev-p,#evnav .ev-g:last-child .ev-p{top:auto;left:12px;right:12px;min-width:0;margin-top:6px}
 #evnav a.ev-tab{order:1;font-size:13px;min-height:40px;padding:6px 12px}
 #evnav .ev-gs{order:2}}
-body::before{background:#1A1612!important}
+body::before{background:#0E1210!important}
 </style>
-<style id="fg-logo">#evnav a.evb{gap:8px}#evnav a.evb img{display:block;height:auto;max-width:none}#evnav .evb-mk{width:24px}#evnav .evb-wm{width:96px}#evnav .evb-sub{font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;font-size:12px;font-weight:400;color:#9E9384;border-left:1px solid #3A322A;padding-left:8px}@media(max-width:520px){#evnav .evb-sub{display:none}}</style><link rel="stylesheet" href="assets/fg-brand.css">
+<style id="fg-logo">#evnav a.evb{gap:8px}#evnav a.evb img{display:block;height:auto;max-width:none}#evnav .evb-mk{width:24px}#evnav .evb-wm{width:96px}#evnav .evb-sub{font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;font-size:12px;font-weight:400;color:#9E9384;border-left:1px solid #3A322A;padding-left:8px}@media(max-width:520px){#evnav .evb-sub{display:none}}</style><link rel="stylesheet" href="assets/fg-brand.css?v=3">
 <nav id="evnav" aria-label="เมนูหลัก"><div class="ev-in"><a class="evb" href="index.html#overview" aria-label="Flash Green · Solar Dealer Engine"><img class="evb-mk" src="brand/flashgreen-mark-transparent.png" alt="" width="24" height="28"><img class="evb-wm" src="brand/flashgreen-wordmark-light.png" alt="FLASH GREEN" width="96" height="20"><span class="evb-sub">Solar Dealer Engine</span></a><div class="ev-gs">
 <details class="ev-g"><summary>ภาพรวม</summary><div class="ev-p">
 <a href="index.html#overview">หน้าแรก</a>
@@ -252,7 +252,7 @@ ds.forEach(function(d){d.classList.toggle("cur",!!cur&&d.contains(cur))});shut(n
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mark);else mark();window.addEventListener("hashchange",mark);n.addEventListener("click",function(e){if(e.target.closest(".ev-p a"))setTimeout(function(){shut(null)},0)})})();</script><!--/evnav--><section id="cover" class="hero" aria-labelledby="cover-h">
   <img class="bgimg" src="hero/solar-hero-shareholder-rooftop-day-16x9.jpg" alt="ภาพประกอบหลังคาบ้านติดแผงโซลาร์" width="1600" height="900">
   <div class="hero-in">
-    <span class="kick">⚡ Board Pack · ฉบับ 1.0 · 30 พ.ย. 2569</span>
+    <span class="kick"> Board Pack · ฉบับ 1.0 · 30 พ.ย. 2569</span>
     <h1 id="cover-h">แผนขยาย<em>เครือข่าย<t-nw>ดีลเลอร์</t-nw></em> <t-nw>โซลาร์เซลล์</t-nw> 2570</h1>
     <p><strong>เอกสารสำหรับผู้ถือหุ้นและคณะกรรมการ</strong> · แผนเพิ่มยอดขายแผงโซลาร์ผ่านเครือข่าย<t-nw>ดีลเลอร์</t-nw>ของผู้นำเข้าในไทย ช่วง ธ.ค. 2569 – ธ.ค. 2570</p>
     <p class="ver">ฉบับ 1.0 · 30 พ.ย. 2569 · ตัวเลขทุกตัวโยงไปยังแหล่งในภาคผนวก</p>
@@ -300,9 +300,9 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     <div class="card">
       <h3>ความเสี่ยงหลัก 3 ข้อ และทางกัน</h3>
       <ul class="clean">
-        <li><strong>ชื่อเสียงจากงานติดตั้ง</strong> — สคบ. รับเรื่องร้องเรียนโซลาร์ 156 เรื่อง <span class="cf li">☑️ น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-10">10</a></sup> · ทางกัน: <t-nw>ดีลเลอร์</t-nw>รับรอง สัญญามาตรฐาน และรูปหน้างานทุกงาน (C1 C3 C7)</li>
+        <li><strong>ชื่อเสียงจากงานติดตั้ง</strong> — สคบ. รับเรื่องร้องเรียนโซลาร์ 156 เรื่อง <span class="cf li"> น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-10">10</a></sup> · ทางกัน: <t-nw>ดีลเลอร์</t-nw>รับรอง สัญญามาตรฐาน และรูปหน้างานทุกงาน (C1 C3 C7)</li>
         <li><strong>กรณีกลางยังไม่คุ้มทุนใน 12 เดือน</strong> — ทางกัน: ด่านทบทวนทุกไตรมาส สิ้นเดือนที่ 3 ต้องมี<t-nw>ดีลเลอร์</t-nw> 7 ราย ขายสะสม 15 ระบบ ถ้าต่ำกว่ากรณีต่ำ (4 ระบบ) ให้หยุดขยายงบ<sup class="ref" data-nc="ref"><a href="#src-30">30</a></sup></li>
-        <li><strong>โครงการรัฐเดินช้า</strong> — ลงทะเบียนเงินอุดหนุนแล้ว 7.6% และปิดรับ 31 ม.ค. 2570 <span class="cf one">⚠️ แหล่งเดียว</span><sup class="ref" data-nc="ref"><a href="#src-7">7</a>,<a href="#src-11">11</a></sup> · ทางกัน: ขายคู่สิทธิลดหย่อนภาษีไม่เกิน 200,000 ฿ (ถึง 31 ธ.ค. 2571) และสินเชื่อแบงก์รัฐ 2.5%<sup class="ref" data-nc="ref"><a href="#src-12">12</a>,<a href="#src-8">8</a></sup></li>
+        <li><strong>โครงการรัฐเดินช้า</strong> — ลงทะเบียนเงินอุดหนุนแล้ว 7.6% และปิดรับ 31 ม.ค. 2570 <span class="cf one"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> แหล่งเดียว</span><sup class="ref" data-nc="ref"><a href="#src-7">7</a>,<a href="#src-11">11</a></sup> · ทางกัน: ขายคู่สิทธิลดหย่อนภาษีไม่เกิน 200,000 ฿ (ถึง 31 ธ.ค. 2571) และสินเชื่อแบงก์รัฐ 2.5%<sup class="ref" data-nc="ref"><a href="#src-12">12</a>,<a href="#src-8">8</a></sup></li>
       </ul>
     </div>
   </div>
@@ -316,18 +316,18 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   <div class="grid2">
     <div class="card">
       <h3>ขนาดตลาด</h3>
-      <figure class="chart"><svg viewBox="0 0 400 224" role="img" aria-labelledby="ch1-t ch1-d"><title id="ch1-t">ขนาดรูฟท็อปไทย เทียบกับเป้าในร่าง PDP 2026 (หน่วยกิกะวัตต์)</title><desc id="ch1-d">ภาคบ้าน 1.38 GW ปี 2568 · ทั้งประเทศราว 3.3 GW สิ้นปี 2567 · เป้า 10 GW · คนละนิยาม ห้ามนำมาบวกกัน</desc><g data-nc="axis"><line class="c-ax" x1="8.0" y1="14" x2="8.0" y2="170"/><text class="c-axt" x="8.0" y="186" text-anchor="middle">0</text><line class="c-ax" x1="68.0" y1="14" x2="68.0" y2="170"/><text class="c-axt" x="68.0" y="186" text-anchor="middle">2</text><line class="c-ax" x1="128.0" y1="14" x2="128.0" y2="170"/><text class="c-axt" x="128.0" y="186" text-anchor="middle">4</text><line class="c-ax" x1="188.0" y1="14" x2="188.0" y2="170"/><text class="c-axt" x="188.0" y="186" text-anchor="middle">6</text><line class="c-ax" x1="248.0" y1="14" x2="248.0" y2="170"/><text class="c-axt" x="248.0" y="186" text-anchor="middle">8</text><line class="c-ax" x1="308.0" y1="14" x2="308.0" y2="170"/><text class="c-axt" x="308.0" y="186" text-anchor="middle">10</text></g><text class="c-ttl" x="8" y="210">กิกะวัตต์ (GW)</text><text class="c-lbl" x="8" y="30">ภาคบ้าน · ปี 2568 (ประเมินจากดาวเทียม)</text><rect class="c-mut" x="8" y="38" width="41.4" height="20" rx="4"/><text class="c-val" x="55.4" y="53">1.38 GW</text><text class="c-lbl" x="8" y="82">ทั้งประเทศ บ้าน + พาณิชย์ · สิ้นปี 2567</text><rect class="c-blue" x="8" y="90" width="99.0" height="20" rx="4"/><text class="c-val" x="113.0" y="105">~3.3 GW</text><text class="c-lbl" x="8" y="134">เป้าในร่าง PDP 2026</text><rect class="c-lime" x="8" y="142" width="300.0" height="20" rx="4"/><text class="c-val" x="314.0" y="157">10 GW</text></svg><figcaption>ภาคบ้าน <span class="cf one">⚠️ แหล่งเดียว</span> · ทั้งประเทศและเป้า <span class="cf ok">✅ ยืนยันแล้ว</span> · แต่ละแท่งคนละนิยามและคนละปี ใช้ดูขนาดเท่านั้น ห้ามนำมาบวกหรือลบกัน<sup class="ref" data-nc="ref"><a href="#src-1">1</a>,<a href="#src-3">3</a></sup></figcaption></figure>
+      <figure class="chart"><svg viewBox="0 0 400 224" role="img" aria-labelledby="ch1-t ch1-d"><title id="ch1-t">ขนาดรูฟท็อปไทย เทียบกับเป้าในร่าง PDP 2026 (หน่วยกิกะวัตต์)</title><desc id="ch1-d">ภาคบ้าน 1.38 GW ปี 2568 · ทั้งประเทศราว 3.3 GW สิ้นปี 2567 · เป้า 10 GW · คนละนิยาม ห้ามนำมาบวกกัน</desc><g data-nc="axis"><line class="c-ax" x1="8.0" y1="14" x2="8.0" y2="170"/><text class="c-axt" x="8.0" y="186" text-anchor="middle">0</text><line class="c-ax" x1="68.0" y1="14" x2="68.0" y2="170"/><text class="c-axt" x="68.0" y="186" text-anchor="middle">2</text><line class="c-ax" x1="128.0" y1="14" x2="128.0" y2="170"/><text class="c-axt" x="128.0" y="186" text-anchor="middle">4</text><line class="c-ax" x1="188.0" y1="14" x2="188.0" y2="170"/><text class="c-axt" x="188.0" y="186" text-anchor="middle">6</text><line class="c-ax" x1="248.0" y1="14" x2="248.0" y2="170"/><text class="c-axt" x="248.0" y="186" text-anchor="middle">8</text><line class="c-ax" x1="308.0" y1="14" x2="308.0" y2="170"/><text class="c-axt" x="308.0" y="186" text-anchor="middle">10</text></g><text class="c-ttl" x="8" y="210">กิกะวัตต์ (GW)</text><text class="c-lbl" x="8" y="30">ภาคบ้าน · ปี 2568 (ประเมินจากดาวเทียม)</text><rect class="c-mut" x="8" y="38" width="41.4" height="20" rx="4"/><text class="c-val" x="55.4" y="53">1.38 GW</text><text class="c-lbl" x="8" y="82">ทั้งประเทศ บ้าน + พาณิชย์ · สิ้นปี 2567</text><rect class="c-blue" x="8" y="90" width="99.0" height="20" rx="4"/><text class="c-val" x="113.0" y="105">~3.3 GW</text><text class="c-lbl" x="8" y="134">เป้าในร่าง PDP 2026</text><rect class="c-lime" x="8" y="142" width="300.0" height="20" rx="4"/><text class="c-val" x="314.0" y="157">10 GW</text></svg><figcaption>ภาคบ้าน <span class="cf one"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> แหล่งเดียว</span> · ทั้งประเทศและเป้า <span class="cf ok"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> ยืนยันแล้ว</span> · แต่ละแท่งคนละนิยามและคนละปี ใช้ดูขนาดเท่านั้น ห้ามนำมาบวกหรือลบกัน<sup class="ref" data-nc="ref"><a href="#src-1">1</a>,<a href="#src-3">3</a></sup></figcaption></figure>
     </div>
     <div class="card stack">
       <h3>ข้อเท็จจริงที่ใช้ตัดสินใจ</h3>
       <ul class="clean">
-        <li>เงินอุดหนุน 50,000 ฿ ต่อบ้าน 1,000,000 สิทธิ ลงทะเบียน 27 ต.ค. 2569 – 31 ม.ค. 2570 <span class="cf ok">✅ ยืนยันแล้ว</span><sup class="ref" data-nc="ref"><a href="#src-11">11</a></sup></li>
-        <li>ลงทะเบียนสำเร็จ 76,244 ราย (7.6%) เป็นเขต PEA 55,513 ราย และ MEA 20,731 ราย ณ 25 พ.ย. 2569 <span class="cf one">⚠️ แหล่งเดียว</span><sup class="ref" data-nc="ref"><a href="#src-7">7</a></sup></li>
-        <li>เพดานราคา 140,000 ฿ ต่อระบบ 5 kW หรือ 28,000 ฿/kWp ทั้งห่วงโซ่ต้องอยู่ใต้ราคานี้ <span class="cf ok">✅ ยืนยันแล้ว</span><sup class="ref" data-nc="ref"><a href="#src-5">5</a></sup></li>
-        <li>ขายไฟส่วนเกินคืน 2.20 ฿/หน่วย สำหรับระบบไม่เกิน 5 kW <span class="cf li">☑️ น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-13">13</a></sup> · อายุสัญญา 20 หรือ 10 ปี สองแหล่งขัดกัน<sup class="ref" data-nc="ref"><a href="#src-1">1</a>,<a href="#src-5">5</a></sup></li>
-        <li>สินเชื่อแบงก์รัฐ 2.5% ไม่เกิน 7 ปี <span class="cf ok">✅ ยืนยันแล้ว</span><sup class="ref" data-nc="ref"><a href="#src-8">8</a></sup> วงเงินรวม 75,000 ล้าน ฿ <span class="cf li">☑️ น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-9">9</a></sup></li>
-        <li>มอก. 61730 บังคับตั้งแต่ 30 ต.ค. 2569 มีใบอนุญาตแล้ว 259 ใบ <span class="cf ok">✅ ยืนยันแล้ว</span><sup class="ref" data-nc="ref"><a href="#src-6">6</a></sup></li>
-        <li>แผงที่นำเข้ามาจากจีน 99.3% ของมูลค่า (ม.ค.–ก.ค. 2569) <span class="cf li">☑️ น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-16">16</a></sup> · ราคานำเข้าคาดว่าขึ้น 9–15% <span class="cf li">☑️ น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-17">17</a></sup></li>
+        <li>เงินอุดหนุน 50,000 ฿ ต่อบ้าน 1,000,000 สิทธิ ลงทะเบียน 27 ต.ค. 2569 – 31 ม.ค. 2570 <span class="cf ok"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> ยืนยันแล้ว</span><sup class="ref" data-nc="ref"><a href="#src-11">11</a></sup></li>
+        <li>ลงทะเบียนสำเร็จ 76,244 ราย (7.6%) เป็นเขต PEA 55,513 ราย และ MEA 20,731 ราย ณ 25 พ.ย. 2569 <span class="cf one"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> แหล่งเดียว</span><sup class="ref" data-nc="ref"><a href="#src-7">7</a></sup></li>
+        <li>เพดานราคา 140,000 ฿ ต่อระบบ 5 kW หรือ 28,000 ฿/kWp ทั้งห่วงโซ่ต้องอยู่ใต้ราคานี้ <span class="cf ok"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> ยืนยันแล้ว</span><sup class="ref" data-nc="ref"><a href="#src-5">5</a></sup></li>
+        <li>ขายไฟส่วนเกินคืน 2.20 ฿/หน่วย สำหรับระบบไม่เกิน 5 kW <span class="cf li"> น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-13">13</a></sup> · อายุสัญญา 20 หรือ 10 ปี สองแหล่งขัดกัน<sup class="ref" data-nc="ref"><a href="#src-1">1</a>,<a href="#src-5">5</a></sup></li>
+        <li>สินเชื่อแบงก์รัฐ 2.5% ไม่เกิน 7 ปี <span class="cf ok"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> ยืนยันแล้ว</span><sup class="ref" data-nc="ref"><a href="#src-8">8</a></sup> วงเงินรวม 75,000 ล้าน ฿ <span class="cf li"> น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-9">9</a></sup></li>
+        <li>มอก. 61730 บังคับตั้งแต่ 30 ต.ค. 2569 มีใบอนุญาตแล้ว 259 ใบ <span class="cf ok"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> ยืนยันแล้ว</span><sup class="ref" data-nc="ref"><a href="#src-6">6</a></sup></li>
+        <li>แผงที่นำเข้ามาจากจีน 99.3% ของมูลค่า (ม.ค.–ก.ค. 2569) <span class="cf li"> น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-16">16</a></sup> · ราคานำเข้าคาดว่าขึ้น 9–15% <span class="cf li"> น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-17">17</a></sup></li>
       </ul>
     </div>
   </div>
@@ -367,7 +367,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
           </tbody>
         </table>
       </div>
-      <p class="small muted" style="margin-top:10px">ส่วนต่าง 17% มาจาก NREL สหรัฐ ปี 2559 <span class="cf one">⚠️ แหล่งเดียว</span> ส่วน 60% 12% 2,000 ฿ และ 2% เป็น <span class="cf as">สมมติฐาน</span><sup class="ref" data-nc="ref"><a href="#src-27">27</a>,<a href="#src-30">30</a></sup></p>
+      <p class="small muted" style="margin-top:10px">ส่วนต่าง 17% มาจาก NREL สหรัฐ ปี 2559 <span class="cf one"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> แหล่งเดียว</span> ส่วน 60% 12% 2,000 ฿ และ 2% เป็น <span class="cf as">สมมติฐาน</span><sup class="ref" data-nc="ref"><a href="#src-27">27</a>,<a href="#src-30">30</a></sup></p>
     </div>
     <div class="stack">
       <div class="card">
@@ -384,7 +384,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
             </tbody>
           </table>
         </div>
-        <p class="small muted" style="margin-top:10px">คืนทุน <span class="cf one">⚠️ แหล่งเดียว</span> ค่าผ่อน <span class="cf ok">✅ ยืนยันแล้ว</span> (คำนวณ) · กรณี A–C คืนทุน 3.3–5.0 ปี · ค่าไฟขึ้นลง ±20% คืนทุน 3.5–4.6 ปี<sup class="ref" data-nc="ref"><a href="#src-30">30</a>,<a href="#src-31">31</a>,<a href="#src-33">33</a></sup></p>
+        <p class="small muted" style="margin-top:10px">คืนทุน <span class="cf one"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> แหล่งเดียว</span> ค่าผ่อน <span class="cf ok"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> ยืนยันแล้ว</span> (คำนวณ) · กรณี A–C คืนทุน 3.3–5.0 ปี · ค่าไฟขึ้นลง ±20% คืนทุน 3.5–4.6 ปี<sup class="ref" data-nc="ref"><a href="#src-30">30</a>,<a href="#src-31">31</a>,<a href="#src-33">33</a></sup></p>
       </div>
       <div class="card">
         <h3>ต้นทุนหา<t-nw>ดีลเลอร์</t-nw>เทียบกำไรตลอดอายุ</h3>
@@ -427,7 +427,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
         <h3>ช่องทางหา lead ให้<t-nw>ดีลเลอร์</t-nw></h3>
         <ul class="clean small">
           <li><strong>YouTube</strong> รีวิวยาว ตอบคำถามเรื่องเงิน แล้วพาไปเครื่องคำนวณค่าไฟ</li>
-          <li><strong>TikTok KOL</strong> นำร่อง 3–5 คนจาก 20 คนที่จัดอันดับแล้ว วัดยอดวิวต่อบาท 2 สัปดาห์ · รูปแบบที่ได้ยอดสูงคือ "คุ้มไหม + บิลจริง" เช่น 1.4M วิว <span class="cf one">⚠️ แหล่งเดียว</span><sup class="ref" data-nc="ref"><a href="#src-28">28</a>,<a href="#src-32">32</a>,<a href="#src-34">34</a></sup></li>
+          <li><strong>TikTok KOL</strong> นำร่อง 3–5 คนจาก 20 คนที่จัดอันดับแล้ว วัดยอดวิวต่อบาท 2 สัปดาห์ · รูปแบบที่ได้ยอดสูงคือ "คุ้มไหม + บิลจริง" เช่น 1.4M วิว <span class="cf one"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> แหล่งเดียว</span><sup class="ref" data-nc="ref"><a href="#src-28">28</a>,<a href="#src-32">32</a>,<a href="#src-34">34</a></sup></li>
           <li><strong>Agency</strong> คัด 3 จาก 16 รายที่เปิดดูเว็บแล้ว ช่วยรัน<t-nw>แคมเปญ</t-nw>และ LINE OA · ยังไม่มีใบเสนอราคา<sup class="ref" data-nc="ref"><a href="#src-34">34</a></sup></li>
         </ul>
         <p class="small" style="margin-top:10px">เส้นทาง lead: คลิป → เครื่องคำนวณค่าไฟ → LINE OA และฐานข้อมูลกลาง → แบ่งตามพื้นที่ → <t-nw>ดีลเลอร์</t-nw>ใกล้บ้านโทรกลับภายใน 24 ชม.<sup class="ref" data-nc="ref"><a href="#src-32">32</a>,<a href="#src-34">34</a></sup></p>
@@ -436,7 +436,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   </div>
   <div class="note" style="margin-top:16px">
     <strong>บทบาทของ AI: เครื่องมือช่วย ไม่ใช่ตัวขาย</strong>
-    <p class="small" style="margin-top:4px">AI ร่าง คนตัดสิน ใช้กับงานที่ทำซ้ำ ได้แก่ คัดเกรด<t-nw>ดีลเลอร์</t-nw> ร่างข้อความทัก ทำใบเสนอราคาจากบิลค่าไฟ ตอบคำถามเทคนิคจากคู่มือใน LINE และแบ่ง lead ตามพื้นที่ (12 โมดูล เปิดทีละเฟส) งบในโมเดลคือ 10,000 ฿/เดือน ตัวอย่างต่างประเทศอ้างว่าลดเวลาออกแบบจาก 15 นาทีเหลือ 30 วินาที แต่ Aurora พบว่า 83% ของงานที่ใช้ AI ยังต้องให้คนแก้ <span class="cf one">⚠️ แหล่งเดียว</span><sup class="ref" data-nc="ref"><a href="#src-30">30</a>,<a href="#src-34">34</a>,<a href="#src-35">35</a></sup></p>
+    <p class="small" style="margin-top:4px">AI ร่าง คนตัดสิน ใช้กับงานที่ทำซ้ำ ได้แก่ คัดเกรด<t-nw>ดีลเลอร์</t-nw> ร่างข้อความทัก ทำใบเสนอราคาจากบิลค่าไฟ ตอบคำถามเทคนิคจากคู่มือใน LINE และแบ่ง lead ตามพื้นที่ (12 โมดูล เปิดทีละเฟส) งบในโมเดลคือ 10,000 ฿/เดือน ตัวอย่างต่างประเทศอ้างว่าลดเวลาออกแบบจาก 15 นาทีเหลือ 30 วินาที แต่ Aurora พบว่า 83% ของงานที่ใช้ AI ยังต้องให้คนแก้ <span class="cf one"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> แหล่งเดียว</span><sup class="ref" data-nc="ref"><a href="#src-30">30</a>,<a href="#src-34">34</a>,<a href="#src-35">35</a></sup></p>
   </div>
 </section>
 
@@ -449,14 +449,14 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     <table class="t-comp">
       <thead><tr><th scope="col">คู่แข่ง</th><th scope="col">ท่าที่ทำ</th><th scope="col">หลักฐาน</th><th scope="col">ท่าตอบโต้ของเรา</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Huawei FusionSolar <span class="muted small">(จีน)</span></th><td>ผูกโปรผ่อนไว้กับผู้ติดตั้งที่รับรอง (CardX 0.29%/เดือน นาน 60 เดือน)</td><td>บ้านกว่า 80,000 หลัง · ผู้ติดตั้งร่วมลีสซิ่งกว่า 150 ราย <span class="cf li">☑️ น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-18">18</a>,<a href="#src-19">19</a></sup></td><td><strong>C1</strong> <t-nw>ดีลเลอร์</t-nw>รับรอง เริ่มเกรด A · <strong>C2</strong> <t-nw>พาร์ตเนอร์</t-nw>ผ่อน 1 ราย</td></tr>
-        <tr><th scope="row">Huawei Creators Cup</th><td>จ่ายรางวัลให้ช่างทำ<t-nw>คอนเทนต์</t-nw>เอง</td><td>รางวัลใหญ่สุดราว 100,000 USD <span class="cf li">☑️ น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-20">20</a></sup></td><td><strong>C4</strong> ประกวด<t-nw>คอนเทนต์</t-nw>ช่าง 30 วัน</td></tr>
-        <tr><th scope="row">HomePro <span class="muted small">(ไทย)</span></th><td>แพ็กราคาตายตัว + 0% นาน 60 เดือน</td><td>ตัวข้อเสนอบนหน้าเว็บ <span class="cf ok">✅ ยืนยันแล้ว</span><sup class="ref" data-nc="ref"><a href="#src-21">21</a></sup></td><td><strong>C6</strong> แพ็กมาตรฐาน 3 แบบ พร้อมราคาแนะนำ</td></tr>
-        <tr><th scope="row">BlueRing <span class="muted small">(ไทย)</span></th><td>สมาชิกรายเดือน 699 ฿ ไม่ต้องจ่ายก้อนแรก</td><td>ตัวข้อเสนอ <span class="cf ok">✅ ยืนยันแล้ว</span><sup class="ref" data-nc="ref"><a href="#src-22">22</a></sup></td><td><strong>C2</strong> ใส่ตัวเลือกผ่อนในใบเสนอราคาทุกใบ · ไม่ลอกโมเดลเช่าจนกว่ามี<t-nw>พาร์ตเนอร์</t-nw>ที่มีใบอนุญาต</td></tr>
-        <tr><th scope="row">ONNEX by SCG <span class="muted small">(ไทย)</span></th><td>ตรวจหลังคา + ยึดแผงไม่เจาะ ขายผ่าน<t-nw>ดีลเลอร์</t-nw> SCG</td><td><t-nw>ออเดอร์</t-nw>ไตรมาส 1/2569 โตกว่า 3 เท่า แบตโตกว่า 5 เท่า <span class="cf li">☑️ น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-23">23</a></sup></td><td><strong>C7</strong> เช็กลิสต์ตรวจหลังคา 10 ข้อ + รูปก่อนติดตั้ง</td></tr>
-        <tr><th scope="row">Sungrow · GoodWe <span class="muted small">(จีน)</span></th><td>งานพบ<t-nw>พาร์ตเนอร์</t-nw>พร้อมแบงก์ขึ้นพูด</td><td>ราว 200 คนต่องาน <span class="cf li">☑️ น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-25">25</a></sup></td><td><strong>C8</strong> โรดโชว์ 4 ภาค รอบละ 30–50 ร้าน</td></tr>
-        <tr><th scope="row">LONGi · Sigenergy <span class="muted small">(จีน)</span></th><td>ไต่ระดับผู้จัดจำหน่าย/<t-nw>พาร์ตเนอร์</t-nw></td><td>ไม่มีตัวเลขยอด <span class="cf li">☑️ น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-26">26</a></sup></td><td><strong>C3</strong> แปลง A/B/C เป็นชั้นร้าน ทอง/เงิน/ทั่วไป</td></tr>
-        <tr><th scope="row">Q-CHANG <span class="muted small">(ไทย)</span></th><td><t-nw>แพลตฟอร์ม</t-nw>ช่าง</td><td>ช่างในเครือ 2,000 ทีม <span class="cf li">☑️ น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-24">24</a></sup></td><td><strong>C13</strong> แยกบทบาทร้านขายกับช่างบริการ</td></tr>
+        <tr><th scope="row">Huawei FusionSolar <span class="muted small">(จีน)</span></th><td>ผูกโปรผ่อนไว้กับผู้ติดตั้งที่รับรอง (CardX 0.29%/เดือน นาน 60 เดือน)</td><td>บ้านกว่า 80,000 หลัง · ผู้ติดตั้งร่วมลีสซิ่งกว่า 150 ราย <span class="cf li"> น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-18">18</a>,<a href="#src-19">19</a></sup></td><td><strong>C1</strong> <t-nw>ดีลเลอร์</t-nw>รับรอง เริ่มเกรด A · <strong>C2</strong> <t-nw>พาร์ตเนอร์</t-nw>ผ่อน 1 ราย</td></tr>
+        <tr><th scope="row">Huawei Creators Cup</th><td>จ่ายรางวัลให้ช่างทำ<t-nw>คอนเทนต์</t-nw>เอง</td><td>รางวัลใหญ่สุดราว 100,000 USD <span class="cf li"> น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-20">20</a></sup></td><td><strong>C4</strong> ประกวด<t-nw>คอนเทนต์</t-nw>ช่าง 30 วัน</td></tr>
+        <tr><th scope="row">HomePro <span class="muted small">(ไทย)</span></th><td>แพ็กราคาตายตัว + 0% นาน 60 เดือน</td><td>ตัวข้อเสนอบนหน้าเว็บ <span class="cf ok"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> ยืนยันแล้ว</span><sup class="ref" data-nc="ref"><a href="#src-21">21</a></sup></td><td><strong>C6</strong> แพ็กมาตรฐาน 3 แบบ พร้อมราคาแนะนำ</td></tr>
+        <tr><th scope="row">BlueRing <span class="muted small">(ไทย)</span></th><td>สมาชิกรายเดือน 699 ฿ ไม่ต้องจ่ายก้อนแรก</td><td>ตัวข้อเสนอ <span class="cf ok"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> ยืนยันแล้ว</span><sup class="ref" data-nc="ref"><a href="#src-22">22</a></sup></td><td><strong>C2</strong> ใส่ตัวเลือกผ่อนในใบเสนอราคาทุกใบ · ไม่ลอกโมเดลเช่าจนกว่ามี<t-nw>พาร์ตเนอร์</t-nw>ที่มีใบอนุญาต</td></tr>
+        <tr><th scope="row">ONNEX by SCG <span class="muted small">(ไทย)</span></th><td>ตรวจหลังคา + ยึดแผงไม่เจาะ ขายผ่าน<t-nw>ดีลเลอร์</t-nw> SCG</td><td><t-nw>ออเดอร์</t-nw>ไตรมาส 1/2569 โตกว่า 3 เท่า แบตโตกว่า 5 เท่า <span class="cf li"> น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-23">23</a></sup></td><td><strong>C7</strong> เช็กลิสต์ตรวจหลังคา 10 ข้อ + รูปก่อนติดตั้ง</td></tr>
+        <tr><th scope="row">Sungrow · GoodWe <span class="muted small">(จีน)</span></th><td>งานพบ<t-nw>พาร์ตเนอร์</t-nw>พร้อมแบงก์ขึ้นพูด</td><td>ราว 200 คนต่องาน <span class="cf li"> น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-25">25</a></sup></td><td><strong>C8</strong> โรดโชว์ 4 ภาค รอบละ 30–50 ร้าน</td></tr>
+        <tr><th scope="row">LONGi · Sigenergy <span class="muted small">(จีน)</span></th><td>ไต่ระดับผู้จัดจำหน่าย/<t-nw>พาร์ตเนอร์</t-nw></td><td>ไม่มีตัวเลขยอด <span class="cf li"> น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-26">26</a></sup></td><td><strong>C3</strong> แปลง A/B/C เป็นชั้นร้าน ทอง/เงิน/ทั่วไป</td></tr>
+        <tr><th scope="row">Q-CHANG <span class="muted small">(ไทย)</span></th><td><t-nw>แพลตฟอร์ม</t-nw>ช่าง</td><td>ช่างในเครือ 2,000 ทีม <span class="cf li"> น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-24">24</a></sup></td><td><strong>C13</strong> แยกบทบาทร้านขายกับช่างบริการ</td></tr>
       </tbody>
     </table>
   </div>
@@ -528,15 +528,15 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     <table class="t-risk">
       <thead><tr><th scope="col">ความเสี่ยง</th><th scope="col">ระดับ</th><th scope="col">หลักฐาน</th><th scope="col">ทางกัน</th></tr></thead>
       <tbody>
-        <tr><th scope="row">เรื่องร้องเรียน สคบ.</th><td><span class="sev h">สูง</span></td><td>156 เรื่องตั้งแต่ปี 2567 ค่าเสียหายรวมกว่า 40 ล้าน ฿ <span class="cf li">☑️ น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-10">10</a></sup></td><td>ใบรับรอง + สัญญามาตรฐาน + รูปหน้างาน + ลดขั้นร้านที่มีเรื่อง (C1 C3 C7)</td></tr>
-        <tr><th scope="row">กำหนดเวลานโยบาย</th><td><span class="sev h">สูง</span></td><td>ปิดลงทะเบียน 31 ม.ค. 2570 ยังไม่พบประกาศขยาย <span class="cf ok">✅ ยืนยันแล้ว</span><sup class="ref" data-nc="ref"><a href="#src-11">11</a></sup></td><td>สต็อกแบบระมัดระวัง + ขายสิทธิลดหย่อนภาษีหลังโครงการปิด</td></tr>
+        <tr><th scope="row">เรื่องร้องเรียน สคบ.</th><td><span class="sev h">สูง</span></td><td>156 เรื่องตั้งแต่ปี 2567 ค่าเสียหายรวมกว่า 40 ล้าน ฿ <span class="cf li"> น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-10">10</a></sup></td><td>ใบรับรอง + สัญญามาตรฐาน + รูปหน้างาน + ลดขั้นร้านที่มีเรื่อง (C1 C3 C7)</td></tr>
+        <tr><th scope="row">กำหนดเวลานโยบาย</th><td><span class="sev h">สูง</span></td><td>ปิดลงทะเบียน 31 ม.ค. 2570 ยังไม่พบประกาศขยาย <span class="cf ok"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> ยืนยันแล้ว</span><sup class="ref" data-nc="ref"><a href="#src-11">11</a></sup></td><td>สต็อกแบบระมัดระวัง + ขายสิทธิลดหย่อนภาษีหลังโครงการปิด</td></tr>
         <tr><th scope="row">ความรับผิดเรื่องรับประกัน</th><td><span class="sev m">กลาง</span></td><td>ป้าย "รับรองโดย<t-nw>แบรนด์</t-nw>" อาจทำให้ลูกค้ามองว่า<t-nw>แบรนด์</t-nw>รับผิดงานติดตั้ง <span class="cf as">สมมติฐาน</span></td><td>แยกในสัญญาว่าใครรับผิดชอบส่วนไหน ให้ร้านมีประกันงานติดตั้ง</td></tr>
-        <tr><th scope="row">โฆษณาเกินจริง</th><td><span class="sev m">กลาง</span></td><td>เคสพาดหัว "ประหยัด 70%" ที่ไม่ตรงเนื้อข่าว <span class="cf ok">✅ ยืนยันแล้ว</span><sup class="ref" data-nc="ref"><a href="#src-32">32</a></sup></td><td>ทุกตัวเลขต้องมีตารางคำนวณจากบิลลูกค้าแนบ</td></tr>
-        <tr><th scope="row">สงครามราคา</th><td><span class="sev m">กลาง</span></td><td>ต้นทุนนำเข้าคาดว่าขึ้น 9–15% <span class="cf li">☑️ น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-17">17</a></sup></td><td>ราคาแนะนำ แข่งที่การเงินและบริการ ไม่สัญญาราคาข้ามไตรมาส</td></tr>
+        <tr><th scope="row">โฆษณาเกินจริง</th><td><span class="sev m">กลาง</span></td><td>เคสพาดหัว "ประหยัด 70%" ที่ไม่ตรงเนื้อข่าว <span class="cf ok"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> ยืนยันแล้ว</span><sup class="ref" data-nc="ref"><a href="#src-32">32</a></sup></td><td>ทุกตัวเลขต้องมีตารางคำนวณจากบิลลูกค้าแนบ</td></tr>
+        <tr><th scope="row">สงครามราคา</th><td><span class="sev m">กลาง</span></td><td>ต้นทุนนำเข้าคาดว่าขึ้น 9–15% <span class="cf li"> น่าเชื่อ</span><sup class="ref" data-nc="ref"><a href="#src-17">17</a></sup></td><td>ราคาแนะนำ แข่งที่การเงินและบริการ ไม่สัญญาราคาข้ามไตรมาส</td></tr>
         <tr><th scope="row"><t-nw>ดีลเลอร์</t-nw>ตีกันเอง</th><td><span class="sev m">กลาง</span></td><td>เกิดจากการส่งรายชื่อลูกค้าและสิทธิ์โซน <span class="cf as">สมมติฐาน</span></td><td>กติกาส่งรายชื่อที่เปิดเผย และจำกัดเวลาตอบ 24 ชม.</td></tr>
-        <tr><th scope="row">รัฐคุมเข้มหลังตลาดโตเร็ว</th><td><span class="sev m">กลาง</span></td><td>จีนจำกัดโครงการเช่าหลังคาตั้งแต่ปี 2566 <span class="cf one">⚠️ แหล่งเดียว</span><sup class="ref" data-nc="ref"><a href="#src-32">32</a></sup></td><td>ถูกกฎตั้งแต่วันแรก ไม่ลอกโมเดลเช่าจนกว่ามี<t-nw>พาร์ตเนอร์</t-nw>การเงินที่มีใบอนุญาต</td></tr>
+        <tr><th scope="row">รัฐคุมเข้มหลังตลาดโตเร็ว</th><td><span class="sev m">กลาง</span></td><td>จีนจำกัดโครงการเช่าหลังคาตั้งแต่ปี 2566 <span class="cf one"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> แหล่งเดียว</span><sup class="ref" data-nc="ref"><a href="#src-32">32</a></sup></td><td>ถูกกฎตั้งแต่วันแรก ไม่ลอกโมเดลเช่าจนกว่ามี<t-nw>พาร์ตเนอร์</t-nw>การเงินที่มีใบอนุญาต</td></tr>
         <tr><th scope="row">ข้อมูลส่วนบุคคล (PDPA)</th><td><span class="sev m">กลาง</span></td><td>ส่งรายชื่อและบิลค่าไฟของลูกค้าไปให้ร้าน <span class="cf as">สมมติฐาน</span></td><td>ฟอร์มขอความยินยอมให้ส่งต่อข้อมูล</td></tr>
-        <tr><th scope="row">สัญญาผูกขาดของ KOL</th><td><span class="sev l">ต่ำ</span></td><td>KOL บางรายเคยรับงาน Huawei BlueRing Atmoce ธอส. <span class="cf one">⚠️ แหล่งเดียว</span><sup class="ref" data-nc="ref"><a href="#src-28">28</a>,<a href="#src-32">32</a></sup></td><td>ถามเรื่องผูกขาดหมวดก่อนจ้าง</td></tr>
+        <tr><th scope="row">สัญญาผูกขาดของ KOL</th><td><span class="sev l">ต่ำ</span></td><td>KOL บางรายเคยรับงาน Huawei BlueRing Atmoce ธอส. <span class="cf one"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> แหล่งเดียว</span><sup class="ref" data-nc="ref"><a href="#src-28">28</a>,<a href="#src-32">32</a></sup></td><td>ถามเรื่องผูกขาดหมวดก่อนจ้าง</td></tr>
       </tbody>
     </table>
   </div>
@@ -571,12 +571,12 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     <table class="t-asm">
       <thead><tr><th scope="col">สมมติฐาน</th><th scope="col">ค่า</th><th scope="col">ที่มา</th><th scope="col">ความมั่นใจ</th><th scope="col">ต้องยืนยันกับใคร</th></tr></thead>
       <tbody>
-        <tr class="must"><th scope="row">ราคาขายให้เจ้าของบ้าน</th><td class="tnum">28,000 ฿/kWp</td><td>เพดานโครงการ ราคาตลาดอยู่ราว 22,000–25,500<sup class="ref" data-nc="ref"><a href="#src-5">5</a></sup></td><td><span class="cf ok">✅ ยืนยันแล้ว</span></td><td>ผู้นำเข้า + <t-nw>ดีลเลอร์</t-nw>เกรด A</td></tr>
-        <tr><th scope="row">ขนาดระบบ</th><td class="tnum">5 kWp</td><td>ขนาดในโครงการรัฐ<sup class="ref" data-nc="ref"><a href="#src-11">11</a></sup></td><td><span class="cf ok">✅ ยืนยันแล้ว</span></td><td>—</td></tr>
-        <tr><th scope="row">ค่าไฟ / ขายคืน</th><td class="tnum">4.23 ฿ / 2.20 ฿ ต่อหน่วย</td><td>ค่า Ft ม.ค.–เม.ย. 70 ยังไม่มีมติสุดท้าย<sup class="ref" data-nc="ref"><a href="#src-33">33</a>,<a href="#src-13">13</a>,<a href="#src-14">14</a></sup></td><td><span class="cf ok">✅ ยืนยันแล้ว</span></td><td>ประกาศ กกพ.</td></tr>
+        <tr class="must"><th scope="row">ราคาขายให้เจ้าของบ้าน</th><td class="tnum">28,000 ฿/kWp</td><td>เพดานโครงการ ราคาตลาดอยู่ราว 22,000–25,500<sup class="ref" data-nc="ref"><a href="#src-5">5</a></sup></td><td><span class="cf ok"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> ยืนยันแล้ว</span></td><td>ผู้นำเข้า + <t-nw>ดีลเลอร์</t-nw>เกรด A</td></tr>
+        <tr><th scope="row">ขนาดระบบ</th><td class="tnum">5 kWp</td><td>ขนาดในโครงการรัฐ<sup class="ref" data-nc="ref"><a href="#src-11">11</a></sup></td><td><span class="cf ok"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> ยืนยันแล้ว</span></td><td>—</td></tr>
+        <tr><th scope="row">ค่าไฟ / ขายคืน</th><td class="tnum">4.23 ฿ / 2.20 ฿ ต่อหน่วย</td><td>ค่า Ft ม.ค.–เม.ย. 70 ยังไม่มีมติสุดท้าย<sup class="ref" data-nc="ref"><a href="#src-33">33</a>,<a href="#src-13">13</a>,<a href="#src-14">14</a></sup></td><td><span class="cf ok"><span class="fg-dot fg-dot--ok" aria-hidden="true"></span> ยืนยันแล้ว</span></td><td>ประกาศ กกพ.</td></tr>
         <tr><th scope="row">ใช้ไฟเองตอนกลางวัน</th><td class="tnum">50%</td><td>กรณี B · งานวิจัยปี 2020 พบ 84%<sup class="ref" data-nc="ref"><a href="#src-3">3</a></sup></td><td><span class="cf as">สมมติฐาน</span></td><td><t-nw>ดีลเลอร์</t-nw> (สำรวจหน้างาน)</td></tr>
-        <tr><th scope="row">ผลิตไฟได้</th><td class="tnum">1,400 หน่วย/kWp/ปี</td><td>ช่วง 1,300–1,500<sup class="ref" data-nc="ref"><a href="#src-31">31</a></sup></td><td><span class="cf one">⚠️ แหล่งเดียว</span></td><td>วิศวกรของผู้นำเข้า</td></tr>
-        <tr class="must"><th scope="row">ส่วนต่างของ<t-nw>ดีลเลอร์</t-nw></th><td class="tnum">17% บนต้นทุน</td><td>NREL สหรัฐ ปี 2559 · ไม่พบตัวเลขไทย<sup class="ref" data-nc="ref"><a href="#src-27">27</a></sup></td><td><span class="cf one">⚠️ แหล่งเดียว</span></td><td>ผู้นำเข้า + <t-nw>ดีลเลอร์</t-nw></td></tr>
+        <tr><th scope="row">ผลิตไฟได้</th><td class="tnum">1,400 หน่วย/kWp/ปี</td><td>ช่วง 1,300–1,500<sup class="ref" data-nc="ref"><a href="#src-31">31</a></sup></td><td><span class="cf one"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> แหล่งเดียว</span></td><td>วิศวกรของผู้นำเข้า</td></tr>
+        <tr class="must"><th scope="row">ส่วนต่างของ<t-nw>ดีลเลอร์</t-nw></th><td class="tnum">17% บนต้นทุน</td><td>NREL สหรัฐ ปี 2559 · ไม่พบตัวเลขไทย<sup class="ref" data-nc="ref"><a href="#src-27">27</a></sup></td><td><span class="cf one"><span class="fg-dot fg-dot--warn" aria-hidden="true"></span> แหล่งเดียว</span></td><td>ผู้นำเข้า + <t-nw>ดีลเลอร์</t-nw></td></tr>
         <tr class="must"><th scope="row">ต้นทุนอุปกรณ์ต่อระบบ</th><td class="tnum">60% ของต้นทุน<t-nw>ดีลเลอร์</t-nw> · บวก 12%</td><td>ค่าเริ่มต้นในโมเดล<sup class="ref" data-nc="ref"><a href="#src-30">30</a></sup></td><td><span class="cf as">สมมติฐาน</span></td><td>ผู้นำเข้า (ราคาทุนจริงต่อระบบ)</td></tr>
         <tr class="must"><th scope="row">ส่วนแบ่งกำไรเรากับผู้นำเข้า</th><td>ยังไม่กำหนด</td><td>โมเดลรวมเป็น "บริษัท"<sup class="ref" data-nc="ref"><a href="#src-30">30</a>,<a href="#src-32">32</a></sup></td><td><span class="cf as">สมมติฐาน</span></td><td>ผู้นำเข้า + คณะกรรมการ</td></tr>
         <tr class="must"><th scope="row">ค่าสนับสนุน<t-nw>ดีลเลอร์</t-nw> / กันเคลม</th><td class="tnum">2,000 ฿/ระบบ · 2%</td><td>ค่าเริ่มต้นในโมเดล<sup class="ref" data-nc="ref"><a href="#src-30">30</a></sup></td><td><span class="cf as">สมมติฐาน</span></td><td>ผู้นำเข้า (ข้อมูลเคลม 12 เดือน)</td></tr>
@@ -595,7 +595,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <!-- 10 SOURCES -->
 <section id="sources" class="sec" aria-labelledby="h-src">
   <div class="sec-h"><h2 id="h-src"><span class="n" data-nc="ord">10</span>แหล่งข้อมูล</h2><span class="sn">เปิดอ่านจริง · ตรวจ 30 พ.ย. 2569 · ตัวเลขยกในวงเล็บคือเลขแหล่ง</span></div>
-  <p class="small muted">ป้าย: ✅ ยืนยันแล้ว (≥2 แหล่งอิสระ) · ☑️ น่าเชื่อ (1 แหล่งทางการ) · ⚠️ แหล่งเดียว (ไม่ทางการ/ค่าประมาณ/บริษัทพูดเอง) · สมมติฐาน (ค่าในโมเดล รอยืนยัน)</p>
+  <p class="small muted">ป้าย: <span class="fg-dot fg-dot--ok" aria-hidden="true"></span> ยืนยันแล้ว (≥2 แหล่งอิสระ) ·  น่าเชื่อ (1 แหล่งทางการ) · <span class="fg-dot fg-dot--warn" aria-hidden="true"></span> แหล่งเดียว (ไม่ทางการ/ค่าประมาณ/บริษัทพูดเอง) · สมมติฐาน (ค่าในโมเดล รอยืนยัน)</p>
   <div class="card">
   <ol class="src">
     <li id="src-1">pv-magazine · "Thailand paves the way for 10 GW of rooftop solar" · 10 ก.ย. 2569 · รูฟท็อป ~3.3 GW เป้า 10 GW <span class="u">pv-magazine.com/2026/09/10/thailand-paves-the-way-for-10-gw-of-rooftop-solar/</span></li>
@@ -639,4 +639,4 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 
 </main>
 <footer class="foot">Board Pack · ฉบับ 1.0 · 30 พ.ย. 2569</footer>
-<script src="assets/lang-switch.js" defer></script>
+<script src="assets/lang-switch.js?v=3" defer></script>
