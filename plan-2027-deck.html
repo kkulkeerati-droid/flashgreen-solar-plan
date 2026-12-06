@@ -7,7 +7,7 @@
 :root{--bg:#F2F6FA;--surface:#FFFFFF;--soft:#E6EEF6;--line:#D3DFEB;--ink:#13233A;--muted:#42536A;--faint:#5A6A80;--sky:#085620;--sky-soft:#E2EDF8;--sky-ink:#164C86;--sun:#C97A06;--sun-soft:#FDF1D8;--sun-ink:#7A4800;--mint:#2B7A4E;--mint-soft:#E1F2E8;--mint-ink:#1D5A39;--coral:#B5452C;--coral-soft:#F9E5DF;--coral-ink:#87301D;--shadow:0 1px 2px rgba(19,35,58,.05),0 4px 14px rgba(19,35,58,.06);--panel-deep:#123E6E;--cellline:rgba(255,255,255,.10);--on-panel:#F4F8FD;--on-panel-muted:#C3D4E8;--sun-on-panel:#0C742C;--on-sun:#241600;--on-fill:#FFFFFF;--sunk:var(--soft);
   --f-display:"Anuphan","IBM Plex Sans Thai",system-ui,sans-serif;--f-body:"IBM Plex Sans Thai","Anuphan",system-ui,sans-serif;--f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --navh:56px;--padl:max(16px,env(safe-area-inset-left,0px));--padr:max(16px,env(safe-area-inset-right,0px));color-scheme:light}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0C1522;--surface:#132134;--soft:#1A2B42;--line:#2A3D57;--ink:#E6EDF6;--muted:#A7B5C8;--faint:#8E9DB2;--sky:#7EB2EC;--sky-soft:#1C3554;--sky-ink:#BFD9F6;--sun:#0C742C;--sun-soft:#3A2C12;--sun-ink:#F7D597;--mint:#78C79C;--mint-soft:#193A2A;--mint-ink:#BDE6CF;--coral:#EC9886;--coral-soft:#3D2520;--coral-ink:#F5C9BE;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);--panel-deep:#0A2440;--cellline:rgba(255,255,255,.07);--on-panel:#F4F8FD;--on-panel-muted:#C3D4E8;--sun-on-panel:#0C742C;--on-sun:#241600;--on-fill:#0C1522;--sunk:var(--soft);color-scheme:dark}}
+
 :root[data-theme="dark"]{--bg:#0C1522;--surface:#132134;--soft:#1A2B42;--line:#2A3D57;--ink:#E6EDF6;--muted:#A7B5C8;--faint:#8E9DB2;--sky:#7EB2EC;--sky-soft:#1C3554;--sky-ink:#BFD9F6;--sun:#0C742C;--sun-soft:#3A2C12;--sun-ink:#F7D597;--mint:#78C79C;--mint-soft:#193A2A;--mint-ink:#BDE6CF;--coral:#EC9886;--coral-soft:#3D2520;--coral-ink:#F5C9BE;--shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25);--panel-deep:#0A2440;--cellline:rgba(255,255,255,.07);--on-panel:#F4F8FD;--on-panel-muted:#C3D4E8;--sun-on-panel:#0C742C;--on-sun:#241600;--on-fill:#0C1522;--sunk:var(--soft);color-scheme:dark}
 
 *{box-sizing:border-box}
@@ -282,7 +282,7 @@ h3{font-size:1rem}
 </style>
 <style id="ev-deck">/* ev-deck-skin — สไลด์ใช้ผิวเดียวกับ AI Dealer Engine */
 :root{--bg:#F6F2EC;--surface:#FFFFFF;--soft:#EEE7DD;--line:#E0D6C8;--ink:#0E1210;--muted:#5E5348;--faint:#6B5F52;--sky:#0F766E;--sky-soft:#DDF3EF;--sky-ink:#115E59;--sun:#9EF01A;--on-sun:#0E1210;--sun-ink:#8F4500;--sun-soft:#FFEFD6;--panel-deep:#151B18;--sun-on-panel:#9EF01A;--on-panel-muted:#E8DFD2;--shadow:none;--f-display:'Space Grotesk',"IBM Plex Sans Thai Looped",system-ui,sans-serif;--f-body:"IBM Plex Sans Thai Looped",system-ui,sans-serif;--evh:52px}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0E1210;--surface:#151B18;--soft:#28221B;--line:#3A3128;--ink:#F3EDE4;--muted:#BDB0A0;--faint:#A89A89;--sky:#2DD4BF;--sky-soft:#0F2A27;--sky-ink:#99F0E0;--sun-ink:#9EF01A;--sun-soft:#33230F;--panel-deep:#0E1210;--sun:#9EF01A;--on-sun:#0E1210;--sun-on-panel:#9EF01A;color-scheme:dark}}
+
 :root[data-theme="dark"]{--bg:#0E1210;--surface:#151B18;--soft:#28221B;--line:#3A3128;--ink:#F3EDE4;--muted:#BDB0A0;--faint:#A89A89;--sky:#2DD4BF;--sky-soft:#0F2A27;--sky-ink:#99F0E0;--sun-ink:#9EF01A;--sun-soft:#33230F;--panel-deep:#0E1210;--sun:#9EF01A;--on-sun:#0E1210;--sun-on-panel:#9EF01A;color-scheme:dark}
 h1,h2,h3{font-weight:500}
 #evnav{position:fixed!important;top:env(safe-area-inset-top,0px);left:0;right:0}
@@ -329,7 +329,7 @@ h1,h2,h3{font-weight:500}
 #evnav .ev-gs{order:2}}
 body::before{background:#0E1210!important}
 </style>
-<style id="fg-logo">#evnav a.evb{gap:8px}#evnav a.evb img{display:block;height:auto;max-width:none}#evnav .evb-mk{width:24px}#evnav .evb-wm{width:96px}#evnav .evb-sub{font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;font-size:12px;font-weight:400;color:#9E9384;border-left:1px solid #3A322A;padding-left:8px}@media(max-width:520px){#evnav .evb-sub{display:none}}</style><link rel="stylesheet" href="assets/fg-brand.css?v=3">
+<style id="fg-logo">#evnav a.evb{gap:8px}#evnav a.evb img{display:block;height:auto;max-width:none}#evnav .evb-mk{width:24px}#evnav .evb-wm{width:96px}#evnav .evb-sub{font-family:"IBM Plex Sans Thai Looped",system-ui,sans-serif;font-size:12px;font-weight:400;color:#9E9384;border-left:1px solid #3A322A;padding-left:8px}@media(max-width:520px){#evnav .evb-sub{display:none}}</style><link rel="stylesheet" href="assets/fg-brand.css?v=4">
 <nav id="evnav" aria-label="เมนูหลัก"><div class="ev-in"><a class="evb" href="index.html#overview" aria-label="Flash Green · Solar Dealer Engine"><img class="evb-mk" src="brand/flashgreen-mark-transparent.png" alt="" width="24" height="28"><img class="evb-wm" src="brand/flashgreen-wordmark-light.png" alt="FLASH GREEN" width="96" height="20"><span class="evb-sub">Solar Dealer Engine</span></a><div class="ev-gs">
 <details class="ev-g"><summary>ภาพรวม</summary><div class="ev-p">
 <a href="index.html#overview">หน้าแรก</a>
@@ -703,4 +703,4 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   if(cIn&&mIn){ cIn.addEventListener('input',calc); mIn.addEventListener('input',calc); calc(); }
 })();
 </script>
-<script src="assets/lang-switch.js?v=3" defer></script>
+<script src="assets/lang-switch.js?v=4" defer></script>

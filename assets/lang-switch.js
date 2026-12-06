@@ -138,7 +138,7 @@
   function resolveBrandCssHref() {
     var link = document.querySelector('link[href*="fg-brand.css"]');
     if (link && link.href) return link.href;
-    return loc.lang === 'th' ? 'assets/fg-brand.css?v=3' : '../assets/fg-brand.css?v=3';
+    return loc.lang === 'th' ? 'assets/fg-brand.css?v=4' : '../assets/fg-brand.css?v=4';
   }
 
   function rewriteSheetUrl(href, lang) {
@@ -183,6 +183,7 @@
       root.appendChild(link);
     }
     rewriteSheetLinks(root);
+    upgradeMultiRowTocs(root);
   }
 
   function scanShadowRoots() {
@@ -605,9 +606,54 @@
     }
   }
 
+  function upgradeMultiRowTocs(scope) {
+    if (!scope || typeof scope.querySelectorAll !== 'function') return;
+    var tocLabels = {
+      th: { title: 'สารบัญหัวข้อในหน้านี้', unit: 'หัวข้อ' },
+      en: { title: 'Jump to section', unit: 'sections' },
+      zh: { title: '页面章节目录', unit: '章节' }
+    };
+    var lbl = tocLabels[loc.lang] || tocLabels.th;
+    var tocs = scope.querySelectorAll('nav.toc, ul.toc, nav.bp-toc, nav.cp-toc');
+    for (var i = 0; i < tocs.length; i++) {
+      var el = tocs[i];
+      if (el.getAttribute('data-fg-toc-upgraded') === '1') continue;
+      if (el.closest && el.closest('.fg-toc-dd')) continue;
+      var links = el.querySelectorAll('a[href]');
+      if (links.length < 6) continue;
+
+      var dd = document.createElement('details');
+      dd.className = 'fg-toc-dd';
+      var sum = document.createElement('summary');
+      var ariaLbl = el.getAttribute('aria-label') || lbl.title;
+      sum.innerHTML =
+        '<span>' + escapeHtml(ariaLbl) + '</span>' +
+        '<span class="fg-toc-dd-meta">' + links.length + ' ' + escapeHtml(lbl.unit) +
+        '<span class="fg-toc-dd-chev" aria-hidden="true"></span></span>';
+      dd.appendChild(sum);
+
+      var grid = document.createElement('div');
+      grid.className = 'fg-toc-dd-grid';
+      for (var j = 0; j < links.length; j++) {
+        var cloned = links[j].cloneNode(true);
+        cloned.addEventListener('click', (function (detailsEl) {
+          return function () { detailsEl.removeAttribute('open'); };
+        })(dd));
+        grid.appendChild(cloned);
+      }
+      dd.appendChild(grid);
+
+      el.setAttribute('data-fg-toc-upgraded', '1');
+      if (el.parentNode) {
+        el.parentNode.replaceChild(dd, el);
+      }
+    }
+  }
+
   function init() {
     mountNavControls();
     rewriteSheetLinks(document);
+    upgradeMultiRowTocs(document);
     scanShadowRoots();
     mountHelpTips();
   }
